@@ -162,7 +162,7 @@ def serve(port, allowed=()):
     Handler.allowed = tuple(allowed)
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.daemon_threads = True
-    print(f"Desert Staff is ready: http://127.0.0.1:{port}")
+    print(f"Enjoyable CNA is ready: http://127.0.0.1:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

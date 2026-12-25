@@ -158,7 +158,7 @@ class LLM:
 
     def _http(self, name, path, body=None, timeout=180):
         p = self.cfg["providers"][name]
-        headers = {"Content-Type": "application/json", "User-Agent": "desert-staff"}
+        headers = {"Content-Type": "application/json", "User-Agent": "enjoyable-cna"}
         if key := self._key(name):
             headers["Authorization"] = f"Bearer {key}"
         req = urllib.request.Request(p["base_url"].rstrip("/") + path, headers=headers,

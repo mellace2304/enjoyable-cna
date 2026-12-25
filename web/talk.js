@@ -104,7 +104,7 @@ function chime() { try { sound ||= new AudioContext(); sound.resume(); [523, 659
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .03); g.gain.exponentialRampToValueAtTime(.0005, t + .7); o.start(t); o.stop(t + .75); }); } catch { /* no sound on this device */ } }
 function nudge(text) { // never a pop-up in the way: a chime, and a desktop notice only if you are looking elsewhere
   document.title = `● ${title}: your commander has a question`; if (!notify || loading) return; chime();
-  if (document.hidden && window.Notification?.permission === 'granted') try { const n = new Notification('Your commander needs you', {body: text, tag: 'desert-staff'}); n.onclick = () => { window.focus(); show('chat'); n.close(); }; } catch { /* phones refuse this */ }
+  if (document.hidden && window.Notification?.permission === 'granted') try { const n = new Notification('Your commander needs you', {body: text, tag: 'enjoyable-cna'}); n.onclick = () => { window.focus(); show('chat'); n.close(); }; } catch { /* phones refuse this */ }
 }
 function attention(why) { if (why && why !== wants) { document.title = `● ${title}: your orders?`; if (S.directive) { const q = S.feed.filter(d => d.question).pop(); nudge(q && q.n >= S.feed.length - 6 ? q.question : why); } } if (!why && !document.hidden) document.title = title; wants = why; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!wants) document.title = title; if (S?.opts) chat(); } });
