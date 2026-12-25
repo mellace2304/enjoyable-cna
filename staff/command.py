@@ -79,6 +79,7 @@ class Agent:
         self.report, self.status = "", "idle"
         self.log, self.direct = deque(maxlen=4), []
         self.deeds = []  # what he did this stage, for his report
+        self.talk = deque(maxlen=8)  # what he and the leader last said to each other
         self.places = []  # hexes he answers for besides his units': airfields
         self.stung = None  # the stage in which the leader last shouted at him
 
@@ -96,6 +97,9 @@ class Campaign:
         self.agents, self.board, self.status, self.over = {}, {}, {}, None
         self.clock, self.opening, self.felt, self.fighting, self.key_before = {"first": {}}, {}, {}, None, ""
         self.air, self.heard = {}, []
+        self.talking, self.patience = 0, 0  # words of the leader not yet understood, and how long to wait for that
+        self.headlines, self.holders, self.before, self.striking = [], {}, None, None
+        self.hits, self.started = {}, {}
         self.wits, self.own_wits, self.dice = wits.by_rank(opts.get("wits", "capable")), {}, random.Random(opts["seed"])
         self.calls = {"count": 0, "failed": 0, "tokens_in": 0, "tokens_out": 0, "seconds": 0.0}
         self.feed, self.feed_lock = [], threading.Lock()
@@ -151,6 +155,14 @@ class Campaign:
                     "stage": self.status.get("operations_stage"), "phase": self.status.get("phase"), **extra}
             self.feed.append(item)
         self.publish("dispatch", item)
+        return item
+
+    def headline(self, text, tone="plain", at=None, agent=None):
+        """One line a busy leader would want to know. Tone is good, bad or plain."""
+        item = {"n": len(self.headlines), "text": text, "tone": tone, "at": at, "agent": agent,
+                "turn": self.status.get("game_turn"), "stage": self.status.get("operations_stage")}
+        self.headlines.append(item)
+        self.publish("headline", item)
 
     def _on_call(self, rec):
         with self.feed_lock:
@@ -170,6 +182,7 @@ class Campaign:
                 for c in re.findall(r"\((\d+),\s*(\d+)\)", e["text"])[-1:]:
                     c = (int(c[0]), int(c[1]))
                     self.felt[c] = self.felt.get(c, 0) + 1
+                    self.hits[c] = self.hits.get(c, 0) + 1
             self.say("battle" if e["own"] else "enemy", e["text"], self.fighting if e["own"] else None)
         elif e["event"] == "clock":
             self.tick(e["turn"], e["stage"], e["phase"], e["side"], e["first"])
@@ -194,39 +207,108 @@ class Campaign:
              "status": self.status, "paused": self.paused, "pause_after": self.pause_after, "directive": self.directive,
              "agents": [self.view(a) for a in list(self.agents.values())], "board": self.board, "calls": self.calls, "over": self.over, "clock": self.clock}
         if with_map:
-            s |= {"map": self.info["map"], "feed": list(self.feed)}
+            s |= {"map": self.info["map"], "feed": list(self.feed), "headlines": list(self.headlines)}
         return s
 
     # ---- the leader's controls ---------------------------------------------------------------
 
-    def leader_says(self, text, to="commander"):
+    def leader_says(self, text, to="commander", order=None, about=None):
+        """`order`: True or False if the page knows; None lets whoever is spoken to judge whether it is an order or just talk."""
         a = self.agents.get(to)
         if a is None and to != "commander":  # he can be briefed before his staff is assembled
             raise ValueError("No such member of staff.")
-        self.say("leader", text, to)
+        if a is None or to == "commander" and not (self.directive or self.inbox):
+            order = True
+        about = next((d for d in self.feed if d["n"] == about and d["agent"] == to), None) if about is not None else None
+        item = self.say("leader", text, to, about=about and about["n"], taken=None if order is None else "order" if order else "remark")
+        if order:
+            self.obey(to, text, about)
+        if not a or self.over:
+            return
+        if loud := wits.shouting(text):
+            a.stung = self.now()
+            self.publish("agent", self.view(a))
+        with self.cv:
+            self.talking += order is None
+            self.patience = time.time() + 60
+        threading.Thread(target=self.answer_back, args=(a, item, about, loud, order), daemon=True).start()
+
+    def obey(self, to, text, about=None):
+        if about and about.get("question"):
+            text = f'{text} (answering your question: "{about["question"]}")'
         with self.cv:
             if to == "commander":
                 self.inbox.append(text)
             else:
-                a.direct.append(text)
-        if a and not self.over:
-            if loud := wits.shouting(text):
-                a.stung = self.now()
-                self.publish("agent", self.view(a))
-            threading.Thread(target=self.answer_back, args=(a, text, loud), daemon=True).start()
+                self.agents[to].direct.append(text)
 
-    def answer_back(self, a, text, loud):
-        """An immediate word in reply. It changes nothing by itself; his next decision takes the order in."""
-        facts = self.describe_group(a, True) if self.alive(a) else ""
-        user = (f"{facts and 'YOUR COMMAND, TRULY: ' + facts}\nYOUR ORDERS: {a.orders or 'none yet'}\nYOUR LAST REPORT: {a.report or 'none yet'}\nLATELY: {'; '.join(a.log) or 'nothing yet'}\n\n"
-                f"The supreme leader {'SHOUTS' if loud else 'says'} at you in person:\n\"{text}\"\n\nAnswer him to his face, in character, in one or two sentences."
-                + (" You are being dressed down in front of the whole headquarters: let it show." if loud else ""))
+    def retake(self, n, order):
+        """The player says how he meant something he said earlier."""
+        d = next((d for d in self.feed if d["n"] == n and d["kind"] == "leader"), None)
+        if not d or d.get("taken") == ("order" if order else "remark"):
+            return
+        with self.cv:
+            queue = self.inbox if d["agent"] == "commander" else self.agents[d["agent"]].direct
+            stale = [t for t in queue if t.startswith(d["text"])]
+            if not order and not stale:
+                raise ValueError("They have already acted on it. Tell them what to do instead.")
+            if not order:
+                queue.remove(stale[-1])
+        if order:
+            self.obey(d["agent"], d["text"])
+        d["taken"] = "order" if order else "remark"
+        self.publish("understood", {"n": n, "taken": d["taken"]})
+
+    def truth(self, a):
+        """What really happened to him and his people this stage, so that he can't invent a catastrophe when asked."""
+        men = [o for o in ([a] if a.units else self.agents.values()) if o.id in self.opening and (a.rank == "commander" or a.id in (o.id, o.boss))]
+        told = sorted(((o, *self.facts(o)) for o in men), key=lambda t: -t[2])
+        lines = [f"- {o.title.removeprefix('Officer, ')}: {fact} {self.short_of(o)}." for o, fact, _ in told[:7]]
+        if a.rank != "officer":
+            dry = [o.title.removeprefix("Officer, ") for o in men if self.thirsty(o)]
+            lines.append(f"- Commands short of water: {', '.join(dry) or 'none'}")
+        return "\n".join(lines)
+
+    def answer_back(self, a, item, about, loud, order):
+        """An immediate word in reply. If it was an order, his next decision carries it out."""
+        text, facts = item["text"], self.describe_group(a) if self.alive(a) else ""
+        chat = "\n".join(a.talk)
+        user = (f"{facts and 'YOUR COMMAND, TRULY: ' + facts}\nYOUR ORDERS: {a.orders or 'none yet'}\nWHAT YOU DID THIS STAGE: {'; '.join(a.deeds) or '; '.join(a.log) or 'nothing yet'}\n"
+                f"WHAT TRULY HAPPENED THIS STAGE\n{self.truth(a) or 'nothing yet'}\nYOUR LAST REPORT: {a.report or 'none yet'}\n" + (f"KEY PLACES NOW\n{self.key_places()}\n" if a.rank != "officer" else "")
+                + (f"\nYOUR CONVERSATION SO FAR\n{chat}\n" if chat else "")
+                + (f"\nHe is speaking about this message of yours: \"{(about.get('question') or about['text'])[:500]}\"\n" if about else "")
+                + f"\nThe supreme leader {'SHOUTS' if loud else 'says'} to you in person:\n\"{text}\"\n\n"
+                "First judge what he means: \"order\" only if he tells you what your troops must do next. \"remark\" if he asks a question, demands an explanation, "
+                "praises, scolds, chats, or speaks of what already happened or should have happened. An order can also be shouted, politely wished for, or come after praise or an insult. "
+                "Then answer what he actually said, in character, in one to three sentences. If he asks why, give your real reason from the facts above. Claim no loss, thirst or shortage that is not listed there. "
+                + ("If it is an order, say how you will carry it out. " if order is not False else "")
+                + ("You are being dressed down in front of the whole headquarters: let it show." if loud else ""))
+        out = None
         try:
-            out = self.llm.ask(a.rank, a.id, self.persona(a, "You are speaking to the supreme leader."), user, obj(answer=TEXT), wits.HEAT[self.nature(a)] + 0.3)
+            out = self.llm.ask(a.rank, a.id, self.persona(a, "You are in conversation with the supreme leader."), user,
+                               obj(meaning=enum(("order", "remark")), answer=TEXT), wits.HEAT[self.nature(a)] + 0.3, first=True)
         except LLMError:
-            return  # his next decision will show whether he can be reached
-        if not self.stopped:
-            self.say("retort", out["answer"], a.id)
+            pass
+        finally:
+            if order is None:  # if he can't be reached, better to take it as an order than to lose it
+                item["taken"] = out["meaning"] if out else "order"
+                if item["taken"] == "order":
+                    self.obey(a.id, text, about)
+                with self.cv:
+                    self.talking -= 1
+                    self.cv.notify_all()
+                self.publish("understood", {"n": item["n"], "taken": item["taken"]})
+        if self.stopped:
+            return
+        a.talk.append(f'He: "{text[:300]}"')
+        if out:
+            a.talk.append(f'You: "{out["answer"][:300]}"')
+            self.say("retort", out["answer"], a.id, about=item["n"])
+        else:
+            self.say("fault", "Can't be reached just now. If that was an order, it will be passed on.", a.id)
+
+    def memory(self, a):
+        return "\n\nWHAT YOU AND THE SUPREME LEADER LAST SAID TO EACH OTHER\n" + "\n".join(list(a.talk)[-4:]) if a.talk else ""
 
     def resume(self):
         with self.cv:
@@ -250,8 +332,8 @@ class Campaign:
     def checkpoint(self):
         """Safe point between actions: honour pause/stop. True if the leader has new words for the commander."""
         with self.cv:
-            while self.paused and not self.stopped:
-                self.cv.wait()
+            while not self.stopped and (self.paused or self.talking and time.time() < self.patience):
+                self.cv.wait(1)
             if self.stopped:
                 raise Stopped
             return bool(self.inbox)
@@ -294,7 +376,55 @@ class Campaign:
         if not self.agents:
             self.raise_staff()
         self.muster()
+        self.board["stats"] = self.stats()
         self.publish("board", {"board": self.board, "status": self.status})
+        self.news()
+
+    def stats(self):
+        """The army at a glance."""
+        us = [u for u in self.units.values() if u["toe_strength"]]
+        total = sum(u["toe_strength"] for u in us)
+        def supply(pool, short):
+            all_, bad = sum(u["toe_strength"] for u in pool), [u for u in pool if short(u)]
+            return {"share": round(100 - 100 * sum(u["toe_strength"] for u in bad) / all_) if all_ else None, "short": [u["id"] for u in bad]}
+        places = []
+        wanted = self.geo.mentioned(self.directive)
+        for n in dict.fromkeys(wanted + self.geo.mentioned(self.info["objectives"])):
+            c = self.geo.places[n]
+            now = "ours" if any(u["at"] == c for u in us) else "enemy" if c in self.enemy else None
+            if now:  # an empty place still belongs to whoever stood there last
+                if n in self.holders and self.holders[n] != now and self.before:
+                    self.headline(f"{n} is ours" if now == "ours" else f"The enemy holds {n}", "good" if now == "ours" else "bad", c)
+                self.holders[n] = now
+            elif n not in self.holders:
+                self.holders[n] = None
+            places.append({"name": n, "at": c, "holder": self.holders[n], "empty": not now, "wanted": n in wanted})
+        sq = self.air.get("squadrons", [])
+        return {"strength": total, "stage_start": sum(t for t, _ in self.opening.values()) or total, "game_start": self.started.setdefault("strength", total),
+                "fuel": supply([u for u in us if u["motorized"]], lambda u: not u["fuel"]), "ammo": supply(us, lambda u: not u["ammo"]),
+                "water": supply(us, lambda u: u["out_of_water"]), "places": places,
+                "planes": sum(q["planes"] for q in sq) if sq else None, "ready": sum(q["armed"] for q in sq)}
+
+    def news(self):
+        """Headlines from what changed since we last looked: losses and their cause, thirst, whole commands gone."""
+        now = {o.id: (sum(u["toe_strength"] for u in self.alive(o)), self.position(o), self.thirsty(o), any(u["motorized"] for u in self.alive(o)))
+               for o in self.agents.values() if o.units}
+        old, self.before = self.before, now
+        hits, self.hits = self.hits, {}
+        for i, (toe, at, dry, wheels) in now.items():
+            was, where, was_dry, had_wheels = (old or {}).get(i, (toe, at, dry, wheels))
+            who, spot = self.agents[i].title.removeprefix("Officer, "), self.geo.where(at or where) if at or where else "the field"
+            lost, n = was - toe, hits.get(where, 0) or hits.get(at, 0)
+            if was and not toe:
+                self.headline(f"{who} has been destroyed near {spot}", "bad", where, i)
+            elif n and i != self.striking:
+                self.headline(f"The enemy attacked {who} at {spot}" + (f": {lost} strength lost" if lost > 0 else ", without effect"), "bad" if lost > 0 else "plain", at, i)
+            elif lost > 0 and i != self.striking:
+                self.headline(f"{who} lost {lost} strength " + ("to thirst" if was_dry or dry else "to breakdowns" if had_wheels else f"at {spot}"), "bad", at, i)
+            if dry and not was_dry:
+                self.headline(f"{who} has run out of water at {spot}", "bad", at, i)
+            elif was_dry and not dry and toe:
+                self.headline(f"{who} has water again", "good", at, i)
 
     def raise_staff(self):
         axis = self.side == "Axis"
@@ -526,7 +656,8 @@ class Campaign:
 
     def persona(self, agent, job):
         return (wits.CHARACTER[self.nature(agent)] + f"You are the {agent.title} of the {self.side} forces in the North African desert war, 1940-43. {job} "
-                "Supply decides everything here: units without fuel, water and ammunition cannot fight, and infantry left two stages without water start to die. "
+                # Small models repeat this rule as if it were news, so it stays out of reports and conversation.
+                + ("" if "report to" in job or "in conversation" in job else "Supply decides everything here: units without fuel, water and ammunition cannot fight, and infantry left two stages without water start to die. ") +
                 "Be concrete and brief; write plain military English, one or two sentences per text field.")
 
     def commander_plans(self):
@@ -614,6 +745,14 @@ class Campaign:
         need = [k.replace("Ammo", "ammunition").lower() for k in self.lacks(o)] + ["water"] * self.thirsty(o)
         return "SHORT OF: " + (", ".join(need) or "nothing")
 
+    def returns(self):
+        """The bare count any chief would have on his desk."""
+        men = [o for o in self.agents.values() if o.units and self.alive(o)]
+        lost = sum(t for t, _ in self.opening.values()) - sum(u["toe_strength"] for o in men for u in self.alive(o))
+        name = lambda pool: ", ".join(o.title.removeprefix("Officer, ") for o in pool) or "none"
+        return (f"- Strength lost this stage: {max(0, lost)}\n- Short of fuel: {name([o for o in men if 'Fuel' in self.lacks(o)])}\n"
+                f"- Short of ammunition: {name([o for o in men if 'Ammo' in self.lacks(o)])}\n- Short of water: {name([o for o in men if self.thirsty(o)])}")
+
     def debrief(self, turn, stage):
         """Officers with something to tell report to their commander, the four commanders to the chief, and he to you."""
         when = {"turn": turn, "stage": stage}
@@ -626,6 +765,7 @@ class Campaign:
                 if told[o.id][1] >= 2:
                     jobs.append((o, self.persona(o, f"The stage is over and you report to your superior, the {cap.title}."),
                                  f"WHAT HAPPENED TO YOU THIS STAGE\n{told[o.id][0]}\nYou are {self.short_of(o)}.\n\nYOUR ORDERS WERE\n{o.task or 'hold'}, {o.objective or 'present position'}. {o.orders}\n\n"
+                                 f"{self.memory(o)}\n\n"
                                  "In one or two sentences: how did it go and what did it cost? Claim no event, loss or shortage that is not listed above.", obj(report=TEXT)))
         said = {}
         for (o, *_), out in zip(jobs, self.ask_all(jobs)):
@@ -658,11 +798,15 @@ class Campaign:
         a = self.agents["commander"]
         out = self.ask(a, self.persona(a, "The stage is over and you report to the supreme leader."),
                        f"HIS DIRECTIVES\n{self.directive}\n\nYOUR PLAN WAS\n{a.orders}\n\nYOUR COMMANDERS REPORT\n" + "\n".join(self.heard)
-                       + f"\n\nKEY PLACES BEFORE\n{self.key_before}\n\nKEY PLACES NOW\n{self.key_places()}\n\nTell him in two or three sentences how the stage went and what mattered "
-                       "most, then what you propose to do next. Where your commanders contradict the key places, trust the key places.", obj(verdict=verdict, report=TEXT, next=TEXT))
+                       + f"\n\nTHE STRENGTH RETURNS\n{self.returns()}"
+                       + f"{self.memory(a)}\n\nKEY PLACES BEFORE\n{self.key_before}\n\nKEY PLACES NOW\n{self.key_places()}\n\nTell him in two or three sentences how the stage went and what mattered "
+                       "most, then what you propose to do next. Where your commanders contradict the key places or the returns, trust those. Blame no shortage the returns don't show. "
+                       "Finish with one question on the decision you most need from him, and two or three short answers he could give, each a clear order of at most twelve words. "
+                       "The answers must really differ, for instance in which place comes first or how much to risk.",
+                       obj(verdict=verdict, report=TEXT, next=TEXT, question=TEXT, answers={"type": "array", "items": TEXT, "minItems": 2, "maxItems": 3}))
         if out:
             a.report = out["report"]
-            self.say("debrief", out["report"], a.id, verdict=out["verdict"], next=out["next"], **when)
+            self.say("debrief", out["report"], a.id, verdict=out["verdict"], next=out["next"], question=out["question"], answers=out["answers"], **when)
         for x in self.agents.values():
             self.publish("agent", self.view(x))
 
@@ -990,15 +1134,26 @@ class Campaign:
             (text, items), oops = self.choice(o, pick, menus[o.id])
             if pick:
                 o.report = pick["report"]
-            self.fighting = o.id
+            self.fighting, target = o.id, next((h for t, i, _, h in asks[o.id] if i is items), None)
+            strength = lambda: sum(u["toe_strength"] for u in self.alive(o))
+            had = strength()
             res = self.do(items, o.report)
             self.fighting = None
             ok = bool(res) and all(r.get("ok") for r in res)
+            came = ""
+            if ok and target:
+                self.striking = o.id  # his losses belong to this headline
+                self.refresh()
+                self.striking = None
+                lost, shelled = had - strength(), "assault" not in text
+                came = ("the enemy is gone from there" if target not in self.enemy else "the enemy holds on") + (f", {lost} strength lost" if lost > 0 else "")
+                self.headline(f"{o.title.removeprefix('Officer, ')} {'shelled' if shelled else 'attacked'} {self.geo.where(target)}: {came}",
+                              "good" if target not in self.enemy else "bad" if lost > 0 else "plain", target, o.id)
             fought |= ok
             if not ok:
                 declined.add(o.id)
             act = text.split(":")[0] + oops
-            note = "" if not items else " (carried out)" if ok else " (refused: " + str(res[0].get("why") or res[0].get("error"))[:140] + ")"
+            note = "" if not items else f" ({came or 'carried out'})" if ok else " (refused: " + str(res[0].get("why") or res[0].get("error"))[:140] + ")"
             o.log.append(act + note)
             if items:
                 o.deeds.append(act + note)
@@ -1107,7 +1262,9 @@ class Campaign:
                 drop = [cmd("UnloadConvoy", commodity=k, amount=v - (keep if k == "Water" else 0))
                         for k in CARGO if (v := now["cargo"][k.lower()]) > (keep if k == "Water" else 0)]
                 if drop and self.do([cmd("RefuelConvoy"), *drop], report):  # his own tanks first, or the trucks are stranded
-                    note = "arrived and unloaded " + ", ".join(d["command"]["UnloadConvoy"]["commodity"].lower() for d in drop)
+                    goods = " and ".join({"Ammo": "ammunition"}.get(k := d["command"]["UnloadConvoy"]["commodity"], k.lower()) for d in drop)
+                    note = "arrived and unloaded " + goods
+                    self.headline(f"Convoy {n + 1} delivered {goods} at {self.geo.where(dest)}", "good", dest, o.id)
                 self.refresh()
             elif now["at"] == conv["at"] and dest != conv["at"]:
                 why = next((r.get("reason") or r.get("error") for r in reversed(res) if not r.get("ok")), "no progress")
@@ -1225,6 +1382,8 @@ class Campaign:
         res = self.do([{"command": c} for _, (_, c) in flown], out["report"])
         done = [f"{planes} planes: {t}" for (t, (planes, _)), r in zip(flown, res) if r.get("ok")]
         cap.deeds += done
+        if done:
+            self.headline(f"The air force flew {len(done)} mission{'s' if len(done) > 1 else ''}: " + "; ".join(t.split(": ", 1)[1] for t in done), "plain", None, cap.id)
         self.say("orders", out["report"], cap.id, action=("Missions flown: " + "; ".join(done)) if done else "No missions flown")
         self.publish("agent", self.view(cap))
 

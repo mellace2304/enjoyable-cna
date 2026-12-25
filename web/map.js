@@ -30,6 +30,7 @@ class DeskMap {
     this.s = Math.min(40, this.c.clientWidth / (x1 - x0), this.c.clientHeight / (y1 - y0));
     this.ox = this.c.clientWidth / 2 - (x0 + x1) / 2 * this.s; this.oy = this.c.clientHeight / 2 - (y0 + y1) / 2 * this.s; this.draw();
   }
+  look(h) { if (this.s < 16) this.s = 22; const [x, y] = this.world(h); this.ox = this.c.clientWidth / 2 - x * this.s; this.oy = this.c.clientHeight / 2 - y * this.s; this.draw(); }
   pick(x, y) {
     let best = null, bd = this.s;
     for (const h of this.map?.hexes || []) { const [a, b] = this.xy([h.col, h.row]), d = Math.hypot(a - x, b - y); if (d < bd) { bd = d; best = h; } }

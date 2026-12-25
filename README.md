@@ -50,16 +50,25 @@ We found the five titles but not the rulebook's description of each job, so the 
 enemy moves to the Front-line Commander.
 
 **Reports come back up.** When a stage ends, officers with something to tell report to their commander, the four commanders report to the
-Commander-in-Chief, and he reports to you. Each hears only what the one below chose to say, so a hopeless staff will mislead you.
+Commander-in-Chief, and the chief reports to you, usually with a question and a few answers you can give with one tap. Each is told what truly
+happened to their own command and hears the rest from those below, so a hopeless staff will still mislead you. The headlines don't lie; compare.
 
-**On the page.** The strip along the top shows where the game is in its turn: hover over or tap an icon for its name; blue steps are yours, red the
-enemy's. Click a person to see their units and airfields ringed on the map, only the dispatches that concern them, and to address them.
-The small arrows fold away the people under someone.
+**Talking to them.** Reports arrive as messages in the conversation, and you can reply to any of them: ask why, praise, or scold. Whoever you talk to
+judges whether you gave an order or were just talking, and the label under your message says which. Click it if they got it wrong.
+They remember the last few things you said to each other.
+
+**At a glance.** The top bar shows your strength, the share of it that has fuel, ammunition and water, aircraft ready, and who holds the places that
+matter; click a supply figure to see who has none. **Headlines** lists each stage's gains, losses and their causes.
+"Notify me" plays a soft chime when the war stops for you or your commander has a question, with a desktop notice if the page is in the background
+(browsers allow those only on localhost or HTTPS).
+
+**On the page.** The strip under the top bar shows where the game is in its turn: hover over or tap an icon for its name; blue steps are yours, red the
+enemy's. Click a person to see their units and airfields ringed on the map and to talk to them. The small arrows fold away the people under someone.
 
 Models never write raw engine commands. Each rank picks from places and actions the harness lists, so a small model
 can't issue an order that makes no sense, and the engine still checks every move. Your side only sees what fog of war allows.
 
-**Interjecting.** Write at any time. A message to the commander takes effect at the next safe point: he re-plans, and
+**Interjecting.** Write at any time. An order to the commander takes effect at the next safe point: the staff re-plans, and
 everyone who hasn't moved yet gets new orders. You can also address one commander or officer directly; that overrides their orders
 once, the next time they decide. "Stop for me" sets when the game waits for you.
 

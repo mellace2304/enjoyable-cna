@@ -12,6 +12,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,6 +115,30 @@ def extract_json(text):
     return json.JSONDecoder().raw_decode(text[start:])[0]
 
 
+class Gate:
+    """Lets `size` requests through at once; when there is a queue, whoever is talking to the player goes first."""
+
+    def __init__(self, size):
+        self.free, self.queue, self.cv, self.ticket = size, [], threading.Condition(), 0
+
+    @contextmanager
+    def turn(self, first=False):
+        with self.cv:
+            self.ticket += 1
+            me = (not first, self.ticket)
+            self.queue.append(me)
+            self.cv.wait_for(lambda: self.free and min(self.queue) == me)
+            self.queue.remove(me)
+            self.free -= 1
+            self.cv.notify_all()
+        try:
+            yield
+        finally:
+            with self.cv:
+                self.free += 1
+                self.cv.notify_all()
+
+
 class LLM:
     def __init__(self, on_call=None):
         self.on_call = on_call or (lambda rec: None)
@@ -124,7 +149,7 @@ class LLM:
         with self.lock:
             self.cfg = load_config()
             self.secrets = load_secrets()
-            self.gates = {n: threading.BoundedSemaphore(p["concurrency"]) for n, p in self.cfg["providers"].items()}
+            self.gates = {n: Gate(max(1, p["concurrency"])) for n, p in self.cfg["providers"].items()}
             self.modes = {n: p.get("structured", "json_schema") for n, p in self.cfg["providers"].items()}
 
     def _key(self, name):
@@ -144,7 +169,7 @@ class LLM:
     def models(self, name):
         return sorted(m["id"] for m in self._http(name, "/models", timeout=15)["data"])
 
-    def _complete(self, ref, role, messages, schema):
+    def _complete(self, ref, role, messages, schema, first=False):
         name = ref["provider"]
         if name not in self.gates:
             raise LLMError(f"no provider called {name}")
@@ -158,7 +183,7 @@ class LLM:
             elif mode == "json_object":
                 body["response_format"] = {"type": "json_object"}
             try:
-                with self.gates[name]:
+                with self.gates[name].turn(first):
                     out = self._http(name, "/chat/completions", body)
                 return out["choices"][0]["message"].get("content") or "", out.get("usage") or {}
             except urllib.error.HTTPError as e:
@@ -176,7 +201,7 @@ class LLM:
                 raise LLMError(f"{name}: {e}")
         raise LLMError(f"{name} kept refusing the request")
 
-    def ask(self, rank, agent, system, user, schema, heat=0):
+    def ask(self, rank, agent, system, user, schema, heat=0, first=False):
         """One decision. Raises LLMError if the role's model and its fallback both fail."""
         role = self.cfg["roles"][rank]
         role = role | {"temperature": min(1.5, role["temperature"] + heat)}
@@ -189,7 +214,7 @@ class LLM:
                 rec = {"agent": agent, "rank": rank, "provider": ref["provider"], "model": ref["model"],
                        "system": system, "user": messages[-1]["content"]}
                 try:
-                    text, usage = self._complete(ref, role, messages, schema)
+                    text, usage = self._complete(ref, role, messages, schema, first)
                 except LLMError as e:
                     last = str(e)
                     self.on_call({**rec, "seconds": time.time() - t, "error": last})

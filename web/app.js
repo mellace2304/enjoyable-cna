@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
-let S = null, agents = new Map(), chosen = null, feedN = 0;
+let S = null, agents = new Map(), chosen = null, feedN = 0, tab = 'chat';
 const folded = new Set(JSON.parse(localStorage.getItem('folded') || '[]'));
 const map = new DeskMap($('map'), pickHex);
 
@@ -16,11 +16,11 @@ async function load() {
   loading++; try { await fresh(); } finally { if (!--loading) missed.splice(0).forEach(hear); }
 }
 async function fresh() {
-  S = await api('state'); agents = new Map(); $('feed').replaceChildren(); feedN = 0; chosen = null;
-  if (!S.opts) { $('speak').hidden = true; $('newGame').showModal(); return; }
+  S = await api('state'); agents = new Map(); $('feed').replaceChildren(); feedN = 0; chosen = null; resetTalk();
+  $('control').hidden = !S.opts; if (!S.opts) { $('speak').hidden = true; $('newGame').showModal(); return; }
   $('speak').hidden = false; $('pauseAfter').value = S.pause_after;
   S.agents.forEach(a => agents.set(a.id, a)); map.setMap(S.map); map.board = S.board.own ? S.board : null;
-  S.feed.forEach(signal); talk(); tree(); when(); tick(); meter(S.calls); hold(); front(); if (S.over) over(S.over);
+  S.headlines ||= []; S.feed.forEach(signal); chat(); news(); stats(); tree(); when(); tick(); meter(S.calls); hold(); front(); if (S.over) over(S.over);
 }
 const near = () => { const b = map.board; if (!b) return []; // the front: own forces near the enemy, plus those enemies
   const d = (a, c) => Math.abs(a[0] - c[0]) + Math.abs(a[1] - c[1]);
@@ -29,7 +29,12 @@ const front = () => map.map && map.fit(near());
 const tick = () => typeof drawClock === 'function' && drawClock($('clock'), S.clock, S.side); // a server from before the tracker doesn't send it
 function when() { const s = S.status; $('when').textContent = s.date ? `${S.side}. ${s.date}. Turn ${s.game_turn} of ${S.opts.turns}${S.clock?.phase ? '' : `, stage ${s.operations_stage}: ${PHASE[s.phase] || s.phase}`}. ${s.weather} weather.` : S.label; }
 function meter(c) { $('meter').textContent = c.count ? `${c.count} decisions, ${((c.tokens_in + c.tokens_out) / 1000).toFixed(1)}k tokens${c.failed ? `, ${c.failed} rejected` : ''}` : ''; }
-function hold() { $('hold').textContent = S.over ? '' : S.paused || ''; $('toggle').textContent = S.paused ? 'Continue' : 'Pause'; $('send').textContent = S.paused ? 'Send and continue' : 'Interject'; }
+function hold() { // why the war is standing still, and the button that sets it going again
+  const p = S.over ? '' : S.paused || '', first = !!p && !S.directive;
+  $('hold').textContent = S.over ? 'This game is over.' : first ? 'Tell your commander what you want, and the war begins.' : p || 'The war is running.';
+  $('control').classList.toggle('waiting', !!p); $('toggle').hidden = !!S.over || first; $('toggle').textContent = !p ? 'Pause' : /has a plan|is revised/.test(p) ? 'Approve and continue' : 'Continue';
+  $('send').textContent = first ? 'Begin' : 'Send'; attention(p && !/^Paused by you/.test(p) ? p : ''); chat();
+}
 
 const kids = b => [...agents.values()].filter(a => a.boss === b);
 const under = id => [agents.get(id), ...kids(id).flatMap(a => under(a.id))].filter(Boolean); // a person and everyone below them
@@ -40,15 +45,15 @@ function tree() {
     const open = below.length ? el('button', {type: 'button', className: 'fold', textContent: shut ? '▸' : '▾', onclick: () => fold(a.id)}) : el('span', {className: 'fold'});
     if (below.length) { open.setAttribute('aria-expanded', !shut); open.setAttribute('aria-label', `${shut ? 'Show' : 'Hide'} those under the ${a.title}`); }
     const e = el('button', {className: `agent ${a.rank} ${busy}${chosen === a.id ? ' on' : mine.has(a.id) ? ' under' : ''}`, type: 'button', onclick: () => choose(a.id)},
-      el('b', {textContent: a.title}), a.wits !== 'capable' || a.stung ? el('span', {className: 'wits', textContent: a.stung ? `${a.wits}, stung` : a.wits}) : null,
+      el('b', {textContent: a.title}), unread.get(a.id) ? el('span', {className: 'unread', textContent: unread.get(a.id), title: 'New messages for you'}) : null, a.wits !== 'capable' || a.stung ? el('span', {className: 'wits', textContent: a.stung ? `${a.wits}, stung` : a.wits}) : null,
       a.objective ? el('small', {textContent: `${a.task}: ${a.objective}`}) : shut ? el('small', {textContent: `${below.length} under command`}) : null);
     e.setAttribute('aria-pressed', chosen === a.id);
     return [el('div', {className: 'person ' + a.rank}, open, e), ...(shut ? [] : below.flatMap(row))]; };
   box.replaceChildren(...(all.length ? row(agents.get('commander')) : []));
   if (!all.length) box.textContent = 'Your staff will assemble when the game starts.';
-  const to = $('to'), v = to.value; to.replaceChildren(...(all.length ? all : [{id: 'commander', title: 'Commander-in-Chief'}]).map(a => el('option', {value: a.id, textContent: a.title}))); to.value = agents.has(v) ? v : 'commander';
+  const to = $('to'), v = to.value; to.replaceChildren(...(all.length ? all : [{id: 'commander', title: 'Commander-in-Chief'}]).map(a => el('option', {value: a.id, textContent: a.title}))); to.value = agents.has(v) ? v : 'commander'; mood();
   const pos = a => { const u = map.board?.own.find(u => a.units.includes(u.id)); return u && u.at; };
-  map.lit = new Set([...mine].flatMap(id => agents.get(id).units)); map.goals = []; map.rings = chosen ? spots(chosen) : [];
+  map.lit = new Set([...mine].flatMap(id => agents.get(id).units)); map.goals = []; if (chosen) glance = null; if (!glance) map.rings = chosen ? spots(chosen) : [];
   for (const a of agents.values()) { if (chosen && !mine.has(a.id)) continue; const at = a.units.length && pos(a), goal = at && a.objective && goalHex(a.objective); if (goal && goal.join() !== at.join()) map.goals.push([at, goal]); }
   map.draw();
 }
@@ -62,9 +67,9 @@ const CALIBRE = ['brilliant', 'capable', 'muddled', 'hopeless', 'mixed'];
 function goalHex(name) { // "enemy at 2 hexes W of Sollum" isn't a map label; only draw arrows to places we can pin down
   const h = S.map.hexes.find(h => h.label === name.replace(/^(enemy|dump) at /, '')); return h && [h.col, h.row]; }
 function choose(id) {
-  chosen = chosen === id ? null : id; $('to').value = chosen || 'commander'; tree(); talk(); const a = agents.get(chosen); if (!a) { $('card').hidden = true; return; }
+  chosen = chosen === id ? null : id; $('to').value = chosen || 'commander'; if (chosen) show('chat'); tree(); chat(true); const a = agents.get(chosen); if (!a) { $('card').hidden = true; return; }
   const at = spots(id); if (at.length) map.fit(at);
-  card(a.title, [a.stung && 'Stung by your shouting: one calibre sharper until the stage ends.', a.orders && `Orders: ${a.orders}`, a.objective && `Task: ${a.task}, ${a.objective}`, a.places?.length && `Squadrons at ${a.places.length} airfield${a.places.length > 1 ? 's' : ''}.`, a.report && `Last report: ${a.report}`].filter(Boolean));
+  card(a.title, [a.orders && `Orders: ${a.orders}`, a.objective && `Task: ${a.task}, ${a.objective}`, a.places?.length && `Squadrons at ${a.places.length} airfield${a.places.length > 1 ? 's' : ''}.`].filter(Boolean));
   // set what he is by nature: this man, or everyone of his rank
   const set = (label, who, now) => field(label, pick([['', 'choose'], ...CALIBRE], now, v => v && api('wits', {value: v, who}).catch(toast)));
   $('card').append(set('Calibre', a.id, a.nature), ...(a.rank === 'commander' ? [] : [set(a.rank === 'captain' ? 'All four commanders' : 'Every officer', a.rank, '')]));
@@ -82,7 +87,7 @@ function pickHex(h) {
 
 const GROUP = {top: ['leader', 'retort', 'plan', 'orders'], after: ['debrief'], fight: ['battle', 'enemy']};
 function signal(d) {
-  if (d.n < feedN) return; feedN = d.n + 1;
+  if (d.n < feedN) return; feedN = d.n + 1; if (!S.feed.includes(d)) { S.feed.push(d); arrived(d); }
   const name = {leader: 'You to ' + (d.title || 'Commander-in-Chief'), enemy: 'Enemy action', battle: 'Combat', adjutant: 'Adjutant'}[d.kind] || d.title + (d.kind === 'debrief' ? ` to ${d.to === 'leader' ? 'you' : d.to_title}` : '');
   const sub = d.orders || d.tasks, feed = $('feed'), low = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
   const e = el('article', {className: 'signal ' + d.kind}, el('header', {}, el('span', {textContent: name}), el('span', {textContent: d.turn ? `T${d.turn} S${d.stage}` : ''})), el('p', {textContent: d.kind === 'retort' ? `“${d.text}”` : d.text}),
@@ -90,15 +95,8 @@ function signal(d) {
     sub ? el('details', {}, el('summary', {textContent: 'Orders given'}), el('ul', {}, ...Object.entries(sub).map(([k, v]) => el('li', {textContent: `${k}: ${v}`})))) : null);
   e.d = d; e.hidden = hide(d); feed.append(e); if (low) feed.scrollTop = feed.scrollHeight;
 }
-// A conversation is what someone says, what is said to them, and the orders that name them.
-const heard = (d, a) => d.agent === a.id || d.to === a.id || a.title in (d.tasks || d.orders || {});
-const hide = d => { const f = $('filter').value, a = agents.get(chosen); return !!(f && !GROUP[f].includes(d.kind)) || !!(a && !heard(d, a)); };
-function talk() {
-  const a = agents.get(chosen), feed = $('feed'); [...feed.children].forEach(e => e.hidden = hide(e.d)); feed.scrollTop = feed.scrollHeight;
-  $('talk').hidden = !a; if (a) $('talk').replaceChildren(el('span', {textContent: `Only what concerns: ${a.title}`}), el('button', {type: 'button', textContent: 'Show all', onclick: () => choose(chosen)}));
-  $('words').placeholder = a && a.id !== 'commander' ? `Speak to: ${a.title}. This overrides their orders once.` : 'Tell your commander what you want, and how. For example: take Sidi Barrani quickly, but keep the infantry divisions supplied.';
-}
-$('filter').onchange = talk;
+const hide = d => { const f = $('filter').value; return !!f && !GROUP[f].includes(d.kind); };
+$('filter').onchange = () => { [...$('feed').children].forEach(e => e.hidden = hide(e.d)); };
 function over(r) { S.over = r; hold(); card(r.error ? 'The game stopped' : 'The game is over', r.error ? [r.error] : ['Axis', 'Commonwealth'].map(k => { const s = r.strength_on_map?.[k], v = r.victory_level?.[k]; return `${k}: ${s ? `${s.toe} strength in ${s.units} units` : 'no forces left'}${v && v !== 'None' ? `, ${v.toLowerCase()} victory` : ''}`; })
     .concat(r.victory_level && Object.values(r.victory_level).every(v => v === 'None') ? ['Nobody met their victory conditions.'] : [])); }
 
@@ -109,15 +107,13 @@ function listen() {
 }
 function hear(e) {
   const {kind, data} = e; if (kind === 'new') return void load().catch(toast); if (loading) return void missed.push(e); if (!S?.opts) return;
-  ({dispatch: signal, calls: meter, clock: c => { S.clock = c; later(tick); }, over, paused: p => { S.paused = p; hold(); }, phase: p => { S.status = p; when(); },
+  ({dispatch: signal, calls: meter, headline: h => { S.headlines.push(h); later(news); tickerAdd(h); }, understood: u => { const d = S.feed.find(d => d.n === u.n); if (d) { d.taken = u.taken; later(chat); } }, clock: c => { S.clock = c; later(tick); }, over, paused: p => { S.paused = p; later(hold); }, phase: p => { S.status = p; when(); },
       staff: l => { l.forEach(a => agents.set(a.id, a)); tree(); }, agent: a => { agents.set(a.id, a); later(tree); },
       wits: w => { S.wits = w.wits; w.agents.forEach(a => agents.set(a.id, a)); tree(); },
-      board: b => { const first = !map.board; S.board = map.board = b.board; S.status = b.status; when(); later(tree); if (first) front(); }}[kind] || (() => {}))(data);
+      board: b => { const first = !map.board; S.board = map.board = b.board; S.status = b.status; when(); later(tree); later(stats); if (first) front(); }}[kind] || (() => {}))(data);
 }
 const pending = new Set(); const later = f => { if (!pending.has(f)) { pending.add(f); requestAnimationFrame(() => { pending.delete(f); f(); }); } };
 
-$('speak').onsubmit = e => { e.preventDefault(); const text = $('words').value.trim(); if (!text && !S.paused) return;
-  api('say', {text, to: $('to').value, go: true}).then(() => $('words').value = '').catch(toast); };
 $('words').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('speak').requestSubmit(); } };
 $('toggle').onclick = () => api(S.paused ? 'resume' : 'pause', {}).catch(toast);
 $('pauseAfter').onchange = e => api('pause_after', {value: e.target.value}).catch(toast);
@@ -148,4 +144,3 @@ async function test(n) { const note = $('staffingNote'); note.textContent = `Ask
 $('openStaffing').onclick = async () => { try { cfg = await api('config'); $('staffingNote').textContent = ''; staffing(); $('staffing').showModal(); } catch (e) { toast(e); } };
 $('addProvider').onclick = () => { const n = prompt('Name for this provider'); if (n && !cfg.providers[n]) { cfg.providers[n] = {base_url: 'https://', api_key_env: '', concurrency: 2, structured: 'json_schema', extra: {}}; staffing(); } };
 $('staffing').onclose = () => { if ($('staffing').returnValue === 'ok') { for (const p of Object.values(cfg.providers)) delete p.has_key; api('config', cfg).catch(toast); } $('staffing').returnValue = ''; };
-load().then(listen).catch(toast);

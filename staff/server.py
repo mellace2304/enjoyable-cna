@@ -81,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403, {"error": "local use only"})
         if self.path == "/":
             return self.send(200, (ROOT / "web/index.html").read_bytes(), "text/html; charset=utf-8")
-        if self.path in ("/app.js", "/clock.js", "/map.js", "/style.css"):
+        if self.path in ("/app.js", "/clock.js", "/talk.js", "/map.js", "/style.css"):
             return self.send(200, (ROOT / "web" / self.path[1:]).read_bytes(), "text/css" if self.path.endswith("css") else "text/javascript")
         if self.path == "/api/state":
             return self.send(200, desk.game.snapshot(True) if desk.game else {"scenarios": SCENARIOS})
@@ -138,10 +138,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/say":
             text = str(b.get("text", "")).strip()[:4000]
             if text:
-                game.leader_says(text, b.get("to", "commander"))
+                game.leader_says(text, b.get("to", "commander"), b.get("order"), b.get("about"))
             if b.get("go") and game.paused:
                 game.resume()
             return
+        if self.path == "/api/retake":
+            return game.retake(b.get("n"), bool(b.get("order")))
         if self.path == "/api/pause":
             return game.pause()
         if self.path == "/api/resume":

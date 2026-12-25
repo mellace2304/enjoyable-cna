@@ -11,7 +11,8 @@
 <header>
   <h1>Desert Staff</h1>
   <p id="when">No game running</p>
-  <p id="meter"></p>
+  <div id="stats" aria-label="Your army at a glance"></div>
+  <button id="notify" type="button" aria-pressed="false" title="A soft chime, and a desktop notice if this page is in the background, when your commander needs you">Notify me: off</button>
   <button id="openStaffing">Models</button>
   <button id="openNew">New game</button>
 </header>
@@ -21,22 +22,27 @@
   <section id="board" aria-label="Map">
     <canvas id="map" tabindex="0" aria-label="Map of the theatre. Drag to move, scroll to zoom."></canvas>
     <div id="card" hidden></div>
+    <div id="ticker" aria-live="polite"></div>
     <div id="mapTools"><button id="fit">Show front</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">&minus;</button></div>
   </section>
-  <section id="signals" aria-label="Dispatches">
-    <div class="bar"><h2>Dispatches</h2>
-      <label>Show <select id="filter"><option value="">everything</option><option value="top">plans and orders</option><option value="after">reports up the chain</option><option value="fight">fighting</option></select></label></div>
-    <div id="talk" hidden></div>
-    <div id="feed" aria-live="polite"></div>
+  <section id="signals" aria-label="Conversation and news">
+    <div role="tablist" id="tabs"><button type="button" role="tab" data-tab="chat" aria-selected="true">Conversation</button><button type="button" role="tab" data-tab="news" aria-selected="false">Headlines</button><button type="button" role="tab" data-tab="log" aria-selected="false">Full log</button></div>
+    <div id="chatPane" class="pane">
+      <div class="bar"><label for="to">With</label><select id="to"><option value="commander">Commander-in-Chief</option></select><span id="mood"></span></div>
+      <div id="chat" aria-live="polite"></div>
+      <div id="quick"></div>
+      <div id="replying" hidden></div>
+      <form id="speak"><textarea id="words" rows="2" aria-label="Your message"></textarea><button type="submit" id="send">Send</button></form>
+    </div>
+    <div id="newsPane" class="pane" hidden></div>
+    <div id="logPane" class="pane" hidden>
+      <div class="bar"><label>Show <select id="filter"><option value="">everything</option><option value="top">plans and orders</option><option value="after">reports up the chain</option><option value="fight">fighting</option></select></label><span id="meter"></span></div>
+      <div id="feed"></div>
+    </div>
+    <div id="control" hidden><p id="hold" role="status"></p><button type="button" id="toggle">Pause</button>
+      <label>Stop for me <select id="pauseAfter"><option value="plan">when a plan is ready</option><option value="stage">after each stage</option><option value="turn">after each turn</option><option value="never">never</option></select></label></div>
   </section>
 </main>
-<form id="speak">
-  <div id="hold"></div>
-  <label for="to">To</label><select id="to"><option value="commander">Commander-in-Chief</option></select>
-  <textarea id="words" rows="2" aria-label="Your directive" placeholder="Tell your commander what you want, and how. For example: take Sidi Barrani quickly, but keep the infantry divisions supplied."></textarea>
-  <div class="go"><button type="submit" id="send">Send</button><button type="button" id="toggle">Pause</button>
-  <label>Stop for me <select id="pauseAfter"><option value="plan">when a plan is ready</option><option value="stage">after each stage</option><option value="turn">after each turn</option><option value="never">never</option></select></label></div>
-</form>
 
 <dialog id="newGame"><form method="dialog">
   <h2>New game</h2>
@@ -63,6 +69,6 @@
   <menu><button value="cancel">Cancel</button><button value="ok" class="main">Save</button></menu>
 </form></dialog>
 <div id="toast" role="alert" hidden></div>
-<script src="/map.js"></script><script src="/clock.js"></script><script src="/app.js"></script>
+<script src="/map.js"></script><script src="/clock.js"></script><script src="/app.js"></script><script src="/talk.js"></script>
 </body>
 </html>
