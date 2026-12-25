@@ -130,7 +130,7 @@ Each game leaves a folder in `runs/`: `calls.jsonl` has every prompt and reply, 
 
 ## Licence and credits
 
-Desert Staff is under the MIT licence (`LICENSE`).
+Desert Staff is under the MIT licence (`LICENSE`). The engine keeps its own notice in `engine/LICENSE`.
 
 Engine: cna-sim, commit `5feac2c`, copyright 2026 Mason Watts, MIT licence (`engine/LICENSE`). We left out its
 `docs/source-materials` folder, which holds excerpts of the published rulebook that the licence doesn't cover, along with its
