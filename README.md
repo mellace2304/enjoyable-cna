@@ -5,7 +5,7 @@ rest: a commander-in-chief, four senior commanders, and an officer for every div
 
 The rules engine is adapted from [cna-sim](https://github.com/MasonWatts/cna-sim) by Mason Watts (MIT), an open-source
 simulation of the 1979 board game *The Campaign for North Africa*. This is an unofficial fan project. See
-[Credits](#credits).
+[Licence and credits](#licence-and-credits).
 
 ## Start
 
@@ -128,7 +128,9 @@ Each game leaves a folder in `runs/`: `calls.jsonl` has every prompt and reply, 
   skirmish replays exactly.
 - The full campaign scenario starts, but its order of battle is about four times larger and it hasn't been tuned.
 
-## Credits
+## Licence and credits
+
+Desert Staff is under the MIT licence (`LICENSE`).
 
 Engine: cna-sim, commit `5feac2c`, copyright 2026 Mason Watts, MIT licence (`engine/LICENSE`). We left out its
 `docs/source-materials` folder, which holds excerpts of the published rulebook that the licence doesn't cover, along with its
