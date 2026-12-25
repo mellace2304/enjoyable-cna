@@ -1,0 +1,267 @@
+// data/ob/german.ron — German (DAK) Order of Battle (§4.44c). Reference data (D12).
+//
+// CHART-VERIFIED (D14 retired for these formations, 2026-08-30): the six loaded DAK formations were
+// checked unit-by-unit against the §4.44c German OA sheets (transcribed from the rulebook PDF to
+// docs/source-materials/de-ob-4.44c.transcribed.md, pages 162–166) and the corrected [4.46c] German
+// Unit Characteristics chart (PDF p171). This replaced the earlier category-guessed ids with the
+// counter id-codes from the OA sheets. Note: the OA sheets render the halftrack-infantry code as
+// "j", but the §4.46c chart has no "j" — it is "i" (i/j typeface ambiguity), so Schutzen (halftrack)
+// battalions use "i" here. Tank/Panzer battalions use "f" (the Tank Bn-Eq code, per the corrected
+// characteristics). Weapon-name strings are mapped to §4.47-49 keys; a few genuinely unkeyed strings
+// (7.5cm light infantry guns, Pz I) are Organic/omitted rather than invented.
+//
+// FULL ROSTER PROMOTED (2026-08-31): the remaining five §4.44c sheets were added from the
+// chart-verified transcription — 300th Oasis Battalion, Unassigned Infantry Units, Kampfgruppen
+// HQ's (dynamic pool), Non-Divisional Artillery Units, and Unassigned Anti-Air Units — for all
+// 11 German OA formations. Ids copied verbatim from the sheets; every weapon name maps to an
+// exact §4.49 key in data/reference/weapons/german.ron. Pool sheets (no owning HQ) list their
+// units independently (parent ""); only the 155th Artillery Regt keeps its I/II/III battalions.
+(
+    formations: [
+        (
+            name: "5 Leichte / 21 Panzer Division",
+            org_size: Division,
+            basic_morale: 2,
+            units: [
+                (name: "5th Leichte Panzer Div HQ", abbr: "5 Le",  id: "c", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 21, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "21st Panzer Div HQ",         abbr: "21",    id: "c", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 58, stage: 2), parent: "", unit_type: Some(Armor)),
+                (name: "5th Panzer Regt HQ",         abbr: "5 Pz",  id: "c", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 2), parent: "21st Panzer Div HQ", unit_type: Some(Armor)),
+                (name: "I/5 Panzer Bn",              abbr: "I/5",   id: "f", comp: Weapons([("Pz II", 4), ("Pz III E", 1), ("Pz III H", 7), ("Pz IV D", 1)]), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 1), parent: "5th Panzer Regt HQ", unit_type: Some(Armor)),
+                (name: "II/5 Panzer Bn",             abbr: "II/5",  id: "f", comp: Weapons([("Pz II", 5), ("Pz III H", 6), ("Pz IV D", 2), ("Pz IV E", 1)]), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "5th Panzer Regt HQ", unit_type: Some(Armor)),
+                (name: "2nd Machinegewehr Bn",       abbr: "2",     id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 2), parent: "21st Panzer Div HQ", unit_type: Some(MotorizedMachineGunInfantry)),
+                (name: "8th Machinegewehr Bn",       abbr: "8",     id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 26, stage: 1), parent: "21st Panzer Div HQ", unit_type: Some(MotorizedMachineGunInfantry)),
+                (name: "39th Panzerjaeger Bn",       abbr: "39",    id: "x", comp: Weapons([("3.7cm Pak 35/36", 5), ("5cm Pak 38", 3)]), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "21st Panzer Div HQ", unit_type: Some(AntiTank)),
+                (name: "605th SP Panzerjaeger Bn",   abbr: "605",   id: "y", comp: Weapons([("Pzjg 1 (SP)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 3), parent: "21st Panzer Div HQ", unit_type: Some(TankDestroyer)),
+                (name: "I/75 Artillery Bn",          abbr: "I/75",  id: "v", comp: Weapons([("10.5cm (K18) Medium Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 23, stage: 1), parent: "21st Panzer Div HQ", unit_type: Some(Artillery)),
+                (name: "I/33 Flak Bn",               abbr: "I/33",  id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 3), parent: "21st Panzer Div HQ", unit_type: Some(AntiAir)),
+                (name: "606 Flak Bn",                abbr: "606",   id: "cc", comp: Weapons([("Heavy AA (88mm Flak)", 4)]), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "21st Panzer Div HQ", unit_type: Some(HeavyAntiAir)),
+                (name: "3rd Aufklarungs Bn",         abbr: "3",     id: "ff", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "21st Panzer Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "200th Pioneer Bn",           abbr: "200",   id: "gg", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "21st Panzer Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        (
+            name: "Sonderverband 288",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "Sonderverband 288 HQ",    abbr: "288 Son", id: "e", comp: Organic(Normal),    org_size: StandardBrigade, arrival: Turn(game_turn: 76, stage: 2), parent: "", unit_type: Some(MotorizedInfantry)),
+                (name: "2/288 Gebirgs Inf Bn",    abbr: "2",       id: "m", comp: Organic(Under(3)),  org_size: Battalion, arrival: Turn(game_turn: 76, stage: 2), parent: "Sonderverband 288 HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "3/288 Schwere Inf Bn",    abbr: "3",       id: "p", comp: Organic(Normal),    org_size: Battalion, arrival: Turn(game_turn: 76, stage: 2), parent: "Sonderverband 288 HQ", unit_type: Some(MotorizedHeavyWeaponsInfantry)),
+                (name: "4/288 Machinegewehr Bn",  abbr: "4",       id: "q", comp: Organic(Normal),    org_size: Battalion, arrival: Turn(game_turn: 76, stage: 2), parent: "Sonderverband 288 HQ", unit_type: Some(MotorizedMachineGunInfantry)),
+                (name: "288 Panzerjaeger Bn",     abbr: "288 Pz",  id: "y", comp: Weapons([("5cm Pak 38", 2)]), org_size: Battalion, arrival: Turn(game_turn: 76, stage: 2), parent: "Sonderverband 288 HQ", unit_type: Some(AntiTank)),
+                (name: "288 Pioneer Coy",         abbr: "288 Pi",  id: "gg", comp: Organic(Normal),   org_size: Company, arrival: Turn(game_turn: 76, stage: 2), parent: "Sonderverband 288 HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        (
+            name: "15 Panzer Division",
+            org_size: Division,
+            basic_morale: 2,
+            units: [
+                (name: "15th Panzer Div HQ",       abbr: "15",     id: "c", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 29, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "8th Panzer Regt HQ",       abbr: "8 Pz",   id: "e", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 31, stage: 2), parent: "15th Panzer Div HQ", unit_type: Some(Armor)),
+                (name: "I/8 Panzer Bn",            abbr: "I/8",    id: "f", comp: Weapons([("Pz II", 4), ("Pz III H", 8), ("Pz IV E", 2)]), org_size: Battalion, arrival: Turn(game_turn: 31, stage: 2), parent: "8th Panzer Regt HQ", unit_type: Some(Armor)),
+                (name: "II/8 Panzer Bn",           abbr: "II/8",   id: "f", comp: Weapons([("Pz II", 4), ("Pz III H", 7), ("Pz IV D", 4)]), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 1), parent: "8th Panzer Regt HQ", unit_type: Some(Armor)),
+                (name: "200th Schutzen Regt HQ",   abbr: "200",    id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 27, stage: 2), parent: "15th Panzer Div HQ", unit_type: Some(SupportGroup)),
+                (name: "15th Kradschutzen Bn",     abbr: "15/200", id: "g", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 27, stage: 2), parent: "200th Schutzen Regt HQ", unit_type: Some(MotorcycleInfantry)),
+                (name: "15th Schutzen Bde HQ",     abbr: "15 Sch", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 28, stage: 1), parent: "15th Panzer Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "104th Schutzen Regt HQ",   abbr: "104",    id: "d", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 28, stage: 1), parent: "15th Schutzen Bde HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/104 Schutzen Bn",        abbr: "I/104",  id: "i", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 1), parent: "104th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/104 Schutzen Bn",       abbr: "II/104", id: "i", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 1), parent: "104th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "115th Schutzen Regt HQ",   abbr: "115",    id: "d", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 30, stage: 1), parent: "15th Schutzen Bde HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/115 Schutzen Bn",        abbr: "I/115",  id: "i", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 1), parent: "115th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/115 Schutzen Bn",       abbr: "II/115", id: "i", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 1), parent: "115th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "33rd Panzerjaeger Bn",     abbr: "33 Pz",  id: "x", comp: Weapons([("3.7cm Pak 35/36", 5), ("5cm Pak 38", 3)]), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 3), parent: "15th Panzer Div HQ", unit_type: Some(AntiTank)),
+                (name: "33rd Artillery Regt",      abbr: "33 Ar",  id: "u", comp: Weapons([("15cm (sIG33) Medium Infantry Gun", 2)]), org_size: Battalion, arrival: Turn(game_turn: 33, stage: 1), parent: "15th Panzer Div HQ", unit_type: Some(Artillery)),
+                (name: "I/115 Artillery Bn",       abbr: "I/115 A", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 2), parent: "15th Panzer Div HQ", unit_type: Some(Artillery)),
+                (name: "140th Artillery Regt",     abbr: "140",    id: "u", comp: Weapons([("15cm (K18) Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 34, stage: 2), parent: "15th Panzer Div HQ", unit_type: Some(Artillery)),
+                (name: "33rd Aufklarungs Bn",      abbr: "33 Au",  id: "ee", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 3), parent: "15th Panzer Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "33rd Pioneer Bn",          abbr: "33 Pi",  id: "gg", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 1), parent: "15th Panzer Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 300th Oasis Battalion (§4.44c, PDF p163). An administrative — not operational — HQ:
+        // the thirteen companies are independent company-level units (footnote a), so each
+        // carries parent "". All arrive at full TOE (N) on id "r" (Infantry Coy-Equivalent).
+        (
+            name: "300th Oasis Battalion",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "1st Oasis Koy",  abbr: "1",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 25, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "2nd Oasis Koy",  abbr: "2",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 25, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "3rd Oasis Koy",  abbr: "3",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 25, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "4th Oasis Koy",  abbr: "4",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 27, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "5th Oasis Koy",  abbr: "5",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 29, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "6th Oasis Koy",  abbr: "6",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 30, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "7th Oasis Koy",  abbr: "7",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 30, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "8th Oasis Koy",  abbr: "8",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 31, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "9th Oasis Koy",  abbr: "9",  id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 31, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "10th Oasis Koy", abbr: "10", id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 33, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "11th Oasis Koy", abbr: "11", id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 34, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "12th Oasis Koy", abbr: "12", id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 35, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "13th Oasis Koy", abbr: "13", id: "r", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 39, stage: 1), parent: "", unit_type: Some(Infantry)),
+            ],
+        ),
+        (
+            name: "164 Leichte Afrika Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "164th Leichte Div HQ",         abbr: "164 Le", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 93, stage: 1), parent: "", unit_type: Some(MotorizedInfantry)),
+                (name: "125th Panzergrenadier Regt HQ", abbr: "125",   id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 93, stage: 3), parent: "164th Leichte Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/125 Panzergrenadier Bn",     abbr: "I/125",  id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 3), parent: "125th Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/125 Panzergrenadier Bn",    abbr: "II/125", id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 3), parent: "125th Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/125 Panzergrenadier Bn",   abbr: "III/125", id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 3), parent: "125th Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "382nd Panzergrenadier Regt HQ", abbr: "382",   id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 94, stage: 1), parent: "164th Leichte Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/382 Panzergrenadier Bn",     abbr: "I/382",  id: "k", comp: Organic(Over(8)), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 1), parent: "382nd Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/382 Panzergrenadier Bn",    abbr: "II/382", id: "k", comp: Organic(Over(8)), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 1), parent: "382nd Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/382 Panzergrenadier Bn",   abbr: "III/382", id: "k", comp: Organic(Over(8)), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 1), parent: "382nd Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "433rd Panzergrenadier Regt HQ", abbr: "433",   id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 95, stage: 3), parent: "164th Leichte Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/433 Panzergrenadier Bn",     abbr: "I/433",  id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 3), parent: "433rd Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/433 Panzergrenadier Bn",    abbr: "II/433", id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 3), parent: "433rd Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/433 Panzergrenadier Bn",   abbr: "III/433", id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 3), parent: "433rd Panzergrenadier Regt HQ", unit_type: Some(MotorizedInfantry)),
+                // Counter prints "164" (the division number), but the unit is the 165th Aufklarungs Bn;
+                // abbr kept as "165" by choice (verified 2026-09-16, Axis OB p147-166 pass).
+                (name: "165th Aufklarungs Bn",         abbr: "165",    id: "ff", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 2), parent: "164th Leichte Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "609 Flak Bn",                  abbr: "609",    id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "164th Leichte Div HQ", unit_type: Some(AntiAir)),
+                (name: "220th Artillery Regt HQ",      abbr: "220",    id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 95, stage: 1), parent: "164th Leichte Div HQ", unit_type: Some(Artillery)),
+                (name: "I/220 Artillery Bn",           abbr: "I/220",  id: "u", comp: Weapons([("10.5cm (K18) Medium Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 1), parent: "220th Artillery Regt HQ", unit_type: Some(Artillery)),
+                (name: "II/220 Artillery Bn",          abbr: "II/220", id: "u", comp: Weapons([("15cm (sFH18) Medium Field Howitzer", 2)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 1), parent: "220th Artillery Regt HQ", unit_type: Some(Artillery)),
+                (name: "III/220 Artillery Bn",         abbr: "III/220", id: "u", comp: Weapons([("10.5cm (leFH18) Light Field Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 1), parent: "220th Artillery Regt HQ", unit_type: Some(Artillery)),
+                (name: "IV/220 Artillery Bn",          abbr: "IV/220", id: "u", comp: Weapons([("15cm (K18) Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 1), parent: "220th Artillery Regt HQ", unit_type: Some(Artillery)),
+                (name: "200th Pioneer Bn",             abbr: "164 Pi", id: "gg", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 3), parent: "164th Leichte Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        (
+            name: "Fallschirmjaeger-Brigade Ramcke",
+            org_size: StandardBrigade,
+            basic_morale: 2,
+            units: [
+                (name: "Ramcke Bde HQ",           abbr: "Ramcke", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 86, stage: 2), parent: "", unit_type: Some(ParaInfantry)),
+                (name: "I Bn (Kroh)",             abbr: "I Kroh", id: "h", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 91, stage: 1), parent: "Ramcke Bde HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "II Bn (von der Heydte)",  abbr: "II vdH", id: "h", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 1), parent: "Ramcke Bde HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "III Bn (Hübner)",         abbr: "III Hub", id: "h", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "Ramcke Bde HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "IV Bn (Schweiger)",       abbr: "IV Sch", id: "h", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 2), parent: "Ramcke Bde HQ", airdroppable: true, unit_type: Some(HeavyWeaponsParaInfantry)),
+                (name: "V Bn (Burchardt)",        abbr: "V Brc",  id: "h", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 2), parent: "Ramcke Bde HQ", airdroppable: true, unit_type: Some(HeavyWeaponsParaInfantry)),
+            ],
+        ),
+        // Unassigned Infantry Units (§4.44c, PDF p164). Independent counters (parent ""): the
+        // Deutsches Afrika Korps HQ (Rommel, id "a") plus the Schwere-Infanterie / Brandenburg /
+        // naval-engineer companies that begin unattached and were parcelled out to divisions.
+        // "Koy" = company. DAK HQ is a Korps HQ, sized Division (no Corps echelon exists).
+        (
+            name: "Unassigned Infantry Units",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                // Counter is drawn as plain infantry (verified 2026-09-16), not a distinct HQ glyph.
+                (name: "Deutsches Afrika Korps HQ", abbr: "Rommel",  id: "a",  comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 20, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "707 Schwere Inf Koy",       abbr: "707",     id: "t",  comp: Organic(Normal), org_size: Company,  arrival: Turn(game_turn: 66, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "708 Schwere Inf Koy",       abbr: "708",     id: "t",  comp: Organic(Normal), org_size: Company,  arrival: Turn(game_turn: 76, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "13th Koy/Brandenburg Regt", abbr: "13/Bdbg", id: "s",  comp: Organic(Normal), org_size: Company,  arrival: Turn(game_turn: 85, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "778 Naval Engineer Koy",    abbr: "778/Nvl", id: "gg", comp: Organic(Normal), org_size: Company,  arrival: Turn(game_turn: 66, stage: 3), parent: "", unit_type: Some(Engineer)),
+            ],
+        ),
+        // Kampfgruppen HQ's (§4.44c, PDF p165) — prose-only. Ad-hoc brigade-level battlegroup
+        // HQs, all sharing ID Code "b"; formed/disbanded by attachment. Modeled as a dynamic
+        // single-HQ pool (matching the Italian Battle Groups). Basic Morale = attached units'.
+        (
+            name: "Kampfgruppen HQ's",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            dynamic: true,
+            units: [
+                (name: "Kampfgruppe HQ", abbr: "KG", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Hq)),
+            ],
+        ),
+        // Non-Divisional Artillery Units (§4.44c, PDF p165). The regiment/command HQs (1st & 2nd
+        // Afrika, ArKo 104, 155th) are empty pool HQs (parent ""); only the 155th's I/II/III
+        // battalions keep a regimental parent. All other batteries/battalions are independent.
+        // II/155 is the reassigned I/75 counter (footnote e): no weapon/arrival on the sheet ->
+        // Organic(Normal)/Deployed. Weapon strings map to §4.49 keys; "15cm Med Gun" and "15cm
+        // Gun" both -> "15cm (K18) Gun" (no distinct "15cm Medium Gun" key). NOTE: 362 Artillery
+        // Bty carries id "x" verbatim from the sheet (an anti-tank code) although it fields a
+        // 17cm gun — copied as printed, not reclassified.
+        (
+            name: "Non-Divisional Artillery Units",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "1st Afrika Arty Regt HQ",  abbr: "1 Afr",    id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 80, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "2nd Afrika Arty Regt HQ",  abbr: "2 Afr",    id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 97, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "Artillery Command 104 HQ", abbr: "ArKo 104", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 31, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "149 Coastal Def Arty Bn",  abbr: "149", id: "v", comp: Weapons([("10.5cm (K18) Medium Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "362 Artillery Bty",        abbr: "362", id: "x", comp: Weapons([("17cm (K18) Gun", 1)]), org_size: Company, arrival: Turn(game_turn: 30, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "408 SP Artillery Bn",      abbr: "408", id: "v", comp: Weapons([("15cm SP Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 2), parent: "", unit_type: Some(SelfPropelledArtillery)),
+                (name: "528 Artillery Bn",         abbr: "528", id: "v", comp: Weapons([("155mm (french 1915 short)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "155th Artillery Regt HQ",  abbr: "155", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 35, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "I/155 Artillery Bn",       abbr: "I/155",   id: "v", comp: Weapons([("15cm (K18) Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 3), parent: "155th Artillery Regt HQ", unit_type: Some(Artillery)),
+                (name: "II/155 Artillery Bn",      abbr: "II/155",  id: "v", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 2), parent: "155th Artillery Regt HQ", notes: "reassigned I/75 counter (footnote e): no arrival printed; dated to the Nov-1941 (2/58) reassignment, not Deployed — no Germans are on-map at the Sept-1940 start", unit_type: Some(Artillery)),
+                (name: "III/155 Artillery Bn",     abbr: "III/155", id: "v", comp: Weapons([("15cm (K18) Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 34, stage: 2), parent: "155th Artillery Regt HQ", unit_type: Some(Artillery)),
+                (name: "364 Artillery Bty",        abbr: "364", id: "w", comp: Weapons([("17cm (K18) Gun", 1)]), org_size: Company, arrival: Turn(game_turn: 74, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "523 Coastal Def Arty Bn",  abbr: "523", id: "v", comp: Weapons([("155mm (french 1915 short)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "526 Coastal Def Arty Bn",  abbr: "526", id: "v", comp: Weapons([("10.5cm (K18) Medium Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 71, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "529 Coastal Def Arty Bn",  abbr: "529", id: "v", comp: Weapons([("155mm (french 1915 short)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "532 Coastal Def Arty Bn",  abbr: "532", id: "v", comp: Weapons([("155mm (french 1915 short)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "533 Coastal Def Arty Bn",  abbr: "533", id: "v", comp: Weapons([("10.5cm (K18) Medium Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 66, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "557 Artillery Bn",         abbr: "557", id: "v", comp: Weapons([("15cm (sFH18) Medium Field Howitzer", 3)]), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "I/722 Artillery Bty",      abbr: "I/722", id: "w", comp: Weapons([("15cm (sFH18) Medium Field Howitzer", 1)]), org_size: Company, arrival: Turn(game_turn: 68, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "I/902 Artillery Bty",      abbr: "1/902", id: "w", comp: Weapons([("21cm (mrs18) Howitzer", 1)]), org_size: Company, arrival: Turn(game_turn: 40, stage: 3), parent: "", unit_type: Some(Artillery)),
+            ],
+        ),
+        // Unassigned Anti-Air Units (§4.44c, PDF p166). Independent Flak battalions/batteries
+        // (parent ""); the 19th/20th Flak Division admin HQs are omitted per footnote a. Light
+        // AA -> "Light AA (20mm & 37mm Flak)"; Heavy AA -> "Heavy AA (88mm Flak)".
+        (
+            name: "Unassigned Anti-Air Units",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "30th Flak Battery",  abbr: "30",     id: "dd", comp: Weapons([("Heavy AA (88mm Flak)", 1)]),  org_size: Company,   arrival: Turn(game_turn: 39, stage: 1), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "II/5 Flak Bn",       abbr: "II/5",   id: "cc", comp: Weapons([("Heavy AA (88mm Flak)", 3)]),  org_size: Battalion, arrival: Turn(game_turn: 93, stage: 2), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "I/6 Flak Bn",        abbr: "I/6",    id: "cc", comp: Weapons([("Heavy AA (88mm Flak)", 4)]),  org_size: Battalion, arrival: Turn(game_turn: 68, stage: 1), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "II/12 Flak Bn",      abbr: "II/12",  id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 8)]),  org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "I/18 Flak Bn",       abbr: "I/18",   id: "cc", comp: Weapons([("Heavy AA (88mm Flak)", 4)]),  org_size: Battalion, arrival: Turn(game_turn: 52, stage: 3), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "II/25 Flak Bn",      abbr: "II/25",  id: "cc", comp: Weapons([("Heavy AA (88mm Flak)", 4)]),  org_size: Battalion, arrival: Turn(game_turn: 59, stage: 2), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "I/43 Flak Bn",       abbr: "I/43",   id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 8)]),  org_size: Battalion, arrival: Turn(game_turn: 67, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "II/46 Flak Bn",      abbr: "II/46",  id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]),  org_size: Battalion, arrival: Turn(game_turn: 88, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "I/53 Flak Bn",       abbr: "I/53",   id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]),  org_size: Battalion, arrival: Turn(game_turn: 59, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "I/54 Flak Bn",       abbr: "I/54",   id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]),  org_size: Battalion, arrival: Turn(game_turn: 89, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "114 Flak Bn",        abbr: "114",    id: "dd", comp: Weapons([("Heavy AA (88mm Flak)", 2)]),  org_size: Battalion, arrival: Turn(game_turn: 66, stage: 2), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "192 Flak Bn",        abbr: "192",    id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 5)]),  org_size: Battalion, arrival: Turn(game_turn: 61, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "211 Flak Bn",        abbr: "211",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 12)]), org_size: Battalion, arrival: Turn(game_turn: 89, stage: 3), parent: "", unit_type: Some(AntiAir)),
+                (name: "243 Flak Bn",        abbr: "243",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 12)]), org_size: Battalion, arrival: Turn(game_turn: 91, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "329 Flak Bn",        abbr: "329",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 8)]),  org_size: Battalion, arrival: Turn(game_turn: 91, stage: 3), parent: "", unit_type: Some(AntiAir)),
+                (name: "358 Flak Bn",        abbr: "358",    id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]),  org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "368 Heavy Flak Bn",  abbr: "368",    id: "cc", comp: Weapons([("Heavy AA (88mm Flak)", 3)]),  org_size: Battalion, arrival: Turn(game_turn: 60, stage: 3), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "442 Flak Bn",        abbr: "442",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 10)]), org_size: Battalion, arrival: Turn(game_turn: 66, stage: 3), parent: "", unit_type: Some(AntiAir)),
+                (name: "612 Army Flak Bn",   abbr: "612",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 8)]),  org_size: Battalion, arrival: Turn(game_turn: 58, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "617 Army Flak Bn",   abbr: "617",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 12)]), org_size: Battalion, arrival: Turn(game_turn: 70, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "841 Light Flak Bn",  abbr: "841 Lt", id: "bb", comp: Weapons([("Light AA (20mm & 37mm Flak)", 6)]),  org_size: Battalion, arrival: Turn(game_turn: 61, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "860 Flak Bn",        abbr: "860",    id: "aa", comp: Weapons([("Light AA (20mm & 37mm Flak)", 8)]),  org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "", unit_type: Some(AntiAir)),
+            ],
+        ),
+        (
+            name: "90 Leichte Afrika Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "90th Leichte Div HQ",      abbr: "90 Le",  id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 44, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "155th Schutzen Regt HQ",   abbr: "155",    id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 32, stage: 3), parent: "90th Leichte Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/155 Schutzen Bn",        abbr: "I/155",  id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 3), parent: "155th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/155 Schutzen Bn",       abbr: "II/155", id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 3), parent: "155th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/155 Schutzen Bn",      abbr: "III/155", id: "k", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 3), parent: "155th Schutzen Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "361st Afrika Regt HQ",     abbr: "361 Af", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 37, stage: 1), parent: "90th Leichte Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I/361 Bn",                 abbr: "I/361",  id: "l", comp: Organic(Under(3)), org_size: Battalion, arrival: Turn(game_turn: 37, stage: 1), parent: "361st Afrika Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/361 Bn",                abbr: "II/361", id: "l", comp: Organic(Under(6)), org_size: Battalion, arrival: Turn(game_turn: 37, stage: 1), parent: "361st Afrika Regt HQ", unit_type: Some(Infantry)),
+                (name: "361 Artillery Bn",         abbr: "361 Ar", id: "v", comp: Weapons([("10.5cm (K18) Medium Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 37, stage: 1), parent: "361st Afrika Regt HQ", unit_type: Some(Artillery)),
+                (name: "III/255 Schutzen Bn",      abbr: "III/255", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 49, stage: 3), parent: "361st Afrika Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/347 Schutzen Bn",      abbr: "III/347", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 49, stage: 3), parent: "361st Afrika Regt HQ", unit_type: Some(Infantry)),
+                (name: "190th Artillery Regt",     abbr: "190 Ar", id: "u", comp: Weapons([("21cm (mrs18) Howitzer", 3), ("10.5cm (K18) Medium Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 2), parent: "361st Afrika Regt HQ", unit_type: Some(Artillery)),
+                (name: "613 Flak Bn",              abbr: "613",    id: "z", comp: Weapons([("Light AA (20mm & 37mm Flak)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 37, stage: 1), parent: "361st Afrika Regt HQ", unit_type: Some(AntiAir)),
+                (name: "190th Panzerjaeger Bn",    abbr: "190 Pz", id: "x", comp: Weapons([("5cm Pak 38", 4)]), org_size: Battalion, arrival: Turn(game_turn: 91, stage: 1), parent: "361st Afrika Regt HQ", unit_type: Some(AntiTank)),
+                (name: "580th Aufklarungs Bn",     abbr: "580",    id: "ee", comp: Organic(Under(6)), org_size: Battalion, arrival: Turn(game_turn: 43, stage: 1), parent: "361st Afrika Regt HQ", unit_type: Some(ArmoredRecon)),
+                (name: "900th Pioneer Bn",         abbr: "900 Pi", id: "gg", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 34, stage: 1), parent: "90th Leichte Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+    ],
+)

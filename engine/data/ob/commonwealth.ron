@@ -1,0 +1,820 @@
+// Commonwealth Order of Battle. Every id validated against
+// data/reference/unit-characteristics/commonwealth.ron (see ob_ids_are_valid_characteristics_keys).
+//
+// CHART-VERIFIED (D14 retired for these formations, 2026-08-30): both loaded formations were checked
+// against the §4.44a Commonwealth OA sheets (transcribed from the rulebook PDF to
+// docs/source-materials/cw-ob-4.44a.transcribed.md). 4th Indian Division (PDF p126) matches
+// exactly — HQs "a", rifle battalions "p", Central India Horse "ll", field artillery "x", weapons
+// and arrivals all confirmed. 7th Armoured Division matches its OA sheet exactly (HQs b/b/d, tanks
+// "g", motor infantry "n", RHA "aa"/"x", 11th Hussars "ll"). No id corrections were required.
+//
+// The remaining §4.44a formations (PDF p118–132) were promoted from that transcription on
+// 2026-08-30. The 1st & 2nd Armored Divisions and the 7th Armored Division's 7 Mtr (PDF p116–117,
+// §4.44B) were added 2026-09-16 to close a completeness gap (the transcription had begun at p118).
+// id codes are copied verbatim from the chart-verified transcription; every weapon
+// system name maps to the exact §4.47 key in data/reference/weapons/commonwealth.ron. Arrivals
+// use the transcription's stage/game-turn convention ("n/mm" = Operations Stage n, Game-Turn mm).
+// Notes on non-obvious decisions:
+//   * 13th DCO Lancers in the 18th Indian Brigade prints a BLANK id cell on that chart; the
+//     transcription's own note cross-references the identical unit on the Unassigned Indian sheet
+//     where it is "ll", so id "ll" is used here (documented value, not a guess).
+//   * 1st Regt d'artillerie (1st Free French Bde) is armed with "French 149mm" guns, which have no
+//     key in the Commonwealth §4.47 chart — modeled as Organic(Normal) on its "y" artillery id.
+(
+    formations: [
+        // 4th Indian Division — §4.44a. Parenthetical arrival morale 0, trains up to Basic 1.
+        (
+            name: "4th Indian Division",
+            org_size: Division,
+            basic_morale: 1,
+            arrival_morale: Some(0),
+            units: [
+                (name: "4th Indian Div HQ", abbr: "4 In", id: "a", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", withdrawal: Some((15,2)), return_at: Some((28,3)), unit_type: Some(Infantry)),
+                (name: "5th Indian Bde HQ", abbr: "5 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "4th Indian Div HQ", withdrawal: Some((13,3)), return_at: Some((28,3)), withdrawal_after_return: Some((36,1)), unit_type: Some(Infantry)),
+                (name: "1st Royal Fusiliers", abbr: "1 RFslr", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "5th Indian Bde HQ", withdrawal: Some((13,3)), return_at: Some((28,3)), withdrawal_after_return: Some((36,1)), unit_type: Some(Infantry)),
+                (name: "3/1 Punjab Regt", abbr: "3/1 Pjb", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "5th Indian Bde HQ", withdrawal: Some((13,3)), return_at: Some((28,3)), withdrawal_after_return: Some((36,1)), unit_type: Some(Infantry)),
+                (name: "4/6 Rajputana Rifles", abbr: "4/6 RajRf", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "5th Indian Bde HQ", withdrawal: Some((13,3)), return_at: Some((28,3)), withdrawal_after_return: Some((36,1)), unit_type: Some(Infantry)),
+                (name: "7th Indian Bde HQ", abbr: "7 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 5, stage: 1), parent: "4th Indian Div HQ", withdrawal: Some((14,3)), return_at: Some((30,2)), withdrawal_after_return: Some((75,1)), unit_type: Some(Infantry)),
+                (name: "1st Royal Sussex", abbr: "1 RSsx", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 5, stage: 1), parent: "7th Indian Bde HQ", withdrawal: Some((14,3)), return_at: Some((30,2)), withdrawal_after_return: Some((75,1)), unit_type: Some(Infantry)),
+                (name: "4/11 Sikhs", abbr: "4/11 Skh", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 5, stage: 1), parent: "7th Indian Bde HQ", withdrawal: Some((14,3)), return_at: Some((30,2)), withdrawal_after_return: Some((75,1)), unit_type: Some(Infantry)),
+                (name: "4/16 Punjab Regt", abbr: "4/16 Pjb", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 5, stage: 1), parent: "7th Indian Bde HQ", withdrawal: Some((14,3)), return_at: Some((30,2)), withdrawal_after_return: Some((75,1)), unit_type: Some(Infantry)),
+                (name: "11th Indian Bde HQ", abbr: "11 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "4th Indian Div HQ", withdrawal: Some((15,2)), return_at: Some((30,1)), unit_type: Some(Infantry)),
+                (name: "2nd Camerons", abbr: "2 Cmrn", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "11th Indian Bde HQ", withdrawal: Some((15,2)), return_at: Some((30,1)), unit_type: Some(Infantry)),
+                (name: "1/6 Rajputana Rifles", abbr: "1/6 RajRf", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "11th Indian Bde HQ", withdrawal: Some((15,2)), return_at: Some((30,1)), unit_type: Some(Infantry)),
+                (name: "4/7 Rajput Regt", abbr: "4/7 Rajpt", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "11th Indian Bde HQ", withdrawal: Some((15,2)), return_at: Some((30,1)), unit_type: Some(Infantry)),
+                (name: "Central India Horse", abbr: "1 CIH", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th Indian Div HQ", withdrawal: Some((15,2)), return_at: Some((28,3)), unit_type: Some(ArmoredRecon)),
+                (name: "1st Field Artillery Regt", abbr: "1 Fld", id: "x", comp: Weapons([("18/25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 3, stage: 3), parent: "4th Indian Div HQ", withdrawal: Some((15,2)), return_at: Some((28,3)), unit_type: Some(Artillery)),
+                (name: "25th Field Artillery Regt", abbr: "25 Fld", id: "x", comp: Weapons([("3.7\" Howitzer", 6)]), org_size: Battalion, arrival: Deployed, parent: "4th Indian Div HQ", withdrawal: Some((15,2)), return_at: Some((28,3)), unit_type: Some(Artillery)),
+                (name: "31st Field Artillery Regt", abbr: "31 Fld", id: "x", comp: Weapons([("18-pounder Gun", 6)]), org_size: Battalion, arrival: Deployed, parent: "4th Indian Div HQ", withdrawal: Some((15,2)), return_at: Some((28,3)), unit_type: Some(Artillery)),
+            ],
+        ),
+        // 1st Armored Division — §4.44B (PDF p116). Transcribed 2026-09-16 to close the p116-117 gap
+        // (the cw-ob-4.44a transcription began at p118). Basic Morale +2, arrives at +1. Arrival "n/mm"
+        // (Ops Stage n, Game-Turn mm) -> Turn(game_turn: mm, stage: n). Types read from the p185 §4.46
+        // counters. NOTE: 11 RHA arrives as the 25-pdr regiment and re-equips in place to the SP 25-pdr
+        // "Bishop" at turn 92 (§4.44a `refit`), replacing the old duplicate SP counter in the pool.
+        (
+            name: "1st Armored Division",
+            org_size: Division,
+            basic_morale: 2,
+            arrival_morale: Some(1),
+            units: [
+                (name: "1st Armored Div HQ", abbr: "1", id: "b", comp: Weapons([("Stuart M3", 1)]), org_size: Division, arrival: Turn(game_turn: 56, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "2nd Armored Bde HQ", abbr: "2", id: "b", comp: Weapons([("Stuart M3", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 58, stage: 3), parent: "1st Armored Div HQ", unit_type: Some(Armor)),
+                (name: "2nd Bays (Queens Own Dragoon Gds)", abbr: "2 Bays", id: "g", comp: Weapons([("Crusader Mk.I", 8), ("A13 Cruiser", 2)]), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 3), parent: "2nd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "10th Royal Hussars", abbr: "10 Hus", id: "g", comp: Weapons([("Crusader Mk.I", 9), ("A13 Cruiser", 1)]), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 3), parent: "2nd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "9th Lancers", abbr: "9 Lancr", id: "g", comp: Weapons([("Stuart M3", 10)]), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 3), parent: "2nd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "1st Rifle Brigade", abbr: "1 RflBde", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 3), parent: "2nd Armored Bde HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "1st Support Group HQ", abbr: "1Spt", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 59, stage: 3), parent: "1st Armored Div HQ", unit_type: Some(Infantry)),
+                (name: "2nd KRRC", abbr: "2 KRRC", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 3), parent: "1st Support Group HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "76th Anti-tank Regt", abbr: "76", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 3), parent: "1st Support Group HQ", unit_type: Some(AntiTank)),
+                (name: "11th Royal Horse Arty Regt (1st Armd)", abbr: "11 RHA", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 3), parent: "1st Support Group HQ", unit_type: Some(Artillery), refit: Some((at: (92, 3), from: "25-pounder Gun", to: "SP 25-pounder Gun", unit_type: Some(SelfPropelledArtillery)))),
+                (name: "61st Light AA Regt", abbr: "61 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 3), parent: "1st Support Group HQ", unit_type: Some(AntiAir)),
+                (name: "12th Lancers Bn", abbr: "12 Lancr", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 3), parent: "1st Armored Div HQ", unit_type: Some(ArmoredRecon)),
+            ],
+        ),
+        // 2nd Armored Division — §4.44B (PDF p117). Basic Morale +2, arrives at +1. Undermanned; captured
+        // and disbanded before year's end (remnants reassigned). 102(NH) is the dual Light-AA/Anti-Tank
+        // regiment (2x2-pdr + 2x Light AA; counter = AA triangle + dot) — distinct from the "102" A/T regt
+        // in the Unassigned pool; modeled AntiTank per user decision (no combined AA/AT UnitType variant).
+        // note c: on Oct 1 1941 the 3rd Armored Bde became the 32nd Army Tank Bde (replace the "3" counter).
+        (
+            name: "2nd Armored Division",
+            org_size: Division,
+            basic_morale: 2,
+            arrival_morale: Some(1),
+            units: [
+                (name: "2nd Armored Div HQ", abbr: "2", id: "b", comp: Weapons([("Mark VI Light", 1)]), org_size: Division, arrival: Turn(game_turn: 15, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "1st Armored Bde HQ", abbr: "1", id: "b", comp: Weapons([("Mark VI Light", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Armored Div HQ", unit_type: Some(Armor)),
+                (name: "4th Hussars", abbr: "4 Hus", id: "g", comp: Weapons([("A9 Cruiser", 5), ("A10 Cruiser", 5)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "1st Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "3rd Royal Tank Regt", abbr: "3 RTR", id: "g", comp: Weapons([("Mark VI Light", 10)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "1st Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "3rd Armored Bde HQ", abbr: "3", id: "d", comp: Weapons([("Crusader Mk.I", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Armored Div HQ", unit_type: Some(Armor)),
+                // Withdrawal 64/2 per the CNA Addenda (Sep 1979) §4.43a schedule correction
+                // ("ignore the 76/2 reference to 2/68; refer instead to the newly added 64/2 WD").
+                (name: "32nd Army Tank Bde HQ", abbr: "32 Army", id: "d", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 51, stage: 1), parent: "2nd Armored Div HQ", withdrawal: Some((64, 2)), unit_type: Some(Armor)),
+                (name: "5th Royal Tank Regt", abbr: "5 RTR", id: "g", comp: Weapons([("A13 Cruiser", 10)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "3rd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "2nd Support Group HQ", abbr: "2 Spt", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Armored Div HQ", unit_type: Some(Infantry)),
+                (name: "1st Tower Hamlet Rifles", abbr: "1 THRf", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Support Group HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "1st Rangers", abbr: "1 Ranger", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Support Group HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "2nd Royal Horse Arty", abbr: "2 RHA", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Support Group HQ", unit_type: Some(Artillery)),
+                (name: "102nd/NH Light AA/Anti-Tank Regt", abbr: "102(NH)", id: "bb", comp: Weapons([("2-pounder", 2), ("Light AA (Bofors 40mm)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Support Group HQ", unit_type: Some(AntiTank)),
+                (name: "Kings Dragoon Guards", abbr: "KDGd", id: "pp", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "2nd Armored Div HQ", unit_type: Some(ArmoredCar)),
+            ],
+        ),
+        // 7th Armored Division — §4.44a. The Scenario-1 covering screen (all Deployed).
+        // 4 RHA id resolved xx->x (6 guns require x's max-6; y caps at 4).
+        (
+            name: "7th Armored Division",
+            org_size: Division,
+            basic_morale: 2,
+            units: [
+                (name: "7th Armored Div HQE", abbr: "7", id: "b", comp: Weapons([("Mark VI Light", 1)]), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Armor)),
+                (name: "4th Armored Bde HQ", abbr: "4", id: "b", comp: Weapons([("Mark VI Light", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "7th Armored Div HQE", unit_type: Some(Armor)),
+                (name: "6th Royal Tank Regt", abbr: "6 RTR", id: "g", comp: Weapons([("Mark VI Light", 10)]), org_size: Battalion, arrival: Deployed, parent: "4th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "7th Queens Own Hussars", abbr: "7 Hus", id: "g", comp: Weapons([("Mark VI Light", 10)]), org_size: Battalion, arrival: Deployed, parent: "4th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "7th Armored Bde HQ", abbr: "7", id: "d", comp: Weapons([("A9 Cruiser", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "7th Armored Div HQE", withdrawal: Some((67,1)), unit_type: Some(Armor)),
+                (name: "1st Royal Tank Regt", abbr: "1 RTR", id: "g", comp: Weapons([("A9 Cruiser", 7)]), org_size: Battalion, arrival: Deployed, parent: "7th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "8th Hussars", abbr: "8 Hus", id: "g", comp: Weapons([("A10 Cruiser", 7)]), org_size: Battalion, arrival: Deployed, parent: "7th Armored Bde HQ", unit_type: Some(Armor)),
+                // Withdrawn at 2/68 when redesignated the 7th Motor Bde (7 Mtr), which arrives the same
+                // turn to fill the division's support-group slot (§4.44B p117 note c; counter swap).
+                (name: "7th Support Group HQ", abbr: "7 Spt", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "7th Armored Div HQE", withdrawal: Some((68, 2)), unit_type: Some(Infantry)),
+                (name: "1st KRRC", abbr: "1 KRRC", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "7th Support Group HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "2nd Rifle Brigade", abbr: "2 RflBde", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "7th Support Group HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "3rd Ryl Horse Arty", abbr: "3 RHA", id: "aa", comp: Weapons([("2-pounder", 6)]), org_size: Battalion, arrival: Deployed, parent: "7th Support Group HQ", unit_type: Some(AntiTank)),
+                (name: "4th Ryl Horse Arty", abbr: "4 RHA", id: "x", comp: Weapons([("18/25-pounder Gun", 6)]), org_size: Battalion, arrival: Deployed, parent: "7th Support Group HQ", unit_type: Some(Artillery)),
+                (name: "11th Hussars", abbr: "11 Hus", id: "ll", comp: Organic(Under(6)), org_size: Battalion, arrival: Deployed, parent: "7th Support Group HQ", unit_type: Some(ArmoredRecon)),
+                // §4.44B (PDF p117) note c: the 7th Support Group was redesignated 7th Motor Bde in Feb 1942;
+                // the mechanized-infantry HQ counter (7 Spt) is replaced by this motorized-infantry HQ counter.
+                // Counter (p185) is ✕ + corner motorized dot → MotorizedInfantry.
+                (name: "7th Motor Bde HQ", abbr: "7 Mtr", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 68, stage: 2), parent: "7th Armored Div HQE", unit_type: Some(MotorizedInfantry)),
+            ],
+        ),
+        // 8th Armored Division — §4.44a (PDF p118). Basic Morale +1, arrives at 0.
+        (
+            name: "8th Armored Division",
+            org_size: Division,
+            basic_morale: 1,
+            arrival_morale: Some(0),
+            units: [
+                (name: "8th Armored Div HQ", abbr: "8", id: "d", comp: Weapons([("Crusader Mk.II", 1)]), org_size: Division, arrival: Turn(game_turn: 87, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "23rd Armored Bde HQ", abbr: "23", id: "d", comp: Weapons([("Crusader Mk.II", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 87, stage: 3), parent: "8th Armored Div HQ", unit_type: Some(Armor)),
+                (name: "40th Royal Tank Regt", abbr: "40 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 1), ("Valentine Mk.II", 9)]), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 3), parent: "23rd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "46th Royal Tank Regt", abbr: "46 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 1), ("Valentine Mk.II", 9)]), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 3), parent: "23rd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "50th Royal Tank Regt", abbr: "50 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 1), ("Valentine Mk.II", 9)]), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 3), parent: "23rd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "7th Rifle Brigade", abbr: "7 RflBde", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 3), parent: "23rd Armored Bde HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "24th Armored Bde HQ", abbr: "24", id: "d", comp: Weapons([("Crusader Mk.II", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 88, stage: 1), parent: "8th Armored Div HQ", unit_type: Some(Armor)),
+                (name: "41st Royal Tank Regt", abbr: "41 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 1), ("Valentine Mk.II", 9)]), org_size: Battalion, arrival: Turn(game_turn: 88, stage: 1), parent: "24th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "45th Royal Tank Regt", abbr: "45 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 1), ("Valentine Mk.II", 9)]), org_size: Battalion, arrival: Turn(game_turn: 88, stage: 1), parent: "24th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "47th Royal Tank Regt", abbr: "47 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 1), ("Valentine Mk.II", 9)]), org_size: Battalion, arrival: Turn(game_turn: 88, stage: 1), parent: "24th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "11th KRRC", abbr: "11 KRRC", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 88, stage: 1), parent: "24th Armored Bde HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "2nd Derbyshire Yeomanry", abbr: "2 DerYeo", id: "hh", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 3), parent: "8th Armored Div HQ", unit_type: Some(ArmoredRecon)),
+            ],
+        ),
+        // 44th (Home Countries) Infantry Division — §4.44a (PDF p118). Basic Morale +2.
+        (
+            name: "44th Infantry Division",
+            org_size: Division,
+            basic_morale: 2,
+            units: [
+                (name: "44th Infantry Div HQ", abbr: "44", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 90, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "131st Infantry Bde HQ", abbr: "131", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 90, stage: 1), parent: "44th Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "1/5 Queens", abbr: "1/5 Qns", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 1), parent: "131st Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "1/6 Queens", abbr: "1/6 Qns", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 1), parent: "131st Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "1/7 Queens", abbr: "1/7 Qns", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 1), parent: "131st Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "132nd Infantry Bde HQ", abbr: "132", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 90, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "4th Royal West Kents", abbr: "4 RWK", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "132nd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "5th Royal West Kents", abbr: "5 RWK", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "132nd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd Buffs", abbr: "2 Buffs", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "132nd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "133rd Infantry Bde HQ", abbr: "133", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 90, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "2nd Royal Sussex", abbr: "2 RSsx", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "133rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "4th Royal Sussex", abbr: "4 RSsx", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "133rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "5th Royal Sussex", abbr: "5 RSsx", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "133rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "6th Cheshire MG Bn", abbr: "6 Ches", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "44th Recce Regt", abbr: "44", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "57th Anti-tank Regt", abbr: "57", id: "aa", comp: Weapons([("6-pounder", 6), ("2-pounder", 2)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(AntiTank)),
+                (name: "57th Field Artillery Regt", abbr: "57 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "58th Field Artillery Regt", abbr: "58 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "65th Field Artillery Regt", abbr: "65 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "30th Light AA Regt", abbr: "30 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "44th Infantry Div HQ", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // 10th Armored Division — §4.44a (PDF p119). Basic Morale +1, arrives at -1. Formerly 1st Cavalry Div.
+        (
+            name: "10th Armored Division",
+            org_size: Division,
+            basic_morale: 1,
+            arrival_morale: Some(-1),
+            units: [
+                (name: "10th Armored Div HQ", abbr: "10", id: "b", comp: Weapons([("Stuart M3", 1)]), org_size: Division, arrival: Turn(game_turn: 79, stage: 1), parent: "", withdrawal: Some((110,1)), unit_type: Some(Armor)),
+                (name: "8th Armored Bde HQ", abbr: "8", id: "b", comp: Weapons([("Stuart M3", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 69, stage: 3), parent: "10th Armored Div HQ", unit_type: Some(Armor)),
+                (name: "Nottinghamshire Yeoman", abbr: "NottYeo", id: "g", comp: Weapons([("Grant M3", 9)]), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 3), parent: "8th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "Staffordshire Yeoman", abbr: "StffYeo", id: "g", comp: Weapons([("Grant M3", 8), ("Crusader Mk.II", 2)]), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 3), parent: "8th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "Royal Scots Greys", abbr: "SctsGry", id: "g", comp: Weapons([("Grant M3", 5), ("Stuart M3", 4)]), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 3), parent: "8th Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "9th Armored Bde HQ", abbr: "9", id: "b", comp: Weapons([("Stuart M3", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 80, stage: 2), parent: "10th Armored Div HQ", withdrawal: Some((110,3)), unit_type: Some(Armor)),
+                (name: "Royal Wiltshire Yeoman", abbr: "RWiYeo", id: "g", comp: Weapons([("Grant M3", 9)]), org_size: Battalion, arrival: Turn(game_turn: 80, stage: 2), parent: "9th Armored Bde HQ", withdrawal: Some((110,3)), unit_type: Some(Armor)),
+                (name: "Warwick Yeoman", abbr: "WkYeo", id: "g", comp: Weapons([("Grant M3", 9)]), org_size: Battalion, arrival: Turn(game_turn: 80, stage: 2), parent: "9th Armored Bde HQ", withdrawal: Some((110,3)), unit_type: Some(Armor)),
+            ],
+        ),
+        // 50th (Northumbrian) Infantry Division — §4.44a (PDF p119). Basic Morale +1.
+        (
+            name: "50th Infantry Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "50th Infantry Div HQ", abbr: "50", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 68, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "69th Infantry Bde HQ", abbr: "69", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 69, stage: 1), parent: "50th Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "5th East Yorkshires", abbr: "5 EYork", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 1), parent: "69th Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "6th Green Howards", abbr: "6 GrnHo", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 1), parent: "69th Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "7th Green Howards", abbr: "7 GrnHo", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 1), parent: "69th Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "150th Infantry Bde HQ", abbr: "150", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 36, stage: 3), parent: "50th Infantry Div HQ", withdrawal: Some((44,2)), return_at: Some((58,3)), unit_type: Some(Infantry)),
+                (name: "4th East Yorkshires", abbr: "4 EYork", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 3), parent: "150th Infantry Bde HQ", withdrawal: Some((44,2)), return_at: Some((58,3)), unit_type: Some(Infantry)),
+                (name: "4th Green Howards", abbr: "4 GrnHo", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 3), parent: "150th Infantry Bde HQ", withdrawal: Some((44,2)), return_at: Some((58,3)), unit_type: Some(Infantry)),
+                (name: "5th Green Howards", abbr: "5 GrnHo", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 3), parent: "150th Infantry Bde HQ", withdrawal: Some((44,2)), return_at: Some((58,3)), unit_type: Some(Infantry)),
+                (name: "151st Infantry Bde HQ", abbr: "151", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 69, stage: 2), parent: "50th Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "6th Durham Light Inf", abbr: "6 DurLt", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 2), parent: "151st Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "8th Durham Light Inf", abbr: "8 DurLt", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 2), parent: "151st Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "9th Durham Light Inf", abbr: "9 DurLt", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 2), parent: "151st Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd Cheshire MG Bn", abbr: "2 Ches", id: "u", comp: Organic(Over(4)), org_size: Battalion, arrival: Turn(game_turn: 68, stage: 3), parent: "50th Infantry Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "50th Recce Regt", abbr: "50", id: "ll", comp: Organic(Under(6)), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 2), parent: "50th Infantry Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "72nd Field Artillery Regt", abbr: "72 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 2), parent: "50th Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "74th Field Artillery Regt", abbr: "74 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 68, stage: 3), parent: "50th Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "124th Field Artillery Regt", abbr: "124 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 69, stage: 2), parent: "50th Infantry Div HQ", unit_type: Some(Artillery)),
+            ],
+        ),
+        // 1st Army Tank Brigade — §4.44a (PDF p119). Basic Morale +1, arrives at 0.
+        (
+            name: "1st Army Tank Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            arrival_morale: Some(0),
+            units: [
+                (name: "1st Army Tank Bde HQ", abbr: "1 Army", id: "d", comp: Weapons([("A9 Cruiser", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 36, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "8th Royal Tank Regt", abbr: "8 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 10)]), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 1), parent: "1st Army Tank Bde HQ", unit_type: Some(Armor)),
+                // §23.15: 42 & 44 RTR withdraw (93/2) and return (99/1) completely re-equipped with
+                // Scorpion anti-mine tanks (engineer units) — modeled as a refit-on-return at 99/1.
+                (name: "42nd Royal Tank Regt", abbr: "42 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 10)]), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 2), parent: "1st Army Tank Bde HQ", withdrawal: Some((93,2)), return_at: Some((99,1)), unit_type: Some(Armor), refit: Some((at: (99, 1), from: "Matilda Mk.II", to: "Scorpion", unit_type: Some(Engineer)))),
+                (name: "44th Royal Tank Regt", abbr: "44 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 10)]), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 1), parent: "1st Army Tank Bde HQ", withdrawal: Some((93,2)), return_at: Some((99,1)), unit_type: Some(Armor), refit: Some((at: (99, 1), from: "Matilda Mk.II", to: "Scorpion", unit_type: Some(Engineer)))),
+            ],
+        ),
+        // 51st (Highland) Infantry Division — §4.44a (PDF p120). Basic Morale +1.
+        (
+            name: "51st Infantry Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "51st Infantry Div HQ", abbr: "51", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 92, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "152 Infantry Bde HQ", abbr: "152", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 92, stage: 3), parent: "51st Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "2nd Seaforth Highlander", abbr: "2 Sea", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "152 Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "5th Seaforth Highlander", abbr: "5 Sea", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "152 Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "5th Cameron Highlander", abbr: "5 Cmrn", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "152 Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "153rd Infantry Bde HQ", abbr: "153", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 92, stage: 3), parent: "51st Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "5th Black Watch", abbr: "5 BlkWa", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "153rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Gordons", abbr: "1 Grdn", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "153rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "5/7 Gordon", abbr: "5/7 Grdn", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "153rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "154th Infantry Bde HQ", abbr: "154", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 92, stage: 3), parent: "51st Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "1st Black Watch", abbr: "1 BlkWa", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "154th Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "7th Black Watch", abbr: "7 BlkWa", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "154th Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "7th Argyll & Sutherland", abbr: "7 A&S", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 3), parent: "154th Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "1/7 Middlesex MG Bn", abbr: "1/7 Mdlsx", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "51st Infantry Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "51st Recce Regt", abbr: "51", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "51st Infantry Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "61st Anti-tank Regt", abbr: "61", id: "aa", comp: Weapons([("6-pounder", 6), ("2-pounder", 2)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "51st Infantry Div HQ", unit_type: Some(AntiTank)),
+                (name: "126th Field Artillery Regt", abbr: "126 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "51st Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "127th Field Artillery Regt", abbr: "127 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "51st Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "128th Field Artillery Regt", abbr: "128 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "51st Infantry Div HQ", unit_type: Some(Artillery)),
+                (name: "40th Light AA Regt", abbr: "40 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "51st Infantry Div HQ", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // 70th Infantry Division — §4.44a (PDF p120). Basic Morale +1. Originally 6th Infantry Division.
+        (
+            name: "70th Infantry Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "70th Infantry Div HQ", abbr: "70", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 21, stage: 2), parent: "", withdrawal: Some((36,3)), unit_type: Some(Infantry)),
+                (name: "14th Infantry Bde HQ", abbr: "14", id: "c", comp: Weapons([("4.5\" Howitzer", 3)]), org_size: StandardBrigade, arrival: Turn(game_turn: 35, stage: 1), parent: "70th Infantry Div HQ", withdrawal: Some((40,1)), return_at: Some((54,1)), unit_type: Some(Infantry)),
+                (name: "1st Bedfords & Herts", abbr: "1 B&H", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "14th Infantry Bde HQ", withdrawal: Some((40,1)), return_at: Some((54,1)), unit_type: Some(Infantry)),
+                (name: "2nd Yorks & Lancashires", abbr: "2 Y&L", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "14th Infantry Bde HQ", withdrawal: Some((40,1)), return_at: Some((54,1)), unit_type: Some(Infantry)),
+                (name: "2nd Black Watch", abbr: "2 BlkWa", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "14th Infantry Bde HQ", withdrawal: Some((40,1)), return_at: Some((54,1)), unit_type: Some(Infantry)),
+                // AntiTank per id "dd" (2-pounder A/T gun), matching sibling A/T coys 16 & 23. The p185
+                // §4.46 counter is drawn with the plain artillery dot (not the AT chevron+dot) — a counter-art
+                // anomaly; the OA-sheet id/armament is authoritative (verified 2026-09-16, p185 CW pass).
+                (name: "14th Bde Anti-tank Coy", abbr: "14", id: "dd", comp: Weapons([("2-pounder", 2)]), org_size: Company, arrival: Turn(game_turn: 47, stage: 1), parent: "14th Infantry Bde HQ", unit_type: Some(AntiTank)),
+                (name: "16th Infantry Bde HQ", abbr: "16", id: "c", comp: Weapons([("3.7\" Howitzer", 3)]), org_size: StandardBrigade, arrival: Deployed, parent: "70th Infantry Div HQ", withdrawal: Some((36,3)), return_at: Some((50,2)), withdrawal_after_return: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "2nd Queens Royal Regt", abbr: "2 Qns", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "16th Infantry Bde HQ", withdrawal: Some((36,3)), return_at: Some((50,2)), withdrawal_after_return: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "2nd Leicesters", abbr: "2 Leicst", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "16th Infantry Bde HQ", withdrawal: Some((36,3)), return_at: Some((50,2)), withdrawal_after_return: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "1st Argyll & Sutherland", abbr: "1 A&S", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "16th Infantry Bde HQ", withdrawal: Some((36,3)), return_at: Some((50,2)), withdrawal_after_return: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "16th Bde Anti-tank Coy", abbr: "16", id: "dd", comp: Weapons([("2-pounder", 2)]), org_size: Company, arrival: Turn(game_turn: 50, stage: 1), parent: "16th Infantry Bde HQ", withdrawal: Some((36,3)), return_at: Some((50,2)), withdrawal_after_return: Some((73,1)), unit_type: Some(AntiTank)),
+                (name: "23rd Infantry Bde HQ", abbr: "23", id: "c", comp: Weapons([("25-pounder Gun", 3)]), org_size: StandardBrigade, arrival: Turn(game_turn: 51, stage: 3), parent: "70th Infantry Div HQ", unit_type: Some(Infantry)),
+                (name: "1st Essex", abbr: "1 Essex", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "23rd Infantry Bde HQ", withdrawal: Some((38,2)), return_at: Some((51,3)), unit_type: Some(Infantry)),
+                (name: "1st Durham Light Inf", abbr: "1 Dur Lt", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "23rd Infantry Bde HQ", withdrawal: Some((38,2)), return_at: Some((51,3)), unit_type: Some(Infantry)),
+                (name: "4th Borderers", abbr: "4 Bord", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 51, stage: 3), parent: "23rd Infantry Bde HQ", unit_type: Some(Infantry)),
+                (name: "23rd Bde Anti-tank Coy", abbr: "23", id: "dd", comp: Weapons([("2-pounder", 2)]), org_size: Company, arrival: Turn(game_turn: 50, stage: 2), parent: "23rd Infantry Bde HQ", unit_type: Some(AntiTank)),
+            ],
+        ),
+        // 22nd Armored Brigade — §4.44a (PDF p121). Basic Morale +2, arrives at +1.
+        (
+            name: "22nd Armored Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 2,
+            arrival_morale: Some(1),
+            units: [
+                (name: "22nd Armored Bde HQ", abbr: "22", id: "d", comp: Weapons([("A10 Cruiser", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 20, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "2nd Ryl Gloucester Hussars", abbr: "2 Hus", id: "g", comp: Weapons([("Crusader Mk.I", 9), ("A9 Cruiser", 1)]), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "22nd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "3rd CLY Sharpshooters", abbr: "3 CLY", id: "g", comp: Weapons([("Crusader Mk.I", 9), ("A9 Cruiser", 1)]), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "22nd Armored Bde HQ", unit_type: Some(Armor)),
+                (name: "4th CLY Sharpshooters", abbr: "4 CLY", id: "g", comp: Weapons([("Crusader Mk.I", 9), ("A9 Cruiser", 1)]), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "22nd Armored Bde HQ", unit_type: Some(Armor)),
+            ],
+        ),
+        // Selby Force / The Matruh Garrison — §4.44a (PDF p121), prose entry. Empty admin HQ pool
+        // (the Mersa Matruh Garrison HQ at campaign start; up to six garrison units may be attached).
+        (
+            name: "Selby Force / The Matruh Garrison",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            dynamic: true,
+            units: [
+                (name: "Selby Force HQ", abbr: "Selby", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                // CNA Addenda (Sep 1979) §4.44a: the 1st Buffs & 1st Hampshires start the campaign and the
+                // Italian scenarios assigned to the Matruh Garrison (moved here from the Unassigned pool).
+                (name: "1st Buffs", abbr: "1 Buffs", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Selby Force HQ", unit_type: Some(Infantry)),
+                (name: "1st Hampshire", abbr: "1 Hamp", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Selby Force HQ", unit_type: Some(Infantry)),
+            ],
+        ),
+        // 22nd Guards Brigade (200th Guards Brigade) — §4.44a (PDF p121), prose entry. Empty
+        // infantry brigade HQ (no battalions initially assigned). Assigned to 70th Inf Div 2/21.
+        (
+            name: "22nd Guards Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            dynamic: true,
+            units: [
+                (name: "22nd Guards Brigade HQ", abbr: "22 Gds", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 2), parent: "", withdrawal: Some((97,2)), unit_type: Some(Infantry)),
+            ],
+        ),
+        // Unassigned Anti-tank Regiments — §4.44a (PDF p121). Basic Morale +1.
+        (
+            name: "Unassigned Anti-tank Regiments",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "13th Anti-tank Regt", abbr: "13", id: "aa", comp: Weapons([("6-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "", unit_type: Some(AntiTank)),
+                // AntiTank per id "aa" (2-pounder A/T gun). The p185 §4.46 counter is drawn with the plain
+                // artillery dot (not the AT chevron+dot) — a counter-art anomaly; the OA-sheet id/armament is
+                // authoritative (verified 2026-09-16, p185 CW pass). Distinct from "65 Fld" (line ~116, Artillery).
+                (name: "65th Anti-tank Regt", abbr: "65", id: "aa", comp: Weapons([("2-pounder", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiTank)),
+                (name: "73rd Anti-tank Regt", abbr: "73", id: "z", comp: Weapons([("18-pounder Gun", 2), ("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 27, stage: 1), parent: "", unit_type: Some(AntiTank)),
+                (name: "84th Anti-tank Regt", abbr: "84", id: "aa", comp: Weapons([("6-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 75, stage: 1), parent: "", unit_type: Some(AntiTank)),
+                (name: "95th Anti-tank Regt", abbr: "95", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 60, stage: 3), parent: "", unit_type: Some(AntiTank)),
+                // §4.44a footnote b: the Commonwealth may repeatedly refit this unit with Deacons
+                // (Command::RefitDeacons) once it + trained SP-6-pdr AT Replacement Points sit at Cairo.
+                (name: "102nd Anti-tank Regt", abbr: "102", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "", unit_type: Some(AntiTank), deacon_refit: true),
+                (name: "149th Anti-tank Regt", abbr: "149", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiTank)),
+                (name: "106th Royal Horse Arty Regt", abbr: "106 RHA", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 11, stage: 1), parent: "", unit_type: Some(AntiTank)),
+            ],
+        ),
+        // Unassigned Armor-Class Units — §4.44a (PDF p122). Basic Morale +1.
+        (
+            name: "Unassigned Armor-Class Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "3rd Kings Own Hussars", abbr: "3 Hus", id: "g", comp: Weapons([("Mark VI Light", 10)]), org_size: Battalion, arrival: Turn(game_turn: 4, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "2nd Royal Tank Regt", abbr: "2 RTR", id: "g", comp: Weapons([("A13 Cruiser", 10)]), org_size: Battalion, arrival: Turn(game_turn: 2, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "7th Royal Tank Regt", abbr: "7 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 10)]), org_size: Battalion, arrival: Turn(game_turn: 2, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "4th Royal Tank Regt", abbr: "4 RTR", id: "g", comp: Weapons([("Matilda Mk.II", 10)]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 2), parent: "", unit_type: Some(Armor)),
+                // §22.6 [4.43a]: the Desert Tank Delivery Organization — three squadrons, GT29/2.
+                (name: "Desert Tank Delivery Squadron A", abbr: "DTS A", id: "tds", comp: Weapons([]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 2), parent: "", is_tds: true, unit_type: Some(TankDelivery)),
+                (name: "Desert Tank Delivery Squadron B", abbr: "DTS B", id: "tds", comp: Weapons([]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 2), parent: "", is_tds: true, unit_type: Some(TankDelivery)),
+                (name: "Desert Tank Delivery Squadron C", abbr: "DTS C", id: "tds", comp: Weapons([]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 2), parent: "", is_tds: true, unit_type: Some(TankDelivery)),
+                (name: "10th, QVOC Guides", abbr: "10 QVG", id: "mm", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 84, stage: 2), parent: "", unit_type: Some(ArmoredRecon)),
+                (name: "1st, The Royal Dragoons", abbr: "1 Royals", id: "kk", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 31, stage: 1), parent: "", unit_type: Some(ArmoredRecon)),
+            ],
+        ),
+        // Unassigned British Infantry-type Units — §4.44a (PDF p122). Basic Morale +1.
+        (
+            name: "Unassigned British Infantry-type Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "3rd Coldstream Guards", abbr: "3 CldGds", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "2nd King's Own Royal Regt", abbr: "2 KOR", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "1st South Staffordshires", abbr: "1 SoStff", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "2nd Scots Guards", abbr: "2 SctGds", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "1st Cheshire MG Bn", abbr: "1 Ches", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "1st RNF MG Bn", abbr: "1 RNF", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "\"A\" Bn, Special Service Bde", abbr: "\"A\"", id: "h", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 19, stage: 2), parent: "", unit_type: Some(Commando)),
+                (name: "Special Air Service Bde", abbr: "SAS", id: "j", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 47, stage: 2), parent: "", unit_type: Some(Commando)),
+                (name: "1st Sherwood Forresters", abbr: "1 Frstrs", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 65, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "Royal Yugoslav Guards", abbr: "RYugGd", id: "f", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 70, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "14th Sherwood Forresters", abbr: "14 Frstrs", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 89, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "The Yorkshire Dragoons", abbr: "YrkDrgn", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 1), parent: "", unit_type: Some(MotorizedInfantry)),
+            ],
+        ),
+        // Unassigned Artillery Units — §4.44a (PDF p123). Basic Morale +1.
+        (
+            name: "Unassigned Artillery Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "3rd Field Artillery Regt", abbr: "3 Fld", id: "x", comp: Weapons([("3.7\" Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 80, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "4th Field Artillery Regt", abbr: "4 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 33, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "8th Field Artillery Regt", abbr: "8 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "11th Field Artillery Regt", abbr: "11 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "18th Field Artillery Regt", abbr: "18 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "32nd Field Artillery Regt", abbr: "32 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 85, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "51st Field Artillery Regt", abbr: "51 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "53rd Field Artillery Regt", abbr: "53 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 89, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "60th Field Artillery Regt", abbr: "60 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 48, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "78th Field Artillery Regt", abbr: "78 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 56, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "98th Field Artillery Regt", abbr: "98 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 83, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "111th Field Artillery Regt", abbr: "111 Fld", id: "x", comp: Weapons([("3.7\" Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 60, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "121st Field Artillery Regt", abbr: "121 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 85, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "146th Field Artillery Regt", abbr: "146 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "154th Field Artillery Regt", abbr: "154 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 60, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "7th Medium Artillery Regt", abbr: "7 Med", id: "x", comp: Weapons([("60-pounder Gun", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "8th Medium Artillery Regt", abbr: "8 Med", id: "x", comp: Weapons([("6\" Howitzer", 1), ("60-pounder Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "27th Medium Artillery Regt", abbr: "27 Med", id: "x", comp: Weapons([("4.5\" Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "64th Medium Artillery Regt", abbr: "64 Med", id: "x", comp: Weapons([("4.5\" Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 16, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "67th Medium Artillery Regt", abbr: "67 Med", id: "x", comp: Weapons([("155mm Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 55, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "68th Medium Artillery Regt", abbr: "68 Med", id: "x", comp: Weapons([("4.5\" Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "69th Medium Artillery Regt", abbr: "69 Med", id: "x", comp: Weapons([("5.5\" Gun/Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 83, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "1st Royal Horse Arty Regt", abbr: "1 RHA", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "5th Royal Horse Arty Regt", abbr: "5 RHA", id: "x", comp: Weapons([("105mm SP Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 89, stage: 3), parent: "", unit_type: Some(SelfPropelledArtillery)),
+                // 11 RHA's Bishop (SP 25-pdr) is now the §4.44a in-place refit of the 1st-Armoured 11 RHA
+                // (turn 92) — not a separate counter; see the `refit:` on that unit above.
+                (name: "104th Royal Horse Arty Regt", abbr: "104 RHA", id: "x", comp: Weapons([("25-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "107th Royal Horse Arty Regt", abbr: "107 RHA", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 9, stage: 3), parent: "", unit_type: Some(Artillery)),
+            ],
+        ),
+        // Unassigned Anti-aircraft Units — §4.44a (PDF p124). Basic Morale +1.
+        (
+            name: "Unassigned Anti-aircraft Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "1st Light AA Regt", abbr: "1 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 31, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "13th Light AA Regt", abbr: "13 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 11, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "14th Light AA Regt", abbr: "14 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 41, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "15th Light AA Regt", abbr: "15 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+                (name: "16th Light AA Regt", abbr: "16 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 43, stage: 3), parent: "", unit_type: Some(AntiAir)),
+                (name: "25th Light AA Regt", abbr: "25 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 48, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "27th Light AA Regt", abbr: "27 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 3), parent: "", unit_type: Some(AntiAir)),
+                (name: "34th Light AA Regt", abbr: "34 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 58, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "37th Light AA Regt", abbr: "37 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 2), parent: "", unit_type: Some(AntiAir)),
+                (name: "42nd Light AA Regt", abbr: "42 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 98, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "52nd Light AA Regt", abbr: "52 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 3), parent: "", unit_type: Some(AntiAir)),
+                (name: "53rd Light AA Regt", abbr: "53 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "56th Light AA Regt", abbr: "56 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 89, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "57th Light AA Regt", abbr: "57 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+                (name: "82nd Light AA Regt", abbr: "82 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 66, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "2nd Light AA Regt", abbr: "2 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "", unit_type: Some(AntiAir)),
+                (name: "2nd Heavy AA Regt", abbr: "2 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 1), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "9th Heavy AA Regt", abbr: "9 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "57th Heavy AA Regt", abbr: "57 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 43, stage: 1), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "61st Heavy AA Regt", abbr: "61 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 28, stage: 1), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "68th Heavy AA Regt", abbr: "68 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 2), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "69th Heavy AA Regt", abbr: "69 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 2), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "74th Heavy AA Regt", abbr: "74 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 3), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "87th Heavy AA Regt", abbr: "87 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 41, stage: 2), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "88th Heavy AA Regt", abbr: "88 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 42, stage: 3), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "89th Heavy AA Regt", abbr: "89 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "", unit_type: Some(HeavyAntiAir)),
+                (name: "94th Heavy AA Regt", abbr: "94 HAA", id: "gg", comp: Weapons([("Heavy AA (3.7\")", 2)]), org_size: Battalion, arrival: Turn(game_turn: 43, stage: 3), parent: "", unit_type: Some(HeavyAntiAir)),
+            ],
+        ),
+        // 6th Australian Division — §4.44a (PDF p124). Basic Morale +1, arrives at -3.
+        (
+            name: "6th Australian Division",
+            org_size: Division,
+            basic_morale: 1,
+            arrival_morale: Some(-3),
+            units: [
+                (name: "6th Australian Div HQ", abbr: "6 Aus", id: "a", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", withdrawal: Some((27,2)), unit_type: Some(Infantry)),
+                (name: "16th Aus Infantry Bde HQ", abbr: "16 Aus", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "6th Australian Div HQ", withdrawal: Some((26,1)), unit_type: Some(Infantry)),
+                (name: "2/1 Aus Infantry Bn", abbr: "2/1 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "16th Aus Infantry Bde HQ", withdrawal: Some((26,1)), unit_type: Some(Infantry)),
+                (name: "2/2 Aus Infantry Bn", abbr: "2/2 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "16th Aus Infantry Bde HQ", withdrawal: Some((26,1)), unit_type: Some(Infantry)),
+                (name: "2/3 Aus Infantry Bn", abbr: "2/3 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "16th Aus Infantry Bde HQ", withdrawal: Some((26,1)), unit_type: Some(Infantry)),
+                (name: "17th Aus Infantry Bde HQ", abbr: "17 Aus", id: "e", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "6th Australian Div HQ", withdrawal: Some((28,2)), unit_type: Some(Infantry)),
+                (name: "2/5 Aus Infantry Bn", abbr: "2/5 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "17th Aus Infantry Bde HQ", withdrawal: Some((28,2)), unit_type: Some(Infantry)),
+                (name: "2/6 Aus Infantry Bn", abbr: "2/6 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "17th Aus Infantry Bde HQ", withdrawal: Some((28,2)), unit_type: Some(Infantry)),
+                (name: "2/7 Aus Infantry Bn", abbr: "2/7 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "17th Aus Infantry Bde HQ", withdrawal: Some((28,2)), unit_type: Some(Infantry)),
+                (name: "19th Aus Infantry Bde HQ", abbr: "19 Aus", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 9, stage: 2), parent: "6th Australian Div HQ", withdrawal: Some((27,2)), unit_type: Some(Infantry)),
+                (name: "2/4 Aus Infantry Bn", abbr: "2/4 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 9, stage: 2), parent: "19th Aus Infantry Bde HQ", withdrawal: Some((27,2)), unit_type: Some(Infantry)),
+                (name: "2/8 Aus Infantry Bn", abbr: "2/8 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 9, stage: 2), parent: "19th Aus Infantry Bde HQ", withdrawal: Some((27,2)), unit_type: Some(Infantry)),
+                (name: "2/11 Aus Infantry Bn", abbr: "2/11 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 9, stage: 2), parent: "19th Aus Infantry Bde HQ", withdrawal: Some((27,2)), unit_type: Some(Infantry)),
+                (name: "6th Aus Div Cavalry Regt", abbr: "6 AusCav", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "6th Australian Div HQ", withdrawal: Some((27,2)), unit_type: Some(ArmoredRecon)),
+                (name: "2/1 Aus Field Artillery Regt", abbr: "2/1 AFld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 11, stage: 1), parent: "6th Australian Div HQ", withdrawal: Some((27,2)), unit_type: Some(Artillery)),
+                (name: "2/2 Aus Field Artillery Regt", abbr: "2/2 AFld", id: "x", comp: Weapons([("18-pounder Gun", 3), ("4.5\" Howitzer", 3)]), org_size: Battalion, arrival: Turn(game_turn: 7, stage: 1), parent: "6th Australian Div HQ", withdrawal: Some((27,2)), unit_type: Some(Artillery)),
+            ],
+        ),
+        // 9th Australian Division — §4.44a (PDF p125). Basic Morale +1.
+        (
+            name: "9th Australian Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "9th Australian Div HQ", abbr: "9 Aus", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 20, stage: 3), parent: "", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "20th Australian Inf Bde HQ", abbr: "20 Aus", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 13, stage: 1), parent: "9th Australian Div HQ", withdrawal: Some((54,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/13 Aus Inf Bn", abbr: "2/13 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 13, stage: 1), parent: "20th Australian Inf Bde HQ", withdrawal: Some((54,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/15 Aus Inf Bn", abbr: "2/15 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 13, stage: 1), parent: "20th Australian Inf Bde HQ", withdrawal: Some((54,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/17 Aus Inf Bn", abbr: "2/17 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 13, stage: 1), parent: "20th Australian Inf Bde HQ", withdrawal: Some((54,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "24th Australian Inf Bde HQ", abbr: "24 Aus", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 2), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/28 Aus Inf Bn", abbr: "2/28 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "24th Australian Inf Bde HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/32 Aus Inf Bn", abbr: "2/32 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 1), parent: "24th Australian Inf Bde HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/43 Aus Inf Bn", abbr: "2/43 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "24th Australian Inf Bde HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "26th Australian Inf Bde HQ", abbr: "26 Aus", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 20, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((53,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/23 Aus Inf Bn", abbr: "2/23 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "26th Australian Inf Bde HQ", withdrawal: Some((53,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/24 Aus Inf Bn", abbr: "2/24 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "26th Australian Inf Bde HQ", withdrawal: Some((53,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "2/48 Aus Inf Bn", abbr: "2/48 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "26th Australian Inf Bde HQ", withdrawal: Some((53,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Infantry)),
+                (name: "9th Aus Div Cavalry Regt", abbr: "9 AusCav", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(ArmoredRecon)),
+                (name: "2/3 Aus Anti-tank Regt", abbr: "2/3 Aus", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 20, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(AntiTank)),
+                (name: "2/2 Aus MG Bn", abbr: "2/2 Aus", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 30, stage: 1), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(MachineGunInfantry)),
+                (name: "2/7 Aus Field Artillery Regt", abbr: "2/7 AFld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Artillery)),
+                (name: "2/8 Aus Field Artillery Regt", abbr: "2/8 AFld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Artillery)),
+                (name: "2/12 Aus Field Arty Regt", abbr: "2/12 AFld", id: "x", comp: Weapons([("4.5\" Howitzer", 6)]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Artillery)),
+                (name: "2/1 Pioneer Bn", abbr: "2/1 AusP", id: "q", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(Engineer)),
+                (name: "2/3 Aus Light AA Regt", abbr: "2/3 LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "9th Australian Div HQ", withdrawal: Some((49,2)), return_at: Some((86,3)), withdrawal_after_return: Some((108,1)), unit_type: Some(AntiAir)),
+            ],
+        ),
+        // 18th Australian Brigade — §4.44a (PDF p125). Basic Morale +1, arrives at 0.
+        (
+            name: "18th Australian Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            arrival_morale: Some(0),
+            units: [
+                (name: "18th Aus Infantry Bde HQ", abbr: "18 Aus", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 14, stage: 3), parent: "", withdrawal: Some((46,1)), unit_type: Some(Infantry)),
+                (name: "2/9 Aus Infantry Bn", abbr: "2/9 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(Infantry)),
+                (name: "2/10 Aus Infantry Bn", abbr: "2/10 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(Infantry)),
+                (name: "2/12 Aus Infantry Bn", abbr: "2/12 Aus", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(Infantry)),
+                (name: "7th Aus Div Cavalry Regt", abbr: "7 AusCav", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(ArmoredRecon)),
+                (name: "2/1 Aus MG Bn", abbr: "2/1 Aus", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(MachineGunInfantry)),
+                (name: "2/1 Aus Anti-tank Regt", abbr: "2/1 Aus", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(AntiTank)),
+                (name: "2/3 Aus Field Artillery Regt", abbr: "2/3 AFld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 14, stage: 3), parent: "18th Aus Infantry Bde HQ", withdrawal: Some((46,1)), unit_type: Some(Artillery)),
+            ],
+        ),
+        // 3rd Indian Motorized Brigade Group — §4.44a (PDF p126). Basic Morale +1, arrives at 0.
+        (
+            name: "3rd Indian Motorized Brigade Group",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            arrival_morale: Some(0),
+            units: [
+                (name: "3rd Indian Motor Bde HQ", abbr: "3 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 23, stage: 3), parent: "", withdrawal: Some((88,1)), unit_type: Some(Infantry)),
+                (name: "2nd Royal Lancers", abbr: "2 RLnc", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 23, stage: 3), parent: "3rd Indian Motor Bde HQ", withdrawal: Some((88,1)), unit_type: Some(MotorizedInfantry)),
+                (name: "11th FF PAVO Cavalry", abbr: "11 PAV", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 23, stage: 3), parent: "3rd Indian Motor Bde HQ", withdrawal: Some((88,1)), unit_type: Some(MotorizedInfantry)),
+                (name: "18th KEO Cavalry", abbr: "18 KE", id: "l", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 23, stage: 3), parent: "3rd Indian Motor Bde HQ", withdrawal: Some((88,1)), unit_type: Some(MotorizedInfantry)),
+                (name: "2nd Indian Field Arty Regt", abbr: "2 InFld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 80, stage: 3), parent: "3rd Indian Motor Bde HQ", withdrawal: Some((88,1)), unit_type: Some(Artillery)),
+            ],
+        ),
+        // 5th Indian Division — §4.44a (PDF p127). Basic Morale +1.
+        (
+            name: "5th Indian Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "5th Indian Division HQ", abbr: "5 In", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 38, stage: 3), parent: "", withdrawal: Some((46,3)), return_at: Some((75,3)), unit_type: Some(Infantry)),
+                (name: "9th Indian Bde HQ", abbr: "9 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 38, stage: 2), parent: "5th Indian Division HQ", withdrawal: Some((46,3)), return_at: Some((75,3)), withdrawal_after_return: Some((100,2)), unit_type: Some(Infantry)),
+                (name: "2nd West Yorkshires", abbr: "2 WYork", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 2), parent: "9th Indian Bde HQ", withdrawal: Some((46,3)), return_at: Some((75,3)), withdrawal_after_return: Some((100,2)), unit_type: Some(Infantry)),
+                (name: "3/12 FFR Regt", abbr: "3/12 FFR", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 2), parent: "9th Indian Bde HQ", withdrawal: Some((46,3)), return_at: Some((75,3)), withdrawal_after_return: Some((100,2)), unit_type: Some(Infantry)),
+                (name: "3/5 Mahratta Light Inf", abbr: "3/5 Mah", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 2), parent: "9th Indian Bde HQ", withdrawal: Some((46,3)), return_at: Some((75,3)), withdrawal_after_return: Some((100,2)), unit_type: Some(Infantry)),
+                (name: "10th Indian Bde HQ", abbr: "10 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 40, stage: 1), parent: "5th Indian Division HQ", withdrawal: Some((50,1)), return_at: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "2nd Highland Light Inf", abbr: "2 Hghlnd", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 40, stage: 1), parent: "10th Indian Bde HQ", withdrawal: Some((50,1)), return_at: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "3/18 Royal Garhwal Rfl", abbr: "3/18 RGR", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 53, stage: 1), parent: "10th Indian Bde HQ", withdrawal: Some((50,1)), return_at: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "4/10 Baluch Regt", abbr: "4/10 Bal", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 40, stage: 1), parent: "10th Indian Bde HQ", withdrawal: Some((50,1)), return_at: Some((73,1)), unit_type: Some(Infantry)),
+                (name: "29th Indian Bde HQ", abbr: "29 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 40, stage: 3), parent: "5th Indian Division HQ", unit_type: Some(Infantry)),
+                (name: "1st Worcestshires", abbr: "1 Wshire", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 40, stage: 3), parent: "29th Indian Bde HQ", unit_type: Some(Infantry)),
+                (name: "3/2 Punjab Regt", abbr: "3/2 Pjb", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 41, stage: 3), parent: "29th Indian Bde HQ", unit_type: Some(Infantry)),
+                (name: "6/13 Frontier Force Rfl", abbr: "6/13 FFR", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 40, stage: 3), parent: "29th Indian Bde HQ", unit_type: Some(Infantry)),
+                (name: "144th Field Artillery Regt", abbr: "144 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 3), parent: "5th Indian Division HQ", withdrawal: Some((46,3)), return_at: Some((75,3)), unit_type: Some(Artillery)),
+                (name: "28th Field Artillery Regt", abbr: "28 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 43, stage: 2), parent: "5th Indian Division HQ", withdrawal: Some((46,3)), return_at: Some((73,1)), unit_type: Some(Artillery)),
+                (name: "1st Duke of York's Cavalry", abbr: "1 DOYC", id: "qq", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 40, stage: 3), parent: "5th Indian Division HQ", withdrawal: Some((46,3)), unit_type: Some(ArmoredRecon)),
+            ],
+        ),
+        // Unassigned Indian Units — §4.44a (PDF p127). Basic Morale +1.
+        (
+            name: "Unassigned Indian Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "1st Welch Regt", abbr: "1 Wlch", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "2/5 Mahratta Light Inf", abbr: "2/5 Mah", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 29, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "3/10 Baluch Regt", abbr: "3/10 Bal", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 60, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "1/1 Punjab Regt", abbr: "1/1 Pjb", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 60, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "1/4 The Essex Regt", abbr: "1/4 Essx", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 73, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "2/4 Gurkha Rifles", abbr: "2/4 Grka", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 75, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "3/9 The Jat Regt", abbr: "3/9 Jats", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 75, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "1/5 Mahratta Light Inf", abbr: "1/5 Mah", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 75, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "2/7 Gurkha Rifles", abbr: "2/7 Grka", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 76, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "2/8 Gurkha Rifles", abbr: "2/8 Grka", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 84, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "6th Rajputana Rifles Bn", abbr: "6 RajRf", id: "u", comp: Organic(Over(4)), org_size: Battalion, arrival: Turn(game_turn: 84, stage: 3), parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "3/14 Punjab Regt", abbr: "3/14 Pjb", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 87, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "1/2 Gurkha Rifles", abbr: "1/2 Grka", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "13th DCO Lancers", abbr: "13 DCL", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 1), parent: "", unit_type: Some(ArmoredRecon)),
+            ],
+        ),
+        // 10th Indian Division — §4.44a (PDF p128). Basic Morale +1. Brigade Groups carry their
+        // own field artillery, so those regiments parent their Bde Group HQ.
+        (
+            name: "10th Indian Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "10th Indian Div HQ", abbr: "10 In", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 81, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "20th Indian Bde Group HQ", abbr: "20 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 82, stage: 3), parent: "10th Indian Div HQ", unit_type: Some(Infantry)),
+                (name: "1st S. Wales Borderers", abbr: "1 SWB", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 79, stage: 2), parent: "20th Indian Bde Group HQ", unit_type: Some(Infantry)),
+                (name: "97th Field Artillery Regt", abbr: "97 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 3), parent: "20th Indian Bde Group HQ", unit_type: Some(Artillery)),
+                (name: "21st Indian Bde Group HQ", abbr: "21 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 82, stage: 3), parent: "10th Indian Div HQ", unit_type: Some(Infantry)),
+                (name: "1st DCLI", abbr: "1 DCLI", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 3), parent: "21st Indian Bde Group HQ", unit_type: Some(Infantry)),
+                (name: "4/13 Frontier Force Rfl", abbr: "4/13 FFR", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 3), parent: "21st Indian Bde Group HQ", unit_type: Some(Infantry)),
+                (name: "157th Field Arty Regt", abbr: "157 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 3), parent: "21st Indian Bde Group HQ", unit_type: Some(Artillery)),
+                (name: "25th Indian Bde Group HQ", abbr: "25 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 82, stage: 2), parent: "10th Indian Div HQ", withdrawal: Some((93,2)), unit_type: Some(Infantry)),
+                (name: "1st King's Own Ryl Regt", abbr: "1 KOR", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 2), parent: "25th Indian Bde Group HQ", withdrawal: Some((93,2)), unit_type: Some(Infantry)),
+                (name: "2/11 Sikhs", abbr: "2/11 Skh", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 2), parent: "25th Indian Bde Group HQ", withdrawal: Some((93,2)), unit_type: Some(Infantry)),
+                (name: "164th Field Arty Regt", abbr: "164 Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 82, stage: 2), parent: "25th Indian Bde Group HQ", withdrawal: Some((93,2)), unit_type: Some(Artillery)),
+            ],
+        ),
+        // 18th Indian Brigade — §4.44a (PDF p128). Basic Morale +1. 13 DCL id blank on this chart;
+        // resolved to "ll" from the same unit's Unassigned Indian sheet entry (transcription note b).
+        (
+            name: "18th Indian Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "18th Indian Bde HQ", abbr: "18 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 86, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "2/5 Essex", abbr: "2/5 Essx", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 1), parent: "18th Indian Bde HQ", unit_type: Some(Infantry)),
+                (name: "2/3 Gurkha Rifles", abbr: "2/3 Grka", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 1), parent: "18th Indian Bde HQ", unit_type: Some(Infantry)),
+                (name: "13th DCO Lancers", abbr: "13 DCL", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 86, stage: 1), parent: "18th Indian Bde HQ", attached: true, unit_type: Some(ArmoredRecon)),
+            ],
+        ),
+        // 161st Indian Motor Brigade — §4.44a (PDF p128). Basic Morale +1.
+        (
+            name: "161st Indian Motor Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "161st Indian Motor Bde HQ", abbr: "161 In", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 73, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "1/2 Punjab Regt", abbr: "1/2 Pjb", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 73, stage: 3), parent: "161st Indian Motor Bde HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "3/7 Rajput Regt", abbr: "3/7 Rajpt", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 73, stage: 3), parent: "161st Indian Motor Bde HQ", unit_type: Some(MotorizedInfantry)),
+            ],
+        ),
+        // 2nd New Zealand Division — §4.44a (PDF p129). Basic Morale +1.
+        (
+            name: "2nd New Zealand Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "2nd New Zealand Div HQ", abbr: "2 NZ", id: "a", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", withdrawal: Some((25,2)), return_at: Some((35,1)), unit_type: Some(Infantry)),
+                (name: "4th New Zealand Bde HQ", abbr: "4 NZ", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "2nd New Zealand Div HQ", withdrawal: Some((25,1)), return_at: Some((35,1)), withdrawal_after_return: Some((72,2)), return_at_2: Some((85,2)), unit_type: Some(Infantry)),
+                (name: "18th NZ Bn", abbr: "18 NZ", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th New Zealand Bde HQ", withdrawal: Some((25,1)), return_at: Some((35,1)), withdrawal_after_return: Some((72,2)), return_at_2: Some((85,2)), unit_type: Some(Infantry)),
+                (name: "19th NZ Bn", abbr: "19 NZ", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th New Zealand Bde HQ", withdrawal: Some((25,1)), return_at: Some((35,1)), withdrawal_after_return: Some((72,2)), return_at_2: Some((85,2)), unit_type: Some(Infantry)),
+                (name: "20th NZ Bn", abbr: "20 NZ", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th New Zealand Bde HQ", withdrawal: Some((25,1)), return_at: Some((35,1)), withdrawal_after_return: Some((72,2)), return_at_2: Some((85,2)), unit_type: Some(Infantry)),
+                (name: "5th New Zealand Bde HQ", abbr: "5 NZ", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 35, stage: 1), parent: "2nd New Zealand Div HQ", unit_type: Some(Infantry)),
+                (name: "21st NZ Bn", abbr: "21 NZ", id: "m", comp: Organic(Under(2)), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "5th New Zealand Bde HQ", unit_type: Some(Infantry)),
+                (name: "22nd NZ Bn", abbr: "22 NZ", id: "m", comp: Organic(Under(2)), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "5th New Zealand Bde HQ", unit_type: Some(Infantry)),
+                (name: "23rd NZ Bn", abbr: "23 NZ", id: "m", comp: Organic(Under(2)), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "5th New Zealand Bde HQ", unit_type: Some(Infantry)),
+                (name: "28th Maori Inf Bn", abbr: "28 Mao", id: "k", comp: Organic(Under(2)), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "5th New Zealand Bde HQ", unit_type: Some(Infantry)),
+                (name: "6th New Zealand Bde HQ", abbr: "6 NZ", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 6, stage: 3), parent: "2nd New Zealand Div HQ", withdrawal: Some((25,2)), return_at: Some((31,1)), unit_type: Some(Infantry)),
+                (name: "24th NZ Bn", abbr: "24 NZ", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 6, stage: 3), parent: "6th New Zealand Bde HQ", withdrawal: Some((25,2)), return_at: Some((31,1)), return_toe: Some(2), unit_type: Some(Infantry)),
+                (name: "25th NZ Bn", abbr: "25 NZ", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 6, stage: 3), parent: "6th New Zealand Bde HQ", withdrawal: Some((25,2)), return_at: Some((31,1)), return_toe: Some(2), unit_type: Some(Infantry)),
+                (name: "26th NZ Bn", abbr: "26 NZ", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 6, stage: 3), parent: "6th New Zealand Bde HQ", withdrawal: Some((25,2)), return_at: Some((31,1)), return_toe: Some(2), unit_type: Some(Infantry)),
+                (name: "27th New Zealand MG Bn", abbr: "27 NZ", id: "u", comp: Organic(Under(2)), org_size: Battalion, arrival: Deployed, parent: "2nd New Zealand Div HQ", withdrawal: Some((25,2)), return_at: Some((35,1)), unit_type: Some(MachineGunInfantry)),
+                (name: "2nd New Zealand Cavalry", abbr: "2 NZ Cv", id: "ll", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "2nd New Zealand Div HQ", withdrawal: Some((25,2)), return_at: Some((35,1)), unit_type: Some(Armor)),
+                (name: "7th NZ Anti-tank Regt", abbr: "7 NZ", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "2nd New Zealand Div HQ", withdrawal: Some((25,2)), return_at: Some((35,1)), unit_type: Some(AntiTank)),
+                (name: "4th NZ Field Artillery Regt", abbr: "4 NZ Fld", id: "x", comp: Weapons([("3.7\" Howitzer", 6)]), org_size: Battalion, arrival: Deployed, parent: "2nd New Zealand Div HQ", unit_type: Some(Artillery)),
+                (name: "5th NZ Field Artillery Regt", abbr: "5 NZ Fld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "2nd New Zealand Div HQ", withdrawal: Some((25,2)), return_at: Some((35,1)), unit_type: Some(Artillery)),
+                (name: "6th NZ Field Artillery Regt", abbr: "6 NZ Fld", id: "x", comp: Weapons([("18/25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 2, stage: 3), parent: "2nd New Zealand Div HQ", unit_type: Some(Artillery)),
+                (name: "14th NZ Light AA Regt", abbr: "14 NZ Lt", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 35, stage: 1), parent: "2nd New Zealand Div HQ", withdrawal: Some((25,2)), return_at: Some((35,1)), unit_type: Some(AntiAir)),
+            ],
+        ),
+        // Unassigned South Africa Units — §4.44a (PDF p129). Basic Morale +1.
+        (
+            name: "Unassigned South Africa Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                (name: "4th SA Armored Car Regt", abbr: "4 SA", id: "rr", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 2), parent: "", unit_type: Some(ArmoredCar)),
+                (name: "6th SA Armored Car Regt", abbr: "6 SA", id: "rr", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 47, stage: 2), parent: "", unit_type: Some(ArmoredCar)),
+                (name: "1st SA Road Construction Bn", abbr: "1 SARC", id: "uu", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 1), parent: "", unit_type: Some(RoadConstruction)),
+            ],
+        ),
+        // 1st South African Infantry Division — §4.44a (PDF p130). Basic Morale 0, arrives at -3.
+        (
+            name: "1st South African Infantry Division",
+            org_size: Division,
+            basic_morale: 0,
+            arrival_morale: Some(-3),
+            units: [
+                (name: "1st South African Div HQ", abbr: "1 SA", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 32, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "1st S. African Bde HQ", abbr: "1 SA", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 37, stage: 2), parent: "1st South African Div HQ", unit_type: Some(Infantry)),
+                (name: "Royal Natal Carbineers", abbr: "RNtlC", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 37, stage: 2), parent: "1st S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Transvaal Scot", abbr: "1 TrnsvS", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 3), parent: "1st S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "DEO Rifles", abbr: "DEORfl", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 37, stage: 2), parent: "1st S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd S. African Bde HQ", abbr: "2 SA", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 36, stage: 3), parent: "1st South African Div HQ", unit_type: Some(Infantry)),
+                (name: "Natal Mounted Rifles", abbr: "NtlMRfl", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 3), parent: "2nd S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "Cape Town Highlanders", abbr: "CpTnHi", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "2nd S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "1/2 Field Force Bn", abbr: "1/2 FF", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 3), parent: "2nd S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "5th S. African Bde HQ", abbr: "5 SA", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 32, stage: 1), parent: "1st South African Div HQ", unit_type: Some(Infantry)),
+                (name: "South Africa Irish", abbr: "SAIrish", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 1), parent: "5th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd Regt Botha", abbr: "2 Botha", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 1), parent: "5th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "3rd Transvaal Scot", abbr: "3 TrnsvS", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 1), parent: "5th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "Regt Presid'nt Steyn MG Bn", abbr: "PresStn", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "1st South African Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "3rd SA Armored Car Bn", abbr: "3 SA", id: "jj", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 47, stage: 1), parent: "1st South African Div HQ", unit_type: Some(ArmoredCar)),
+                (name: "1st SA Anti-tank Regt", abbr: "1 SA", id: "z", comp: Weapons([("2-pounder", 8), ("18-pounder Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 36, stage: 3), parent: "1st South African Div HQ", unit_type: Some(AntiTank)),
+                (name: "3rd SA Field Artillery Regt (THA)", abbr: "3FldTHA", id: "x", comp: Weapons([("18/25-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 51, stage: 1), parent: "1st South African Div HQ", unit_type: Some(Artillery)),
+                (name: "4th SA Field Artillery Regt", abbr: "4 SA Fld", id: "x", comp: Weapons([("25-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "1st South African Div HQ", unit_type: Some(Artillery)),
+                (name: "7th SA Field Artillery Regt", abbr: "7 SA Fld", id: "x", comp: Weapons([("25-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 52, stage: 1), parent: "1st South African Div HQ", unit_type: Some(Artillery)),
+                (name: "1st SA Light AA Regt", abbr: "1 SA LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 2), parent: "1st South African Div HQ", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // Unassigned New Zealand Units — §4.44a (PDF p130). Basic Morale +1. Railroad construction coys.
+        (
+            name: "Unassigned New Zealand Units",
+            org_size: Company,
+            basic_morale: 1,
+            units: [
+                (name: "10th NZ RR Construction Coy", abbr: "10 NZ", id: "uu", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 32, stage: 1), parent: "", unit_type: Some(RailwayConstruction)),
+                (name: "13th NZ RR Construction Coy", abbr: "13 NZ", id: "uu", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 50, stage: 3), parent: "", unit_type: Some(RailwayConstruction)),
+            ],
+        ),
+        // 2nd South African Infantry Division — §4.44a (PDF p131). Basic Morale 0, arrives at -1.
+        (
+            name: "2nd South African Infantry Division",
+            org_size: Division,
+            basic_morale: 0,
+            arrival_morale: Some(-1),
+            units: [
+                (name: "2nd South African Div HQ", abbr: "2 SA", id: "a", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 36, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "3rd S. African Bde HQ", abbr: "3 SA", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 38, stage: 1), parent: "2nd South African Div HQ", unit_type: Some(Infantry)),
+                (name: "1st Imperial Light Horse", abbr: "1 ImLtH", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 32, stage: 1), parent: "3rd S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Ryl Durban Light Inf", abbr: "1 RDrbn", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "3rd S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Rand Light Inf", abbr: "1 RndLt", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "3rd S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "4th S. African Bde HQ", abbr: "4 SA", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 44, stage: 3), parent: "2nd South African Div HQ", unit_type: Some(Infantry)),
+                (name: "Umvoti Mounted Rifles", abbr: "UMtRf", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 3), parent: "4th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd Ryl Durban Light Inf", abbr: "2 RDrbn", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 3), parent: "4th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "Kaffrarian Rifles", abbr: "KafrRfl", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 3), parent: "4th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "6th S. African Bde HQ", abbr: "6 SA", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 38, stage: 1), parent: "2nd South African Div HQ", unit_type: Some(Infantry)),
+                (name: "2nd Transvaal Scot", abbr: "2 TrnsvS", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "6th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st S. African Police", abbr: "1 SA Plc", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "6th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd S. African Police", abbr: "1 SA Plc", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 38, stage: 1), parent: "6th S. African Bde HQ", unit_type: Some(Infantry)),
+                (name: "Die Middellandse MG Regt", abbr: "Midlnd", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 41, stage: 2), parent: "2nd South African Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "7th S. African Recce Bn", abbr: "7 SA", id: "nn", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 43, stage: 2), parent: "2nd South African Div HQ", unit_type: Some(ArmoredRecon)),
+                (name: "2nd SA Anti-tank Regt", abbr: "2 SA", id: "aa", comp: Weapons([("2-pounder", 8)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "2nd South African Div HQ", unit_type: Some(AntiTank)),
+                (name: "1st SA Field Artillery Regt", abbr: "1SA CFA", id: "x", comp: Weapons([("25-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 2), parent: "2nd South African Div HQ", unit_type: Some(Artillery)),
+                (name: "2nd SA Field Artillery Regt", abbr: "2SA NFA", id: "x", comp: Weapons([("25-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 2), parent: "2nd South African Div HQ", unit_type: Some(Artillery)),
+                (name: "5th SA Field Artillery Regt", abbr: "5 SA Fld", id: "x", comp: Weapons([("4.5\" Howitzer", 4)]), org_size: Battalion, arrival: Turn(game_turn: 44, stage: 2), parent: "2nd South African Div HQ", unit_type: Some(Artillery)),
+                (name: "2nd SA Light AA Regt", abbr: "2 SA LAA", id: "ee", comp: Weapons([("Light AA (Bofors 40mm)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "2nd South African Div HQ", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // 1st Free French Brigade — §4.44a (PDF p131). Basic Morale +1. 1st Regt d'artillerie's
+        // "French 149mm" gun has no key in the CW §4.47 chart, so it is modeled Organic(Normal).
+        (
+            name: "1st Free French Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "1st Free French Bde HQ", abbr: "1 FreeFr", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 62, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "2nd Bn de legion etrangere", abbr: "2 LgEtr", id: "r", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 2), parent: "1st Free French Bde HQ", unit_type: Some(Infantry)),
+                (name: "3rd Bn de legion etrangere", abbr: "3 LgEtr", id: "r", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 2), parent: "1st Free French Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd Bn de marche", abbr: "2 Mrch", id: "r", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 2), parent: "1st Free French Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Bn d'inf de marine", abbr: "1 Marine", id: "r", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 65, stage: 1), parent: "1st Free French Bde HQ", unit_type: Some(MarineInfantry)),
+                (name: "1st Bn du Pacifique", abbr: "1 Pacf", id: "r", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 2), parent: "1st Free French Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Regt d'artillerie", abbr: "1", id: "y", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 63, stage: 1), parent: "1st Free French Bde HQ", unit_type: Some(Artillery)),
+                (name: "2nd NA Anti-tank Coy", abbr: "2 NA", id: "cc", comp: Weapons([("2-pounder", 4)]), org_size: Company, arrival: Turn(game_turn: 63, stage: 3), parent: "1st Free French Bde HQ", unit_type: Some(AntiTank)),
+                (name: "1st Bn de fusiliers", abbr: "1 Fslrs", id: "ff", comp: Weapons([("Light AA (Bofors 40mm)", 4)]), org_size: Battalion, arrival: Turn(game_turn: 63, stage: 3), parent: "1st Free French Bde HQ", unit_type: Some(AntiAir)),
+                (name: "1st Free Fr Flying Column", abbr: "1 FFFC", id: "tt", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 95, stage: 1), parent: "1st Free French Bde HQ", unit_type: Some(ArmoredCar)),
+            ],
+        ),
+        // 2nd Free French Brigade — §4.44a (PDF p132). Basic Morale +1.
+        (
+            name: "2nd Free French Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                (name: "2nd Free French Bde HQ", abbr: "2 FreeFr", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 75, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "5th Bn de marche", abbr: "5 Mrch", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 75, stage: 3), parent: "2nd Free French Bde HQ", unit_type: Some(Infantry)),
+                (name: "11th Bn de marche", abbr: "11 Mrch", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 75, stage: 3), parent: "2nd Free French Bde HQ", unit_type: Some(Infantry)),
+                (name: "23 NA Anti-tank Coy", abbr: "23 NA", id: "cc", comp: Weapons([("2-pounder", 3)]), org_size: Company, arrival: Turn(game_turn: 75, stage: 3), parent: "2nd Free French Bde HQ", unit_type: Some(AntiTank)),
+            ],
+        ),
+        // 1st Greek Infantry Brigade Group — §4.44a (PDF p132). Basic Morale 0.
+        (
+            name: "1st Greek Infantry Brigade Group",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "1st Greek Bde HQ", abbr: "1 Greek", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 93, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "1st Greek Infantry Bn", abbr: "1 Greek", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "1st Greek Bde HQ", unit_type: Some(Infantry)),
+                (name: "2nd Greek Infantry Bn", abbr: "2 Greek", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "1st Greek Bde HQ", unit_type: Some(Infantry)),
+                (name: "3rd Greek Infantry Bn", abbr: "3 Greek", id: "m", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "1st Greek Bde HQ", unit_type: Some(Infantry)),
+                (name: "1st Greek Field Arty Regt", abbr: "1 GrkFld", id: "x", comp: Weapons([("25-pounder Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 93, stage: 1), parent: "1st Greek Bde HQ", unit_type: Some(Artillery)),
+            ],
+        ),
+        // The Polish (Carpathian) Brigade — §4.44a (PDF p132). Basic Morale +1, arrives at -1.
+        (
+            name: "The Polish (Carpathian) Brigade",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            arrival_morale: Some(-1),
+            units: [
+                (name: "Polish Brigade HQ", abbr: "Polish", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 1, stage: 3), parent: "", withdrawal: Some((63,1)), unit_type: Some(Infantry)),
+                (name: "1st Polish Bn", abbr: "1 Pol", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(Infantry)),
+                (name: "2nd Polish Bn", abbr: "2 Pol", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(Infantry)),
+                (name: "3rd Polish Bn", abbr: "3 Pol", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(Infantry)),
+                (name: "Kopanski MG Coy", abbr: "Kopnski", id: "w", comp: Organic(Under(1)), org_size: Company, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(MachineGunInfantry)),
+                (name: "1st Polish Cavalry Regt", abbr: "1 PolCv", id: "ss", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(ArmoredRecon)),
+                (name: "1st Polish Anti-tank Coy", abbr: "1 Pol", id: "dd", comp: Weapons([("2-pounder", 1)]), org_size: Company, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(AntiTank)),
+                (name: "1st Polish Artillery Regt", abbr: "1 Pol", id: "y", comp: Weapons([("18-pounder Gun", 4)]), org_size: Battalion, arrival: Turn(game_turn: 1, stage: 3), parent: "Polish Brigade HQ", withdrawal: Some((63,1)), unit_type: Some(Artillery)),
+            ],
+        ),
+        // Unassigned Allied Units — §4.44a (PDF p132). Basic Morale +1.
+        (
+            name: "Unassigned Allied Units",
+            org_size: Battalion,
+            basic_morale: 1,
+            units: [
+                // Arrival corrected to Deployed per the CNA Addenda (Sep 1979) §4.44b item 3.
+                (name: "1st Company, Fr Mtr Marine", abbr: "\"1\"", id: "v", comp: Organic(Normal), org_size: Company, arrival: Deployed, parent: "", unit_type: Some(MotorMarineInfantry)),
+                (name: "11th Czech Bn", abbr: "11 Czech", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 8, stage: 3), parent: "", unit_type: Some(Infantry)),
+            ],
+        ),
+    ],
+)

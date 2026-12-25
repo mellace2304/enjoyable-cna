@@ -1,0 +1,429 @@
+// data/scenarios/campaign.ron
+//
+// The full Campaign Game (rules §64). Per §64.3 the campaign uses the §60.0 "Italian Offensive"
+// initial deployment (3rd week of September 1940, 1st OpStage of Game-Turn 1) and then runs — it
+// does NOT stop at Scenario 1's length — through the 3rd OpStage of Game-Turn 111 (§64.2), with
+// the full reinforcement schedule, production, convoys, and the §64.7 campaign victory conditions.
+//
+// STRUCTURE
+//   * `placements` / `units` — the §60.31/§60.41 Sept-1940 start force (identical to
+//     `italian-offensive.ron`; that IS the campaign's initial deployment, §64.3).
+//   * `rommel` — General Rommel arrives Game-Turn 26 (§64.2 "Desert Fox" date), the on-map Axis
+//     fallback hex Benghazi (A4827), since Tripoli is an off-map node.
+//   * `reinforcements` — every formation whose OB units all carry explicit `Turn` arrivals
+//     (the Deutsches Afrika Korps and the later Italian / Commonwealth formations). Each enters at
+//     its nationality debarkation point (§20.14 CW Cairo / §20.15 Axis Tripoli) on its OB schedule.
+//
+// OB-ARRIVAL FIXES: the German Ramcke brigade and the Non-Divisional Artillery pool each had one
+// stray `Deployed` unit (Ramcke's I Bn (Kroh); the II/155 reassignment counter) that wrongly put a
+// German unit on-map in Sept 1940. Those are now dated from the §4.44c OA sheet (I Bn 1/91; II/155
+// to the Nov-1941 2/58 reassignment), so both formations are all-`Turn` and enter here on schedule.
+// The **Kampfgruppen HQ's** are intentionally omitted: they are a dynamic pool the Axis forms and
+// disbands at will (§4.44c prose), not a scheduled arrival.
+//
+// D14 VERIFICATION (2026-09-08, closed): every `Deployed`-default unit in the CW/Italian OB was
+// cross-checked (formation-scoped) against the §4.44a/§4.44b OA-sheet "Arrives" columns and found
+// faithful — the Italian 10th Army was entirely in Libya Sept 1940, and 6th Australian/2nd NZ carry
+// "D" HQs on their own sheets, 70th Infantry matches exactly (HQ 2/21, 16th Bde on loan to 4th
+// Indian). No OB corrections were needed. 70th Inf / 6th Australian / 2nd NZ are intentionally NOT
+// listed here: the on-map start force is the §60.41 chart (7th Armoured + 4th Indian + border
+// battalions); §4.44 "D" is a master-OB availability marker gated by each scenario's deployment
+// chart, and the loader only schedules `Arrival::Turn` units for reinforcement-only formations.
+//
+// FORTIFICATIONS VERIFICATION (2026-09-10, closed): the full §60.31–60.44 deployment charts (text
+// rules) place NO field-fortification counters, minefields, or explicit Fortification Levels — the
+// only start-of-game forts are the §25.12 inherent Major-City levels (Level 2 each city; Level 3
+// Cairo E1730/1829/1830/1930/1931 / Alexandria E3613/3714), which the engine supplies automatically via
+// `city_static_fort_base`. Hence there is deliberately no `fortifications:` field here; field forts
+// are built in-play with `BuildFortification` (§24.4). Adding any at start would be fabrication.
+(
+    name: "Campaign Game",
+    game_turn: 1,
+    first_turn_initiative: Some(Axis),
+    // §31 / §64.2: Rommel and the DAK arrive at Game-Turn 26. On-map fallback hex (Benghazi),
+    // since his historical Tripoli debarkation is an off-map node.
+    rommel: Some((hex: "A4827", arrival_game_turn: 26)),
+
+    // ---- §60.0 initial deployment (Sept 1940) — the campaign start (§64.3) ----
+    // Every §60.31/§60.41 chart line deploys its full OB formation here (placeholders retired
+    // 2026-09-18). A formation places only its `arrival: Deployed` members at GT1; `Turn` members
+    // auto-register as reinforcements at this entry. `unit_hexes` disperses named members (on-map
+    // hexes only); the base `hex` may be an off-map node ("Tripoli"/"Tripolitania", §8.8). Chart
+    // "Trucks:" entries are the `first_line_trucks` list below; cross-formation attachments (§60.31
+    // "Att:") are positional-only here (co-located via unit_hexes), not organic attachment.
+    placements: [
+        // ===== §60.31 Italian Initial Deployment =====
+        (nationality: Italian, formation: "64 Catanzaro Division", hex: "C4707"),
+        (nationality: Italian, formation: "62 Marmarica Division",  hex: "C3918"),
+        (nationality: Italian, formation: "63 Cirene Division",     hex: "C4120"),
+        (nationality: Italian, formation: "1st CCNN Division",      hex: "C4218"),
+        (nationality: Italian, formation: "4th CCNN Division",      hex: "C4507"),
+        (nationality: Italian, formation: "1st Libyan Infantry Division", hex: "C4020"),
+        (nationality: Italian, formation: "2nd Libyan Infantry Division", hex: "C3920"),
+        (nationality: Italian, formation: "Gruppo Maletti",         hex: "C3617"),
+        // 2nd/3rd CCNN Divisions set up at Tripoli (off-map §8.8 node).
+        (nationality: Italian, formation: "2nd CCNN Division", hex: "Tripoli"),
+        (nationality: Italian, formation: "3rd CCNN Division", hex: "Tripoli"),
+        // Libyan Tank Command: HQ at Tobruk; Aresca Regt (keeps its XXI bn) at C3919; Trivioli Regt
+        // group at Bardia; detached tank bns co-locate with the division each supports (§60.31 Att).
+        (nationality: Italian, formation: "Libyan Tank Command", hex: "C4807", unit_hexes: [
+            ("Aresca (1st) Regt HQ",  "C3919"),
+            ("XXI(L) Tank Bn",        "C3919"),
+            ("LXII(L) Tank Bn",       "C3918"),  // -> 62 Marmarica
+            ("LXIII(L) Tank Bn",      "C4120"),  // -> 63 Cirene
+            ("I(M) Tank Bn",          "C4218"),  // -> 1 CCNN
+            ("Trivioli (2nd) Regt HQ","C4321"),  // Bardia
+            ("XX(L) Tank Bn",         "C4321"),
+            ("LX(L) Tank Bn",         "C4321"),
+            ("LXI(L) Tank Bn",        "C4321"),
+            ("IX(L) Tank Bn",         "C3920"),  // -> 2 Libyan
+            ("II(M) Tank Bn",         "C3617"),  // -> Maletti
+        ]),
+        // Fortress / port garrisons.
+        (nationality: Italian, formation: "Tobruk Garrison",   hex: "C4807"),
+        (nationality: Italian, formation: "Bardia Garrison",   hex: "C4321"),
+        (nationality: Italian, formation: "Benghazi Garrison", hex: "A4827"),  // §60.31 prints "B4827" (typo); OB garrison_hex, supply dump & Rommel fallback all use A4827
+        (nationality: Italian, formation: "Derna Garrison",    hex: "B5925"),
+        (nationality: Italian, formation: "Giariabub Oasis Garrison", hex: "C1014"),
+        // Minor garrisons — each outpost battalion at its own hex.
+        (nationality: Italian, formation: "Minor Garrison Units", hex: "A4130", unit_hexes: [
+            ("Sceferzen Oasis Garrison Bn", "C3419"),
+            ("Fort Maddalenna Garrison Bn", "C3019"),
+            ("EGUG Garrison Bn",            "C1715"),
+            ("Benina AA Battery",           "A4829"),
+            ("Mechili Garrison Bn",         "B4921"),
+            ("Soluch Garrison AT Coy",      "A4130"),
+            ("Soluch Garrison Arty Regt",   "A4130"),
+        ]),
+        // Corps / unassigned artillery. Base = Tripoli (off-map) so XXII & XXIII Corps land there
+        // per chart; all other members are overridden on-map. X Corps -> Soluch (chart). The
+        // "anywhere in Libya" (Arty Rgppmnto bns, XXI/XXVI Corps) and "anywhere Map A/B" (GaF arty,
+        // Artiglieri bns) units have no fixed hex -> AUTO-PLACED at rear hubs (Tobruk / Benghazi),
+        // player-repositionable.
+        (nationality: Italian, formation: "Unassigned Gun Units", hex: "Tripoli", unit_hexes: [
+            ("X Corps Artillery Regt",     "A4130"),  // Soluch (chart)
+            ("6th Gaf S di C Arty Regt",   "A4827"),  // Map A/B -> Benghazi (auto; with the Libyan bns 7 of its 8 SP)
+            ("16th Gaf S di C Arty Regt",  "A4827"),
+            ("22nd Gaf S di C Arty Regt",  "A4827"),
+            ("42nd Gaf S di C Arty Regt",  "A4827"),
+            ("350th Gaf S di C Arty Regt", "A4827"),
+            ("131st Artiglieri Bn",        "B5925"),  // Map A/B -> Derna (auto; Benghazi is full, §9.14)
+            ("147th Artiglieri Bn",        "B5925"),
+            ("5th Bn, 1st Artiglieri",     "B5925"),
+            ("2nd Bn, 24th Artiglieri",    "B5925"),
+            ("1st Bn, 1 Arty Rgppmnto",    "C4807"),  // "anywhere in Libya" -> Tobruk rear (auto)
+            ("2nd Bn, 1 Arty Rgppmnto",    "C4807"),
+            ("3rd Bn, 1 Arty Rgppmnto",    "C4807"),
+            ("4th Bn, 1 Arty Rgppmnto",    "C4807"),
+            ("XXI Corps Artillery Regt",   "C4807"),
+            ("XXVI Corps Artillery Regt",  "C4807"),
+        ]),
+        // XVIII & XXXII Libyan Bn ("anywhere Map A/B") -> Benghazi rear (auto, player-repositionable).
+        (nationality: Italian, formation: "Assigned Units without a Parent Formation", hex: "A4827"),
+        // Libyan Parachute Regt group at Barce (B5504); 4th Fanterie Mtr Regt (4/10 Army) at
+        // Tripolitania (off-map, = base).
+        (nationality: Italian, formation: "Unassigned Infantry and Reconnaissance Units", hex: "Tripolitania", unit_hexes: [
+            ("Libyan Parachute Regt HQ", "B5504"),
+            ("1st Libyan Parachute Bn",  "B5504"),
+            ("1st Carabinieri (CCRR) Bn","B5504"),
+        ]),
+
+        // ===== §60.41 Commonwealth Initial Deployment =====
+        (nationality: Commonwealth, formation: "7th Armored Division", hex: "D3612", unit_hexes: [
+            ("1st KRRC",           "C3922"),
+            ("4th Ryl Horse Arty", "C3922"),
+            ("3rd Ryl Horse Arty", "C3721"),
+            ("1st Royal Tank Regt", "C3520"),
+            ("2nd Rifle Brigade",  "C3320"),
+            ("11th Hussars",       "C3020"),
+        ]),
+        (nationality: Commonwealth, formation: "4th Indian Division", hex: "D3615", unit_hexes: [
+            ("31st Field Artillery Regt", "C4131"),
+        ]),
+        // Mersa Matruh garrison (Selby Force) + the two 23rd-Bde battalions attached to it.
+        (nationality: Commonwealth, formation: "Selby Force / The Matruh Garrison", hex: "D3714"),
+        (nationality: Commonwealth, formation: "70th Infantry Division", hex: "E1829", unit_hexes: [
+            ("1st Essex",           "D3714"),  // attached to Matruh garrison
+            ("1st Durham Light Inf","D3714"),
+        ]),
+        // Rear-area formations (Alexandria / Cairo).
+        (nationality: Commonwealth, formation: "2nd New Zealand Division", hex: "E3613"),  // Alexandria
+        // "Cairo and/or Helwan (E1430)": set up in Cairo (E1730), where the home-base supplies are.
+        (nationality: Commonwealth, formation: "6th Australian Division",  hex: "E1730"),
+        // Unassigned British infantry: border battalions forward, the rest at Cairo (= base).
+        // Cairo = E1830 (7 of its 8 SP with the artillery/AT/Welch below, §9.14).
+        (nationality: Commonwealth, formation: "Unassigned British Infantry-type Units", hex: "E1830", unit_hexes: [
+            ("2nd Scots Guards",        "C4131"),
+            ("3rd Coldstream Guards",   "C3922"),
+            ("1st RNF MG Bn",           "C3721"),
+            ("1st South Staffordshires","D3714"),  // attached to Matruh garrison
+        ]),
+        // Unassigned artillery: 7th Medium fwd (C3922), 8th Field at Cairo, 8th Medium ("anywhere
+        // Map D/E") auto at Cairo (= base, player-repositionable).
+        (nationality: Commonwealth, formation: "Unassigned Artillery Units", hex: "E1830", unit_hexes: [
+            ("7th Medium Artillery Regt", "C3922"),
+        ]),
+        // AT / AA regiments ("anywhere Map D/E") -> Cairo (auto, player-repositionable).
+        (nationality: Commonwealth, formation: "Unassigned Anti-tank Regiments", hex: "E1830"),
+        (nationality: Commonwealth, formation: "Unassigned Anti-aircraft Units", hex: "E1830"),
+        // 1st Welch Regt (Cairo).
+        (nationality: Commonwealth, formation: "Unassigned Indian Units", hex: "E1830"),
+        // 1st Company, Fr Mtr Marine (C3926). (Removed from `reinforcements` — placement registers
+        // this pool's later arrivals.)
+        (nationality: Commonwealth, formation: "Unassigned Allied Units", hex: "C3926"),
+    ],
+    units: [],
+
+    // ---- §64 reinforcement schedule: formations that arrive after Game-Turn 1 (all OB units
+    //      carry explicit `Turn` arrivals). They debark at their nationality point (§20.14/§20.15)
+    //      and build their hierarchy there on schedule. ----
+    reinforcements: [
+        // Deutsches Afrika Korps and German follow-on formations (§4.44c).
+        (nationality: German, formation: "5 Leichte / 21 Panzer Division"),
+        (nationality: German, formation: "15 Panzer Division"),
+        (nationality: German, formation: "90 Leichte Afrika Division"),
+        (nationality: German, formation: "164 Leichte Afrika Division"),
+        (nationality: German, formation: "Sonderverband 288"),
+        (nationality: German, formation: "300th Oasis Battalion"),
+        (nationality: German, formation: "Unassigned Infantry Units"),
+        (nationality: German, formation: "Unassigned Anti-Air Units"),
+        (nationality: German, formation: "Fallschirmjaeger-Brigade Ramcke"),
+        (nationality: German, formation: "Non-Divisional Artillery Units"),
+        // Later Italian formations (§4.44b).
+        (nationality: Italian, formation: "132 Ariete Armored Division"),
+        (nationality: Italian, formation: "133 Littorio Armored Division"),
+        (nationality: Italian, formation: "101 Trieste Motorized Division"),
+        (nationality: Italian, formation: "102 Trento Motorized Division"),
+        (nationality: Italian, formation: "185 Folgore Airborne Division"),
+        (nationality: Italian, formation: "16 Pistoia Division"),
+        (nationality: Italian, formation: "60 Sabratha Division"),
+        (nationality: Italian, formation: "17 Pavia Division"),
+        (nationality: Italian, formation: "25 Bologna Division"),
+        (nationality: Italian, formation: "55 Savona Division"),
+        (nationality: Italian, formation: "27 Brescia Division"),
+        (nationality: Italian, formation: "136 Giovani Fascisti Division"),
+        (nationality: Italian, formation: "RECAM"),
+        (nationality: Italian, formation: "Unassigned Armored Units"),
+        (nationality: Italian, formation: "Unassigned Blackshirt Units"),
+        // Later Commonwealth formations (§4.44a).
+        (nationality: Commonwealth, formation: "8th Armored Division"),
+        (nationality: Commonwealth, formation: "10th Armored Division"),
+        (nationality: Commonwealth, formation: "44th Infantry Division"),
+        (nationality: Commonwealth, formation: "50th Infantry Division"),
+        (nationality: Commonwealth, formation: "51st Infantry Division"),
+        (nationality: Commonwealth, formation: "1st Army Tank Brigade"),
+        (nationality: Commonwealth, formation: "22nd Armored Brigade"),
+        (nationality: Commonwealth, formation: "22nd Guards Brigade"),
+        (nationality: Commonwealth, formation: "Unassigned Armor-Class Units"),
+        (nationality: Commonwealth, formation: "9th Australian Division"),
+        (nationality: Commonwealth, formation: "18th Australian Brigade"),
+        (nationality: Commonwealth, formation: "3rd Indian Motorized Brigade Group"),
+        (nationality: Commonwealth, formation: "5th Indian Division"),
+        (nationality: Commonwealth, formation: "10th Indian Division"),
+        (nationality: Commonwealth, formation: "18th Indian Brigade"),
+        (nationality: Commonwealth, formation: "161st Indian Motor Brigade"),
+        (nationality: Commonwealth, formation: "1st South African Infantry Division"),
+        (nationality: Commonwealth, formation: "2nd South African Infantry Division"),
+        (nationality: Commonwealth, formation: "Unassigned South Africa Units"),
+        (nationality: Commonwealth, formation: "Unassigned New Zealand Units"),
+        (nationality: Commonwealth, formation: "1st Free French Brigade"),
+        (nationality: Commonwealth, formation: "2nd Free French Brigade"),
+        (nationality: Commonwealth, formation: "1st Greek Infantry Brigade Group"),
+        (nationality: Commonwealth, formation: "The Polish (Carpathian) Brigade"),
+        // NOTE: "Unassigned Allied Units" moved to `placements` (its French Marine Coy deploys at
+        // GT1); the placement already registers its later arrivals, so it must not also appear here.
+    ],
+
+    // ---- §20.8/§20.81 by-type Mandatory Withdrawal choices ([4.43a]) — units named by type, not
+    //      by a specific OB counter, so the Commonwealth Player chooses which units satisfy them. ----
+    withdrawal_choices: [
+        (game_turn: 23, ops_stage: 3, kind: ArmorBrigade, count: 1),      // "1st Armored Bde [2]" — the 2nd Armored Division is not in the OB
+        (game_turn: 97, ops_stage: 2, kind: InfantryBattalion, count: 3), // "22nd/200th Guards Bde [HQ] and any three infantry battalions"
+    ],
+
+    // ---- Initial supply, dumps, and facilities (§60.34 Axis / §60.44 Commonwealth) ----
+    // Every unit starts with one Game-Turn of Water (3 stages, at the hot-weather rate) and Stores on hand (project ruling
+    // 2026-10-05 — the rules set no starting level; §52.0 "players … rarely run out of water").
+    starting_supply_turns: Some(1),
+
+    // ---- Trucks (§53, §60.31/§60.41 chart "Trucks:" entries; §60.33/§60.43 second/third line) ----
+    // First Line Trucks (§53.11) ride the parent combat unit of each chart line (the formation's top
+    // counter; on a hex line listing several independent units, its historically motorized "+"
+    // battalion — which §32.54 motorizes first — else the first one listed). The player
+    // may release / reassign them in the Organization Phase (§53.11, AssignTrucks/ReleaseTrucks).
+    first_line_trucks: [
+        // §60.31 Italian
+        (unit: "1st CCNN Div HQ",            light: 10, medium: 25, heavy: 10), // C4218
+        (unit: "63rd Cirene Div HQ",                     medium: 45, heavy: 5),  // C4120
+        (unit: "1st Libyan Infantry HQ",     light: 10, medium: 15),             // C4020
+        (unit: "2nd Libyan Infantry HQ",     light: 15, medium: 15),             // C3920
+        (unit: "Aresca (1st) Regt HQ",                  medium: 5,  heavy: 5),   // C3919
+        (unit: "62nd Marmarica Div HQ",                 medium: 40, heavy: 5),   // C3918
+        (unit: "Maletti Div HQ",             light: 5,  medium: 30, heavy: 5),   // C3617
+        (unit: "64th Catanzaro Div HQ",                 medium: 30, heavy: 5),   // C4707
+        (unit: "4th CCNN Div HQ",            light: 10, medium: 25, heavy: 10),  // C4507
+        (unit: "Trivioli (2nd) Regt HQ",                medium: 20),             // Bardia C4321
+        (unit: "Libyan Tank Command HQ",                medium: 5),              // Tobruk C4807
+        (unit: "Libyan Parachute Regt HQ",              medium: 5),              // Barce B5504
+        // (Saharan Det, "within 3 hexes of C0716", 5 light: not in the OB — omitted.)
+        // §60.41 Commonwealth
+        (unit: "2nd Scots Guards",                      medium: 10),             // C4131
+        (unit: "1st Company, Fr Mtr Marine",            medium: 2),              // C3926
+        (unit: "1st KRRC",                              medium: 15, heavy: 5),   // C3922 (historically motorized "+" first, §32.54)
+        (unit: "1st RNF MG Bn",              light: 5,  medium: 5),              // C3721
+        (unit: "1st Royal Tank Regt",                   medium: 5),              // C3520
+        (unit: "2nd Rifle Brigade",                     medium: 10),             // C3320
+        (unit: "11th Hussars",                          medium: 3),              // C3020
+        (unit: "Selby Force HQ",             light: 5,  medium: 15, heavy: 5),   // Matruh D3714
+        (unit: "7th Armored Div HQE",        light: 5,  medium: 5,  heavy: 5),   // D3612
+        (unit: "4th Indian Div HQ",          light: 5,  medium: 20, heavy: 2),   // D3615
+        (unit: "16th Infantry Bde HQ",                  medium: 20),             // E1829
+        (unit: "2nd New Zealand Div HQ",     light: 10, medium: 15, heavy: 5),   // Alexandria
+    ],
+    // Second/Third Line Trucks (§53.12/§53.13) as free convoys. "Anywhere" allotments are placed at
+    // the side's main forward dump; Tripoli's (off-map) at Nofilia (A2703), the first port village
+    // with a well on the Tripoli road.
+    truck_convoys: [
+        (side: Axis, at: "A2703", light: 25, medium: 140, heavy: 40), // §60.33 Tripoli -> Nofilia (port village on the Tripoli road; trucks need water, §52.42)
+        (side: Axis, at: "C4807", light: 30, medium: 100, heavy: 25), // §60.33 anywhere in Libya -> Tobruk
+        (side: Axis, at: "C4807", light: 10, medium: 50),             // §60.33 any air facility -> Tobruk airfield
+        (side: Commonwealth, at: "E1830", medium: 40, heavy: 10),             // §60.43 any hex in Cairo
+        (side: Commonwealth, at: "E3613", light: 10, medium: 20),             // §60.43 Alexandria
+        (side: Commonwealth, at: "D3714", light: 15, medium: 40, heavy: 5),   // §60.43 anywhere -> Mersa Matruh
+        (side: Commonwealth, at: "D3714", light: 5,  medium: 30, heavy: 20),  // §60.43 any air facility -> Matruh airfield
+    ],
+
+    supply_dumps: [
+        (side: Axis, at: "C4807", ammo: 200, fuel: 2000, stores: 500),   // Tobruk
+        (side: Axis, at: "C4321", ammo: 100, fuel: 1000, stores: 200),   // Bardia
+        (side: Axis, at: "A4827", ammo: 100, fuel: 250,  stores: 100),   // Benghazi
+        (side: Axis, at: "B5925", ammo: 0,   fuel: 250,  stores: 50),    // Derna
+        (side: Axis, at: "Tripoli", ammo: 250, fuel: 5000, stores: 250), // Tripoli box (off-map)
+        (side: Axis, at: "C0716", ammo: 100, fuel: 50, stores: 50),
+        (side: Commonwealth, at: "D3714", ammo: 1000, fuel: 3000, stores: 4000), // Mersa Matruh
+        (side: Commonwealth, at: "C4131", ammo: 250,  fuel: 500,  stores: 100),  // Sidi Barrani
+        // §57 / §59 "unlimited supplies in Cairo and Alexandria": a bottomless dump in every city
+        // hex (Cairo E1730/1829/1830/1930/1931, Alexandria E3613/3714). Helwan (E1430) is not
+        // Cairo and has none.
+        (side: Commonwealth, at: "E1730", unlimited: true), // Cairo
+        (side: Commonwealth, at: "E1829", unlimited: true), // Cairo
+        (side: Commonwealth, at: "E1830", unlimited: true), // Cairo
+        (side: Commonwealth, at: "E1930", unlimited: true), // Cairo
+        (side: Commonwealth, at: "E1931", unlimited: true), // Cairo
+        (side: Commonwealth, at: "E3613", unlimited: true), // Alexandria
+        (side: Commonwealth, at: "E3714", unlimited: true), // Alexandria
+    ],
+    // Auto-placed at fixed, sensible hexes (`at`); `constraint` still governs a manual/agent placement.
+    supply_dump_choices: [
+        // Axis reserve dumps in the Tobruk rear; two dummy decoys forward toward the front.
+        (side: Axis, label: "Dump 1", count: 1, ammo: 1000, fuel: 1500, stores: 1500, water: 200,
+            at: Some("C4507"), constraint: (section: Some('C'), not_within_of_enemy: Some(4))), // El Adem
+        (side: Axis, label: "Dump 2", count: 1, ammo: 1000, fuel: 1500, stores: 1000, water: 200,
+            at: Some("C4414"), constraint: (section: Some('C'), not_within_of_enemy: Some(4))), // Gambut
+        (side: Axis, label: "Axis dummy 1", count: 1, dummy: true,
+            at: Some("C4409"), constraint: (section: Some('C'), not_within_of_enemy: Some(4))), // Sidi Rezegh
+        (side: Axis, label: "Axis dummy 2", count: 1, dummy: true,
+            at: Some("C4218"), constraint: (section: Some('C'), not_within_of_enemy: Some(4))), // Sidi Azeiz
+        // Commonwealth forward reserve dump + a decoy behind the Matruh line.
+        (side: Commonwealth, label: "Dump I", count: 1, ammo: 500, fuel: 750, stores: 500,
+            at: Some("D3323"), constraint: (east_of: Some("C4021"), west_of: Some("E0100"))), // Fuka
+        (side: Commonwealth, label: "Dump I dummy", count: 1, dummy: true,
+            at: Some("D3329"), constraint: (east_of: Some("C4021"), west_of: Some("E0100"))), // El Daba
+    ],
+    repair_facilities: [
+        (at: "C4807", kind: Temporary), // Tobruk (Axis)
+        (at: "A4827", kind: Temporary), // Benghazi (Axis)
+        (at: "E3613", kind: Major),     // Alexandria (Commonwealth)
+        (at: "D3714", kind: Temporary), // Mersa Matruh (Commonwealth)
+    ],
+
+    // ---- Starting on-map air facilities (§36.1). INFERRED placement (2026-09-10): airfields sit at
+    //      the scenario's own designated base hubs (the repair-facility / major-supply hexes), pending
+    //      a verbatim §60 starting-airfield chart. Commonwealth off-map basing uses the §36.53 chart
+    //      via BaseSquadronOffMap, so those boxes are NOT listed here. ----
+    air_facilities: [
+        (at: "C4807", kind: Airfield), // Tobruk (Axis)
+        (at: "A4827", kind: Airfield), // Benghazi (Axis)
+        (at: "E3613", kind: Airfield), // Alexandria (Commonwealth)
+        (at: "D3714", kind: Airfield), // Mersa Matruh (Commonwealth)
+        (at: "E1830", kind: Airfield), // Cairo (Commonwealth)
+    ],
+
+    // §30.17/§55.25: the Italian cruiser San Giorgio, scuttled to block Tobruk harbour (already
+    // reflected in Tobruk's starting efficiency via the port chart). Barrage 4 vs ships / AA 6 (§60 c).
+    san_giorgio: Some((at: "C4807", blocks: "Tobruk", gun: 4, aa: 6)),
+
+    // §30/§30.6: the Commonwealth Mediterranean Fleet (Gun/AA ratings from the counters). All home
+    // to Alexandria (the §30.6 Valetta option is not exercised). Deploy = GT1; the rest arrive on
+    // their scheduled stage/turn. Ship tiles only render once a ship is assigned to sea (§30.2).
+    ships: [
+        // Deploy — Game-Turn 1, Alexandria.
+        (name: "Valiant",   gun: 6, aa: 12), // BB
+        (name: "Arethusa",  gun: 3, aa: 6),  // CL
+        (name: "Dido",      gun: 2, aa: 6),  // CLAA
+        (name: "Euryalus",  gun: 2, aa: 6),  // CLAA
+        (name: "Airedale",  gun: 1, aa: 1),  // DD
+        (name: "Bedouin",   gun: 1, aa: 3),  // DD
+        (name: "Jervis",    gun: 1, aa: 2),  // DD
+        (name: "Lance",     gun: 1, aa: 2),  // DD
+        (name: "Ledbury",   gun: 1, aa: 2),  // DD
+        (name: "Mohawk",    gun: 1, aa: 2),  // DD
+        (name: "Nubian",    gun: 1, aa: 2),  // DD
+        // Arrive Ops Stage 3 of Game-Turn 8.
+        (name: "Barham",    gun: 6, aa: 12, arrival: Turn(game_turn: 8, stage: 3)), // BB
+        (name: "York",      gun: 4, aa: 8,  arrival: Turn(game_turn: 8, stage: 3)), // CA
+        (name: "Ajax",      gun: 3, aa: 6,  arrival: Turn(game_turn: 8, stage: 3)), // CL
+        (name: "Marne",     gun: 1, aa: 3,  arrival: Turn(game_turn: 8, stage: 3)), // DD
+        (name: "Partridge", gun: 1, aa: 2,  arrival: Turn(game_turn: 8, stage: 3)), // DD
+        // Arrive Ops Stage 1 of Game-Turn 33.
+        (name: "Queen Elizabeth", gun: 6, aa: 12, arrival: Turn(game_turn: 33, stage: 1)), // BB
+        (name: "Fiji",            gun: 4, aa: 8,  arrival: Turn(game_turn: 33, stage: 1)), // CA
+        (name: "Naiad",           gun: 2, aa: 6,  arrival: Turn(game_turn: 33, stage: 1)), // CLAA
+    ],
+
+    // §44.1: Malta air facilities (start at full capacity). Four land airfields (cap 6), the
+    // Kalafrana flying-boat basin (cap 3), and the Valetta flying-boat alighting area (cap 1).
+    malta_bases: [
+        (name: "Takali",    kind: Airfield,                capacity: 6),
+        (name: "Luqa",      kind: Airfield,                capacity: 6),
+        (name: "Safi",      kind: Airfield,                capacity: 6),
+        (name: "Hal Far",   kind: Airfield,                capacity: 6),
+        (name: "Kalafrana", kind: FlyingBoatBasin,         capacity: 3),
+        (name: "Valetta",   kind: FlyingBoatAlightingArea, capacity: 1),
+    ],
+
+    // ---- Initial air: starting plane pools (§60.32 Italian / §60.42 Commonwealth). No German air
+    //      at start (the Luftwaffe arrives with the DAK, GT26+). Planes are assigned to the side's
+    //      SGSU counters and based at airfields by the player/AI (§35.2) within capacity. The
+    //      per-type "refitted" subsets and the SGSU-counter class splits (39 Italian / 14 CW) are
+    //      recorded in the source transcription; deploying squadrons awaits the SGSU roster.
+    //      (§60.32's 9× unidentified type — OCR'd "2801" in the text rules — is omitted pending
+    //      verification.) ----
+    initial_planes: [
+        (nationality: Italian, planes: [
+            ("C.R.42 Falco", 65), ("C.R.32", 70), ("Ba 65", 10), ("Ba 88 Lince", 24),
+            ("S.M.79 Sparviero", 133), ("S.M.81 Pipistrello", 17), ("Ca 309 Ghibli", 56),
+            ("Ro 37bis", 10),
+        ]),
+        (nationality: Commonwealth, planes: [
+            ("Lysander Mk.I", 12), ("Bombay Mk.I", 15), ("Sunderland", 18), ("Blenheim Mk.I", 26),
+            ("Blenheim Mk.IV", 12), ("Blenheim Mk.IVF", 9), ("Gladiator Mk.II", 36),
+            ("Hurricane Mk.I", 6), ("MS406", 4), ("63.11", 2), ("Valentia", 3),
+        ]),
+    ],
+    // §60.32 Italian pilots (Three's: 3, Two's: 10, One's: 15) and §60.42 Commonwealth pilots
+    // (1 Three, 5 Two's, 8 One's). Rated pilots are a finite pool the player assigns to squadrons
+    // (§40.12); rating-0 pilots are an unlimited supply (§40.16). No German pilots at start (the
+    // Luftwaffe arrives with the DAK, GT26+).
+    initial_pilots: [
+        (nationality: Italian,      pilots: [(3, 3), (2, 10), (1, 15)]),
+        (nationality: Commonwealth, pilots: [(3, 1), (2, 5),  (1, 8)]),
+    ],
+    // §60.32 Italian SGSU Available: 39; §60.42 Commonwealth SGSU Available: 14. The player deploys
+    // these counters to air facilities (§34.82) with DeploySgsu, then assigns pooled planes/pilots.
+    // German SGSUs arrive with the DAK (GT26+) and are governed by the §34.82 dynamic cap.
+    available_sgsu: [
+        (nationality: Italian,      count: 39),
+        (nationality: Commonwealth, count: 14),
+    ],
+)

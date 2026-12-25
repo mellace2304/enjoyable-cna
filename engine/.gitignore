@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target/
+**/target/
+
+# Backup / editor files
+**/*.rs.bk
+*.swp
+
+# macOS
+.DS_Store
+
+# Large source materials (kept locally, not in git; see docs/source-materials/)
+*.pdf
+
+# Recorded game logs emitted by the replay recorder (see docs/visualization-architecture.md)
+/game.json
+*.game.json

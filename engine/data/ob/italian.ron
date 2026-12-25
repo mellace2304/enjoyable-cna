@@ -1,0 +1,846 @@
+// data/ob/italian.ron — Italian Order of Battle (§4.44b). Reference data (D12): the full
+// campaign roster; scenarios select + place formations from it.
+//
+// CHART-VERIFIED (D14 retired for the loaded formations, 2026-08-30): the loaded formations were
+// checked against the §4.44b Italian OA sheets (transcribed from the rulebook PDF to
+// docs/source-materials/it-ob-4.44b.transcribed.md). 64 Catanzaro (PDF p153), 132 Ariete (p147),
+// and 185 Folgore (p154) all match exactly — ids, weapon systems, morale, and arrivals confirmed;
+// no corrections required. The line-infantry "u" codes and the artillery/AT weapon strings are
+// thus verified, not provisional. 61 Sirte, 62 Marmarica and 63 Cirene were omitted from the rulebook
+// §4.44b charts; their OA sheets are printed in the "CNA Addenda (Sep 1979)" booklet and were promoted
+// from there on 2026-09-16 (see docs/source-materials/cna-addenda-sep79.transcribed.md) — all three are
+// now chart-backed (the earlier D13 "abstracted template" placeholders are retired; no `abstracted`
+// units remain). The remaining ~30 Italian formations were promoted earlier (see the FULL ROSTER
+// PROMOTED note below); all 39 §4.44b/Addenda formations are now loaded.
+//
+// Ariete note: the two attached Light Tank battalions I(L)/II(L) have a BLANK id/TOE on the sheet
+// (attached, not assigned); their "k" + CV 33 here is a reasonable inference, not chart-given.
+//
+// FULL ROSTER PROMOTED (2026-08-30) from the chart-verified transcription (all ids copied verbatim;
+// every weapon name maps to an exact §4.48 key in data/reference/weapons/italian.ron). Decisions on
+// non-obvious rows:
+//   * Blank-id ATTACHED units that appear (with ids) on another sheet are OMITTED from their host
+//     division to avoid duplicate/id-less counters: the CCNN legions/battalions attached to Pavia,
+//     Bologna, Savona, Brescia (they live on the "Unassigned Blackshirt Units" sheet with ids);
+//     I(M) attached to 1st CCNN, II(M) to Maletti, IX(L) to 2nd Libyan (all on the Libyan Tank
+//     Command sheet with ids "l"/"k").
+//   * "Unassigned Armored Units" prints a BLANK id for every row; since this sheet is that pool's
+//     home roster (not an attachment listing), the units are INCLUDED with ids inferred
+//     unambiguously from tank type + count (CV 33 light bns -> "k"; 7x M-series -> "l"), matching
+//     the preserved Ariete I(L)/II(L)=k precedent. Inferred, not chart-given.
+//   * Blank-id header/parent rows with no counter are dropped and their children reparented to the
+//     Div HQ or left independent (parent ""): Littorio "3rd Articelere Regt"; the Tobruk/Bardia
+//     "...Artiglieri" headers; the two "Artillery Ragruppamento" headers on the Unassigned Gun
+//     sheet. The blank-id "San Giorgio" (a scuttled cruiser) is omitted.
+//   * RECAM HQ's TOE reads a faint, un-keyable "1x vv" token -> modeled Organic(Normal) on id "a".
+//   * Coastal-defense "'I' Light/Heavy AA" tokens map to the standard "Light AA (20mm M/35 Breda)"
+//     / "Heavy AA (75/46 Mod. 34)" keys (no separate 'I' key exists).
+//   * The two prose-only sections ("Italian Battle Groups", "Italian Blackshirt (CCNN) Units" intro)
+//     are modeled as dynamic single-HQ formations; their HQ id "b" is inferred (prose has no id).
+(
+    formations: [
+        (
+            name: "64 Catanzaro Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "64th Catanzaro Div HQ", abbr: "64 Cat", id: "b",   comp: Organic(Normal),                        org_size: Division,       parent: "", unit_type: Some(Infantry)),
+                (name: "141st Infantry Regt HQ", abbr: "141",    id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, parent: "64th Catanzaro Div HQ", unit_type: Some(Infantry)),
+                (name: "I/141 Infantry Bn",      abbr: "I/141",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "141st Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/141 Infantry Bn",     abbr: "II/141",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "141st Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/141 Infantry Bn",    abbr: "III/141",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "141st Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "142nd Infantry Regt HQ", abbr: "142",    id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, parent: "64th Catanzaro Div HQ", unit_type: Some(Infantry)),
+                (name: "I/142 Infantry Bn",      abbr: "I/142",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "142nd Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/142 Infantry Bn",     abbr: "II/142",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "142nd Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/142 Infantry Bn",    abbr: "III/142",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "142nd Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "64th Machinegun Bn",     abbr: "64 MG",  id: "bb",  comp: Organic(Normal),                        org_size: Battalion,      parent: "64th Catanzaro Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "64th Anti-tank Coy",     abbr: "64 AT",  id: "rr",  comp: Weapons([("47/32 Mod. 37", 2)]),            org_size: Company,        parent: "64th Catanzaro Div HQ", unit_type: Some(AntiTank)),
+                (name: "203rd Artillery Regt",   abbr: "203",    id: "kk",  comp: Weapons([("75/18 Gun-Howitzer", 6), ("105/28 Gun", 3), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, parent: "64th Catanzaro Div HQ", unit_type: Some(Artillery)),
+                (name: "64th Engineer Bn",       abbr: "64 Eng", id: "bbb", comp: Organic(Normal),                        org_size: Battalion,      parent: "64th Catanzaro Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 62 Marmarica Division — §4.44b OA sheet was omitted from the rulebook; recovered from the
+        // "CNA Addenda (Sep 1979)" booklet p3 (2026-09-16). Basic Morale -1, semi-motorized, all Deployed.
+        // The LXII(L) tank bn (attached at start) is modeled under the Libyan Tank Command.
+        (
+            name: "62 Marmarica Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "62nd Marmarica Div HQ", abbr: "62 Mrm", id: "b",   comp: Organic(Normal),                        org_size: Division,       parent: "", unit_type: Some(Infantry)),
+                (name: "115th Infantry Regt HQ", abbr: "115",   id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, parent: "62nd Marmarica Div HQ", unit_type: Some(Infantry)),
+                (name: "I/115 Infantry Bn",      abbr: "I/115",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "115th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/115 Infantry Bn",     abbr: "II/115",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "115th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/115 Infantry Bn",    abbr: "III/115",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "115th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "116th Infantry Regt HQ", abbr: "116",   id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, parent: "62nd Marmarica Div HQ", unit_type: Some(Infantry)),
+                (name: "I/116 Infantry Bn",      abbr: "I/116",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "116th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/116 Infantry Bn",     abbr: "II/116",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "116th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/116 Infantry Bn",    abbr: "III/116",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "116th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "62nd Machinegun Bn",     abbr: "62 MG",  id: "bb",  comp: Organic(Normal),                        org_size: Battalion,      parent: "62nd Marmarica Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "62nd Anti-tank Coy",     abbr: "62 AT",  id: "rr",  comp: Weapons([("47/32 Mod. 37", 2)]),            org_size: Company,        parent: "62nd Marmarica Div HQ", unit_type: Some(AntiTank)),
+                (name: "44th Artillery Regt",    abbr: "44",     id: "kk",  comp: Weapons([("75/27 Gun", 6), ("105/28 Gun", 3), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, parent: "62nd Marmarica Div HQ", unit_type: Some(Artillery)),
+                (name: "62nd Engineer Bn",       abbr: "62 Eng", id: "bbb", comp: Organic(Normal),                        org_size: Battalion,      parent: "62nd Marmarica Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 63 Cirene Division — §4.44b OA sheet was omitted from the rulebook; recovered from the
+        // "CNA Addenda (Sep 1979)" booklet p4 (2026-09-16). Basic Morale -1, semi-motorized, all Deployed.
+        // The LXIII(L) tank bn (attached at start) is modeled under the Libyan Tank Command.
+        (
+            name: "63 Cirene Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "63rd Cirene Div HQ",     abbr: "63 Cir", id: "b",   comp: Organic(Normal),                        org_size: Division,       parent: "", unit_type: Some(Infantry)),
+                (name: "157th Infantry Regt HQ", abbr: "157",    id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, parent: "63rd Cirene Div HQ", unit_type: Some(Infantry)),
+                (name: "I/157 Infantry Bn",      abbr: "I/157",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "157th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/157 Infantry Bn",     abbr: "II/157",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "157th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/157 Infantry Bn",    abbr: "III/157",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "157th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "158th Infantry Regt HQ", abbr: "158",    id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, parent: "63rd Cirene Div HQ", unit_type: Some(Infantry)),
+                (name: "I/158 Infantry Bn",      abbr: "I/158",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "158th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/158 Infantry Bn",     abbr: "II/158",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "158th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/158 Infantry Bn",    abbr: "III/158",  id: "u",   comp: Organic(Normal),                        org_size: Battalion,      parent: "158th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "63rd Machinegun Bn",     abbr: "63 MG",  id: "bb",  comp: Organic(Normal),                        org_size: Battalion,      parent: "63rd Cirene Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "63rd Anti-tank Coy",     abbr: "63 AT",  id: "rr",  comp: Weapons([("47/32 Mod. 37", 2)]),            org_size: Company,        parent: "63rd Cirene Div HQ", unit_type: Some(AntiTank)),
+                (name: "45th Artillery Regt",    abbr: "45",     id: "kk",  comp: Weapons([("75/18 Gun-Howitzer", 6), ("100/17 Howitzer", 3), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, parent: "63rd Cirene Div HQ", unit_type: Some(Artillery)),
+                (name: "63rd Engineer Bn",       abbr: "63 Eng", id: "bbb", comp: Organic(Normal),                        org_size: Battalion,      parent: "63rd Cirene Div HQ", unit_type: Some(Engineer)),
+                // 63rd Bersaglieri Mitrg Coy (Addenda p4: "63 Brs", id "aaa"); counter is oval-on-wheels,
+                // modeled as MotorcycleRecon (matches the CCNN 201st/202nd Brs recce coys).
+                (name: "63rd Bersaglieri Mitrg Coy", abbr: "63 Brs", id: "aaa", comp: Organic(Normal),                    org_size: Company,        parent: "63rd Cirene Div HQ", unit_type: Some(MotorcycleRecon)),
+            ],
+        ),
+        // 61 Sirte Division — §4.44b OA sheet was omitted from the rulebook; recovered from the
+        // "CNA Addenda (Sep 1979)" booklet p3 (2026-09-16). Basic Morale -1, semi-motorized. Unlike
+        // Marmarica/Cirene (Deployed), the whole division arrives 3/10 (Ops Stage 3, Game-Turn 10).
+        (
+            name: "61 Sirte Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "61st Sirte Div HQ",      abbr: "61 Srt", id: "b",   comp: Organic(Normal),                        org_size: Division,       arrival: Turn(game_turn: 10, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "69th Infantry Regt HQ",  abbr: "69",     id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(Infantry)),
+                (name: "I/69 Infantry Bn",       abbr: "I/69",   id: "u",   comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "69th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/69 Infantry Bn",      abbr: "II/69",   id: "u",   comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "69th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/69 Infantry Bn",     abbr: "III/69",   id: "u",   comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "69th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "70th Infantry Regt HQ",  abbr: "70",     id: "h",   comp: Weapons([("65/17 Gun", 1)]),            org_size: StandardBrigade, arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(Infantry)),
+                (name: "I/70 Infantry Bn",       abbr: "I/70",   id: "u",   comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "70th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/70 Infantry Bn",      abbr: "II/70",   id: "u",   comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "70th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/70 Infantry Bn",     abbr: "III/70",   id: "u",   comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "70th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "61st Machinegun Bn",     abbr: "61 MG",  id: "bb",  comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "61st Anti-tank Coy",     abbr: "61 AT",  id: "rr",  comp: Weapons([("47/32 Mod. 37", 2)]),            org_size: Company,        arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(AntiTank)),
+                (name: "43rd Artillery Regt",    abbr: "43",     id: "kk",  comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3), ("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(Artillery)),
+                (name: "61st Engineer Bn",       abbr: "61 Eng", id: "bbb", comp: Organic(Normal),                        org_size: Battalion,      arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(Engineer)),
+                (name: "61st Bersaglieri Mitrg Coy", abbr: "61 Brs", id: "aaa", comp: Organic(Normal),                    org_size: Company,        arrival: Turn(game_turn: 10, stage: 3), parent: "61st Sirte Div HQ", unit_type: Some(MotorcycleRecon)),
+            ],
+        ),
+        (
+            name: "132 Ariete Armored Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "Ariete (132nd) Div HQE", abbr: "Ariete", id: "d", comp: Weapons([("M 13/40", 1)]), org_size: Division, arrival: Turn(game_turn: 18, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "132 Regt Corazzata HQ", abbr: "132 RC", id: "d", comp: Weapons([("M 13/40", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(Armor)),
+                (name: "VII(M) Tank Bn", abbr: "VII(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "132 Regt Corazzata HQ", unit_type: Some(Armor)),
+                (name: "VIII(M) Tank Bn", abbr: "VIII(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "132 Regt Corazzata HQ", unit_type: Some(Armor)),
+                (name: "IX(M) Tank Bn", abbr: "IX(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "132 Regt Corazzata HQ", unit_type: Some(Armor)),
+                (name: "8th Bersaglieri Regt HQ", abbr: "8Brs", id: "c", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(BersaglieriSupportGroup)),
+                (name: "3rd Bersaglieri Mitrg Bn", abbr: "3/8 Brs", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "8th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "5th Bersaglieri Mitrg Bn", abbr: "5/8 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "8th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "12th Bersaglieri Mitrg Bn", abbr: "12/8 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "8th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "2nd Anti-tank Bn", abbr: "2", id: "qq", comp: Weapons([("47/32 Mod. 37", 6)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(AntiTank)),
+                (name: "RECo 'Nizza Cavalleria'", abbr: "NizCav", id: "ww", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(ArmoredCar)),
+                (name: "132nd Artillery Regt", abbr: "132", id: "kk", comp: Weapons([("75/27 Gun", 3), ("75/18 Gun-Howitzer", 3), ("105/28 Gun", 3), ("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(Artillery)),
+                (name: "I(L) Tank Bn", abbr: "I(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 1)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(Armor)),
+                (name: "II(L) Tank Bn", abbr: "II(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 1)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "Ariete (132nd) Div HQE", unit_type: Some(Armor)),
+            ],
+        ),
+        // 185 "Folgore" Airborne Division — §4.44b sheet, promoted 2026-08-29.
+        // Basic Morale +1; whole division arrives GT94 stage 2. The airborne infantry battalions
+        // (id "v") are §42.41 airdrop-eligible per the OA sheet, so this formation makes the
+        // AirdropUnit command exercisable in a real scenario.
+        // CHART-VERIFIED against §4.44b (PDF p154, 2026-08-30): all ids (b/h/v/kk) match, and the
+        // earlier DRAFT weapon-name normalizations are confirmed correct — the sheet reads
+        // "1×47/32 Gun" (= "47/32 Mod. 37") and "3×75/46 AA Gun" (= "Heavy AA (75/46 Mod. 34)"),
+        // plus "6×ParaArt". D14 retired for this formation.
+        (
+            name: "185 Folgore Airborne Division",
+            org_size: Division,
+            basic_morale: 1,
+            units: [
+                (name: "185th Folgore Div HQ",  abbr: "185 Folg", id: "b",  comp: Organic(Normal),                     org_size: Division,       arrival: Turn(game_turn: 94, stage: 2), parent: "", unit_type: Some(ParaInfantry)),
+                (name: "186th Airborne Regt HQ", abbr: "186",     id: "h",  comp: Weapons([("47/32 Mod. 37", 1)]),     org_size: StandardBrigade, arrival: Turn(game_turn: 94, stage: 2), parent: "185th Folgore Div HQ", unit_type: Some(ParaInfantry)),
+                (name: "V/186 Bn",               abbr: "V/186",   id: "v",  comp: Organic(Normal),                     org_size: Battalion,      arrival: Turn(game_turn: 94, stage: 2), parent: "186th Airborne Regt HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "VI/186 Bn",              abbr: "VI/186",  id: "v",  comp: Organic(Normal),                     org_size: Battalion,      arrival: Turn(game_turn: 94, stage: 2), parent: "186th Airborne Regt HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "VII/186 Bn",             abbr: "VII/186", id: "v",  comp: Organic(Normal),                     org_size: Battalion,      arrival: Turn(game_turn: 94, stage: 2), parent: "186th Airborne Regt HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "187th Airborne Regt HQ", abbr: "187",     id: "h",  comp: Weapons([("47/32 Mod. 37", 1)]),     org_size: StandardBrigade, arrival: Turn(game_turn: 94, stage: 2), parent: "185th Folgore Div HQ", unit_type: Some(ParaInfantry)),
+                (name: "II/187 Bn",              abbr: "II/187",  id: "v",  comp: Organic(Normal),                     org_size: Battalion,      arrival: Turn(game_turn: 94, stage: 2), parent: "187th Airborne Regt HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "IV/187 Bn",              abbr: "IV/187",  id: "v",  comp: Organic(Normal),                     org_size: Battalion,      arrival: Turn(game_turn: 94, stage: 2), parent: "187th Airborne Regt HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "IX/187 Bn",              abbr: "IX/187",  id: "v",  comp: Organic(Normal),                     org_size: Battalion,      arrival: Turn(game_turn: 94, stage: 2), parent: "187th Airborne Regt HQ", airdroppable: true, unit_type: Some(ParaInfantry)),
+                (name: "185th Artigliera Regt",  abbr: "185",     id: "kk", comp: Weapons([("ParaArt", 6), ("Heavy AA (75/46 Mod. 34)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 2), parent: "185th Folgore Div HQ", unit_type: Some(ParaArtillery)),
+            ],
+        ),
+        // 133 Littorio Armored Division — §4.44b (PDF p148). Arrives GT62 stage 3. The blank-id
+        // "3rd Articelere Regt" header row (counter does not exist) is dropped; its three artillery
+        // battalions are reparented to the Div HQ.
+        (
+            name: "133 Littorio Armored Division",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "Littorio (133rd) Div HQ", abbr: "Littorio", id: "d", comp: Weapons([("L 6/40", 1)]), org_size: Division, arrival: Turn(game_turn: 62, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "133rd Regt Corazzata HQ", abbr: "133 RC", id: "d", comp: Weapons([("L 6/40", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 62, stage: 3), parent: "Littorio (133rd) Div HQ", unit_type: Some(Armor)),
+                (name: "X(M) Tank Bn", abbr: "X(M)", id: "l", comp: Weapons([("M 13/40", 5), ("M 14/41", 2)]), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "133rd Regt Corazzata HQ", unit_type: Some(Armor)),
+                (name: "XI(M) Tank Bn", abbr: "XI(M)", id: "l", comp: Weapons([("M 14/41", 7)]), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "133rd Regt Corazzata HQ", unit_type: Some(Armor)),
+                (name: "XII(M) Tank Bn", abbr: "XII(M)", id: "l", comp: Weapons([("M 13/40", 4), ("M 14/41", 3)]), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "133rd Regt Corazzata HQ", unit_type: Some(Armor)),
+                (name: "12th Bersaglieri Regt HQ", abbr: "12 Brs", id: "c", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 62, stage: 3), parent: "Littorio (133rd) Div HQ", unit_type: Some(BersaglieriSupportGroup)),
+                (name: "23rd Bersaglieri Mtr Bn", abbr: "23/12 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "12th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "36th Bersaglieri Mtr Bn", abbr: "36/12 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "12th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "RECo 'Lanceria di Novara'", abbr: "LancNov", id: "vv", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "Littorio (133rd) Div HQ", unit_type: Some(ArmoredCar)),
+                (name: "21st Artillery Bn", abbr: "21/3", id: "kk", comp: Weapons([("100/17 Howitzer", 3), ("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "Littorio (133rd) Div HQ", unit_type: Some(Artillery)),
+                (name: "V Articelere Bn", abbr: "V/3", id: "mm", comp: Weapons([("75/18 Gun (Semovente)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "Littorio (133rd) Div HQ", unit_type: Some(Artillery)),
+                (name: "VI Articelere Bn", abbr: "VI/3", id: "mm", comp: Weapons([("75/18 Gun (Semovente)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "Littorio (133rd) Div HQ", unit_type: Some(Artillery)),
+            ],
+        ),
+        // 1st Libyan Infantry Division (Sibille) — §4.44b (PDF p148). Deployed.
+        (
+            name: "1st Libyan Infantry Division",
+            org_size: Division,
+            basic_morale: -2,
+            units: [
+                (name: "1st Libyan Infantry HQ", abbr: "1 Libyan", id: "b", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "1st Libyan Regt HQ", abbr: "1Libyan", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "1st Libyan Infantry HQ", unit_type: Some(Infantry)),
+                (name: "VIII Libyan Bn", abbr: "VIII/1L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "1st Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "IX Libyan Bn", abbr: "IX/1L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "1st Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "X Libyan Bn", abbr: "X/1L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "1st Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "2nd Libyan Regt HQ", abbr: "2 Libyan", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "1st Libyan Infantry HQ", unit_type: Some(Infantry)),
+                (name: "XI Libyan Bn", abbr: "XI/2L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "2nd Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "XII Libyan Bn", abbr: "XII/2L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "2nd Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "XIII Libyan Bn", abbr: "XIII/2L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "2nd Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "1st Libyan Artillery Regt", abbr: "1 Libyan Art", id: "jj", comp: Weapons([("75/27 Gun", 6)]), org_size: Battalion, arrival: Deployed, parent: "1st Libyan Infantry HQ", unit_type: Some(Artillery)),
+                (name: "1st Libyan Anti-tank Coy", abbr: "1 Libyan AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Deployed, parent: "1st Libyan Infantry HQ", unit_type: Some(AntiTank)),
+            ],
+        ),
+        // 2nd Libyan (Pescatori) Infantry Division — §4.44b (PDF p148). Deployed. The IX(L) Tank Bn
+        // (blank id, officially Libyan Tank Command) is omitted; it is on the LTC sheet as "k".
+        (
+            name: "2nd Libyan Infantry Division",
+            org_size: Division,
+            basic_morale: -2,
+            units: [
+                (name: "2nd Libyan Infantry HQ", abbr: "2 Libyan", id: "b", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "3rd Libyan Regt HQ", abbr: "3 Libyan", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "2nd Libyan Infantry HQ", unit_type: Some(Infantry)),
+                (name: "II Libyan Bn", abbr: "II/3L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "3rd Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "VI Libyan Bn", abbr: "VI/3L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "3rd Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "VII Libyan Bn", abbr: "VII/3L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "3rd Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "4th Libyan Regt HQ", abbr: "4 Libyan", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "2nd Libyan Infantry HQ", unit_type: Some(Infantry)),
+                (name: "XIV Libyan Bn", abbr: "XIV/4L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "XV Libyan Bn", abbr: "XV/4L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "XVI Libyan Bn", abbr: "XVI/4L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "2nd Libyan Artillery Regt", abbr: "2 Libyan Art", id: "jj", comp: Weapons([("75/27 Gun", 9), ("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Deployed, parent: "2nd Libyan Infantry HQ", unit_type: Some(Artillery)),
+            ],
+        ),
+        // Libyan Tank Command (Babini Gruppo Corazzato) — §4.44b (PDF p149). Deployed. Several bns
+        // begin attached elsewhere, but all carry ids on this sheet so they are listed in full here.
+        (
+            name: "Libyan Tank Command",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "Libyan Tank Command HQ", abbr: "LTC", id: "d", comp: Weapons([("M 11/39", 1)]), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Armor)),
+                (name: "Aresca (1st) Regt HQ", abbr: "Aresca", id: "d", comp: Weapons([("CV 33 (L3/35)", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "Libyan Tank Command HQ", unit_type: Some(Armor)),
+                (name: "XXI(L) Tank Bn", abbr: "XXI(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Aresca (1st) Regt HQ", unit_type: Some(Armor)),
+                (name: "LXII(L) Tank Bn", abbr: "LXII(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Aresca (1st) Regt HQ", unit_type: Some(Armor)),
+                (name: "LXIII(L) Tank Bn", abbr: "LXIII(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Aresca (1st) Regt HQ", unit_type: Some(Armor)),
+                (name: "I(M) Tank Bn", abbr: "I(M)", id: "l", comp: Weapons([("M 11/39", 7)]), org_size: Battalion, arrival: Deployed, parent: "Aresca (1st) Regt HQ", unit_type: Some(Armor)),
+                (name: "Trivioli (2nd) Regt HQ", abbr: "Trvli", id: "d", comp: Weapons([("CV 33 (L3/35)", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "Libyan Tank Command HQ", unit_type: Some(Armor)),
+                (name: "IX(L) Tank Bn", abbr: "IX(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Trivioli (2nd) Regt HQ", unit_type: Some(Armor)),
+                (name: "XX(L) Tank Bn", abbr: "XX(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Trivioli (2nd) Regt HQ", unit_type: Some(Armor)),
+                (name: "LX(L) Tank Bn", abbr: "LX(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Trivioli (2nd) Regt HQ", unit_type: Some(Armor)),
+                (name: "LXI(L) Tank Bn", abbr: "LXI(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 9)]), org_size: Battalion, arrival: Deployed, parent: "Trivioli (2nd) Regt HQ", unit_type: Some(Armor)),
+                (name: "II(M) Tank Bn", abbr: "II(M)", id: "l", comp: Weapons([("M 11/39", 7)]), org_size: Battalion, arrival: Deployed, parent: "Trivioli (2nd) Regt HQ", unit_type: Some(Armor)),
+            ],
+        ),
+        // 16 Pistoia Division (semi-motorized) — §4.44b (PDF p149). Arrives GT92 stage 2.
+        (
+            name: "16 Pistoia Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "16th Pistoia Div HQ", abbr: "16 Pist", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 92, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "35th Fanteria Regt HQ", abbr: "35", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 92, stage: 2), parent: "16th Pistoia Div HQ", unit_type: Some(Infantry)),
+                (name: "I/35 Infantry Bn", abbr: "I/35", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "35th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/35 Infantry Bn", abbr: "II/35", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "35th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/35 Infantry Bn", abbr: "III/35", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "35th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "36th Fanteria Regt HQ", abbr: "36", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 92, stage: 2), parent: "16th Pistoia Div HQ", unit_type: Some(Infantry)),
+                (name: "I/36 Infantry Bn", abbr: "I/36", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "36th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/36 Infantry Bn", abbr: "II/36", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "36th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/36 Infantry Bn", abbr: "III/36", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "36th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "30th Artillery Regt", abbr: "30", id: "kk", comp: Weapons([("75/27 Gun", 3), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "16th Pistoia Div HQ", unit_type: Some(Artillery)),
+                (name: "16th Engineer Bn", abbr: "16", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "16th Pistoia Div HQ", unit_type: Some(Engineer)),
+                (name: "57th Bersaglieri Mitrg Coy", abbr: "57 Brs", id: "n", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 99, stage: 2), parent: "16th Pistoia Div HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "III Monferrato Squadrone", abbr: "III Monf", id: "vv", comp: Organic(Under(4)), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 2), parent: "16th Pistoia Div HQ", unit_type: Some(ArmoredCar)),
+            ],
+        ),
+        // 60 Sabratha Division (semi-motorized) — §4.44b (PDF p149). Arrives GT12 stage 1.
+        (
+            name: "60 Sabratha Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "60th Sabratha Div HQ", abbr: "60 Sab", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 12, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "85th Infantry Regt HQ", abbr: "85", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(Infantry)),
+                (name: "I/85 Infantry Bn", abbr: "I/85", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "85th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/85 Infantry Bn", abbr: "II/85", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "85th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/85 Infantry Bn", abbr: "III/85", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "85th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "86th Infantry Regt HQ", abbr: "86", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(Infantry)),
+                (name: "I/86 Infantry Bn", abbr: "I/86", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "86th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/86 Infantry Bn", abbr: "II/86", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "86th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/86 Infantry Bn", abbr: "III/86", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "86th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "60th Machinegun Bn", abbr: "60 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "60th Anti-tank Coy", abbr: "60 AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(AntiTank)),
+                (name: "42nd Artillery Regt", abbr: "42", id: "kk", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(Artillery)),
+                (name: "60th Engineer Bn", abbr: "60 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(Engineer)),
+                (name: "60th Bersaglieri Mitrg Coy", abbr: "60 Brs", id: "aaa", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 12, stage: 1), parent: "60th Sabratha Div HQ", unit_type: Some(MotorcycleRecon)),
+            ],
+        ),
+        // Gruppo Maletti — §4.44b (PDF p150). Deployed. The II(M) Tank Bn (blank id, officially
+        // Libyan Tank Command) is omitted; it appears on the LTC sheet as "l".
+        (
+            name: "Gruppo Maletti",
+            org_size: Division,
+            basic_morale: -2,
+            units: [
+                (name: "Maletti Div HQ", abbr: "Maletti", id: "b", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "I Libyan Mtr Regt HQ", abbr: "1 LbMt", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "Maletti Div HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "I Libyan Mtr Bn", abbr: "I/1LbM", id: "w", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "I Libyan Mtr Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III Libyan Mtr Bn", abbr: "III/1LbM", id: "w", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "I Libyan Mtr Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "V Libyan Mtr Bn", abbr: "V/1LbM", id: "w", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "I Libyan Mtr Regt HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "5th Libyan Regt HQ", abbr: "5 Libyan", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "Maletti Div HQ", unit_type: Some(Infantry)),
+                (name: "XVII Libyan Bn", abbr: "XVII/5L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "5th Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "XIX Libyan Bn", abbr: "XIX/5L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "5th Libyan Regt HQ", unit_type: Some(Infantry)),
+                (name: "Sahariano Camel Regt HQ", abbr: "Sno", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "Maletti Div HQ", unit_type: Some(Cavalry)),
+                (name: "1 Sahariano Camel Bn", abbr: "1Sno/Sno", id: "zz", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Sahariano Camel Regt HQ", unit_type: Some(Cavalry)),
+                (name: "2 Sahariano Camel Bn", abbr: "2Sno/Sno", id: "zz", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Sahariano Camel Regt HQ", unit_type: Some(Cavalry)),
+                (name: "3 Sahariano Camel Bn", abbr: "3Sno/Sno", id: "zz", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Sahariano Camel Regt HQ", unit_type: Some(Cavalry)),
+                (name: "1st Maletti Artillery Bn", abbr: "1 Maletti", id: "mm", comp: Weapons([("75/27 Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "Maletti Div HQ", unit_type: Some(Artillery)),
+                (name: "2nd Maletti Artillery Bn", abbr: "2 Maletti", id: "mm", comp: Weapons([("75/18 Gun-Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "Maletti Div HQ", unit_type: Some(Artillery)),
+            ],
+        ),
+        // 17 Pavia Division (semi-motorized) — §4.44b (PDF p150). Arrives GT22 stage 2. The 9th CCNN
+        // Legion + 59th/60th CCNN bns (blank id, attached) are omitted; they are on the Unassigned
+        // Blackshirt Units sheet with ids.
+        (
+            name: "17 Pavia Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "17th Pavia Div HQ", abbr: "17 Pav", id: "e", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 22, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "27th Infantry Regt HQ", abbr: "27", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 22, stage: 2), parent: "17th Pavia Div HQ", unit_type: Some(Infantry)),
+                (name: "I/27 Infantry Bn", abbr: "I/27", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "27th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/27 Infantry Bn", abbr: "II/27", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "27th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/27 Infantry Bn", abbr: "III/27", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "27th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "28th Infantry Regt HQ", abbr: "28", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 22, stage: 2), parent: "17th Pavia Div HQ", unit_type: Some(Infantry)),
+                (name: "I/28 Infantry Bn", abbr: "I/28", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "28th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/28 Infantry Bn", abbr: "II/28", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "28th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/28 Infantry Bn", abbr: "III/28", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "28th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "17th Machinegun Bn", abbr: "17 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "17th Pavia Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "17th Anti-tank Coy", abbr: "17 AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Turn(game_turn: 22, stage: 2), parent: "17th Pavia Div HQ", unit_type: Some(AntiTank)),
+                (name: "26th Artillery Regt", abbr: "26", id: "kk", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "17th Pavia Div HQ", unit_type: Some(Artillery)),
+                (name: "17th Engineer Bn", abbr: "17 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "17th Pavia Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 25 Bologna Division (semi-motorized) — §4.44b (PDF p151). Arrives GT24 stage 1. The 32nd
+        // CCNN Bn (blank id, attached) is omitted; it is on the Unassigned Blackshirt Units sheet.
+        (
+            name: "25 Bologna Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "25th Bologna Div HQ", abbr: "25 Bol", id: "e", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 24, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "39th Infantry Regt HQ", abbr: "39", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 24, stage: 1), parent: "25th Bologna Div HQ", unit_type: Some(Infantry)),
+                (name: "I/39 Infantry Bn", abbr: "I/39", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "39th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/39 Infantry Bn", abbr: "II/39", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "39th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/39 Infantry Bn", abbr: "III/39", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "39th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "40th Infantry Regt HQ", abbr: "40", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 24, stage: 1), parent: "25th Bologna Div HQ", unit_type: Some(Infantry)),
+                (name: "I/40 Infantry Bn", abbr: "I/40", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "40th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/40 Infantry Bn", abbr: "II/40", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "40th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/40 Infantry Bn", abbr: "III/40", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "40th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "25th Machinegun Bn", abbr: "25 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "25th Bologna Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "25th Anti-tank Coy", abbr: "25 AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Turn(game_turn: 24, stage: 1), parent: "25th Bologna Div HQ", unit_type: Some(AntiTank)),
+                (name: "10th Artillery Regt", abbr: "10", id: "kk", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "25th Bologna Div HQ", unit_type: Some(Artillery)),
+                (name: "25th Engineer Bn", abbr: "25 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "25th Bologna Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 101 Trieste Motorized Division — §4.44b (PDF p151). Arrives GT50 stage 3 (8th Armored
+        // Bersaglieri Bn earlier, GT70 stage 2). An unusually large motorized-infantry TOE.
+        (
+            name: "101 Trieste Motorized Division",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "101st Trieste Div HQ", abbr: "101 Tst", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 50, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "65th Regt Mtr HQ", abbr: "65", id: "j", comp: Weapons([("65/17 Gun", 2)]), org_size: StandardBrigade, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(Infantry)),
+                (name: "I/65 Bn", abbr: "I/65", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "65th Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/65 Bn", abbr: "II/65", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "65th Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/65 Heavy Wpns Bn", abbr: "III/65", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "65th Regt Mtr HQ", unit_type: Some(MotorizedHeavyWeaponsInfantry)),
+                (name: "66th Regt Mtr HQ", abbr: "66", id: "j", comp: Weapons([("65/17 Gun", 2)]), org_size: StandardBrigade, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(Infantry)),
+                (name: "I/66 Bn", abbr: "I/66", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "66th Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/66 Bn", abbr: "II/66", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "66th Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/66 Bn", abbr: "III/66", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "66th Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "IV/66 Support Coy", abbr: "IV/66", id: "ff", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 50, stage: 3), parent: "66th Regt Mtr HQ", unit_type: Some(AntiTank)),
+                (name: "9th Bersaglieri Regt HQ", abbr: "9 Brs", id: "c", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(BersaglieriSupportGroup)),
+                (name: "28th Bersaglieri Mtr Bn", abbr: "28/9Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "9th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "30th Bersaglieri Mtr Bn", abbr: "30/9Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "9th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "32nd Bersaglieri Mitrg Bn", abbr: "32/9Brs", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "9th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "40th Heavy Wpns Bn", abbr: "40/9 Brs", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "9th Bersaglieri Regt HQ", unit_type: Some(MotorizedHeavyWeaponsInfantry)),
+                (name: "101st Heavy Wpns Bn", abbr: "101", id: "p", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(MotorizedHeavyWeaponsInfantry)),
+                (name: "21st Artillery Regt", abbr: "21", id: "jj", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3), ("105/28 Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(Artillery)),
+                (name: "21st Anti-air Gruppo", abbr: "21 AA", id: "tt", comp: Weapons([("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(AntiAir)),
+                (name: "8th Armored Bersaglieri Bn", abbr: "8 ArmBr", id: "vv", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 70, stage: 2), parent: "101st Trieste Div HQ", unit_type: Some(BersaglieriArmoredCar)),
+                (name: "101st Engineer Bn", abbr: "101 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 50, stage: 3), parent: "101st Trieste Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 55 Savona Division (semi-motorized) — §4.44b (PDF p152). Arrives GT25 stage 1. The 7th CCNN
+        // Legion + bn (blank id, attached) are omitted; on the Unassigned Blackshirt Units sheet.
+        (
+            name: "55 Savona Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "55th Savona Div HQ", abbr: "55 Sav", id: "e", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 25, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "15th Infantry Regt HQ", abbr: "15", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 25, stage: 1), parent: "55th Savona Div HQ", unit_type: Some(Infantry)),
+                (name: "I/15 Infantry Bn", abbr: "I/15", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "15th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/15 Infantry Bn", abbr: "II/15", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "15th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/15 Infantry Bn", abbr: "III/15", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "15th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "16th Infantry Regt HQ", abbr: "16", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 25, stage: 1), parent: "55th Savona Div HQ", unit_type: Some(Infantry)),
+                (name: "I/16 Infantry Bn", abbr: "I/16", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "16th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/16 Infantry Bn", abbr: "II/16", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "16th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/16 Infantry Bn", abbr: "III/16", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "16th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "55th Machinegun Bn", abbr: "55 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "55th Savona Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "55th Anti-tank Coy", abbr: "55 AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Turn(game_turn: 25, stage: 1), parent: "55th Savona Div HQ", unit_type: Some(AntiTank)),
+                (name: "12th Artillery Regt", abbr: "12", id: "kk", comp: Weapons([("75/18 Gun-Howitzer", 6), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "55th Savona Div HQ", unit_type: Some(Artillery)),
+                (name: "55th Engineer Bn", abbr: "55 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "55th Savona Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 27 Brescia Division (semi-motorized) — §4.44b (PDF p152). Arrives GT21 stage 2. The 33rd
+        // and 56th CCNN bns (blank id, attached) are omitted; on the Unassigned Blackshirt sheet.
+        (
+            name: "27 Brescia Division",
+            org_size: Division,
+            basic_morale: -1,
+            units: [
+                (name: "27 Brescia Div HQ", abbr: "27 Bre", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 21, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "19th Infantry Regt HQ", abbr: "19", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 2), parent: "27 Brescia Div HQ", unit_type: Some(Infantry)),
+                (name: "I/19 Infantry Bn", abbr: "I/19", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "19th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/19 Infantry Bn", abbr: "II/19", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "19th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/19 Infantry Bn", abbr: "III/19", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "19th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "20th Infantry Regt HQ", abbr: "20", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 2), parent: "27 Brescia Div HQ", unit_type: Some(Infantry)),
+                (name: "I/20 Infantry Bn", abbr: "I/20", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "20th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/20 Infantry Bn", abbr: "II/20", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "20th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/20 Infantry Bn", abbr: "III/20", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "20th Infantry Regt HQ", unit_type: Some(Infantry)),
+                (name: "27th Machinegun Bn", abbr: "27 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "27 Brescia Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "27th Anti-tank Coy", abbr: "27 AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Turn(game_turn: 21, stage: 2), parent: "27 Brescia Div HQ", unit_type: Some(AntiTank)),
+                (name: "57th Artillery Regt", abbr: "57", id: "kk", comp: Weapons([("75/18 Gun-Howitzer", 6), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "27 Brescia Div HQ", unit_type: Some(Artillery)),
+                (name: "27th Engineer Bn", abbr: "27 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "27 Brescia Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 102 Trento Motorized Division — §4.44b (PDF p153). Arrives GT21 stage 1.
+        (
+            name: "102 Trento Motorized Division",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "102nd Trento Div HQ", abbr: "102 Trn", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 21, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "61st Regt Mtr HQ", abbr: "61", id: "j", comp: Weapons([("65/17 Gun", 2)]), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(Infantry)),
+                (name: "I/61 Bn", abbr: "I/61", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "61st Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/61 Bn", abbr: "II/61", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "61st Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/61 Bn", abbr: "III/61", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "61st Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "62nd Regt Mtr HQ", abbr: "62", id: "j", comp: Weapons([("65/17 Gun", 2)]), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(Infantry)),
+                (name: "I/62 Bn", abbr: "I/62", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "62nd Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "II/62 Bn", abbr: "II/62", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "62nd Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "III/62 Bn", abbr: "III/62", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "62nd Regt Mtr HQ", unit_type: Some(MotorizedInfantry)),
+                (name: "7th Bersaglieri Regt HQ", abbr: "7Brs", id: "c", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(BersaglieriSupportGroup)),
+                (name: "8th Bersaglieri Mitrg Bn", abbr: "8/7Brs", id: "n", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "7th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "10th Bersaglieri Mtr Bn", abbr: "10/7 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "7th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "11th Bersaglieri Mtr Bn", abbr: "11/7 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "7th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "551st Machinegun Bn", abbr: "551", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "102nd Anti-tank Bn", abbr: "102 AT", id: "qq", comp: Weapons([("47/32 Mod. 37", 8)]), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(AntiTank)),
+                (name: "46th Artillery Regt", abbr: "46", id: "jj", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(Artillery)),
+                (name: "51st Engineer Bn", abbr: "51", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(Engineer)),
+                (name: "102nd Anti-aircraft Bn", abbr: "102 AA", id: "ss", comp: Weapons([("Light AA (20mm M/35 Breda)", 8)]), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 1), parent: "102nd Trento Div HQ", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // 136 Giovani Fascisti Division — §4.44b (PDF p154). Arrives GT97 stage 1.
+        (
+            name: "136 Giovani Fascisti Division",
+            org_size: Division,
+            basic_morale: -3,
+            units: [
+                (name: "136th Giovani Fascisti Div HQ", abbr: "136GGFF", id: "b", comp: Organic(Normal), org_size: Division, arrival: Turn(game_turn: 97, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "136th Fanteria Regt HQ", abbr: "136", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 97, stage: 1), parent: "136th Giovani Fascisti Div HQ", unit_type: Some(Infantry)),
+                (name: "I/136 Infantry Bn", abbr: "I/136", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 97, stage: 1), parent: "136th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "II/136 Infantry Bn", abbr: "II/136", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 97, stage: 1), parent: "136th Fanteria Regt HQ", unit_type: Some(Infantry)),
+                (name: "III/136 Heavy Wpns Bn", abbr: "III/136", id: "s", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 97, stage: 1), parent: "136th Fanteria Regt HQ", unit_type: Some(HeavyWeaponsInfantry)),
+                (name: "136th Artiglieria Regt", abbr: "136 Art", id: "kk", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 2), ("Heavy AA (75/46 Mod. 34)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 97, stage: 1), parent: "136th Giovani Fascisti Div HQ", unit_type: Some(Artillery)),
+            ],
+        ),
+        // RECAM (Raggruppamento Esplorante del Corpo di Manovra) — §4.44b (PDF p154). Arrives GT45
+        // stage 1. HQ TOE is a faint, un-keyable "1x vv" token -> Organic(Normal) on id "a".
+        (
+            name: "RECAM",
+            org_size: StandardBrigade,
+            basic_morale: -1,
+            units: [
+                (name: "RECAM HQ", abbr: "RECAM", id: "a", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 45, stage: 1), parent: "", unit_type: Some(ArmoredCar)),
+                (name: "R. Gessi PAI Bn", abbr: "PAI", id: "vv", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "RECAM HQ", unit_type: Some(ArmoredCar)),
+                (name: "I/Santamaria Machinegun Coy", abbr: "I/Snta", id: "cc", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 45, stage: 1), parent: "RECAM HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "RECAM Artiglierie Regt", abbr: "RECAM Art", id: "ll", comp: Weapons([("65/17 Gun", 6)]), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "RECAM HQ", unit_type: Some(Artillery)),
+                (name: "31 Guastatori Engineer Bn", abbr: "31 Guast", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 45, stage: 1), parent: "RECAM HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // The Saharan Detachment — §4.44b (PDF p154). Deployed.
+        (
+            name: "Saharan Detachment",
+            org_size: StandardBrigade,
+            basic_morale: 1,
+            units: [
+                // Counter is drawn as plain infantry (verified 2026-09-16), not a distinct HQ glyph.
+                (name: "Saharan Detachment HQ", abbr: "Sahara", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "1 Saharan/Libyan Bn", abbr: "1Sah/L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Saharan Detachment HQ", unit_type: Some(Infantry)),
+                (name: "2 Saharan/Libyan Bn", abbr: "2 Sah/L", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Saharan Detachment HQ", unit_type: Some(Infantry)),
+                (name: "Sahara Machinegun Bn", abbr: "Sahara MG", id: "z", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Saharan Detachment HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "Sahara Mtr Machinegun Coy", abbr: "SahMtr", id: "hh", comp: Organic(Normal), org_size: Company, arrival: Deployed, parent: "Saharan Detachment HQ", unit_type: Some(MotorizedMachineGunInfantry)),
+                (name: "Saharan Artillery Battery", abbr: "Sahara Art", id: "mm", comp: Weapons([("65/17 Gun", 3), ("Light AA (20mm M/35 Breda)", 2)]), org_size: Company, arrival: Deployed, parent: "Saharan Detachment HQ", unit_type: Some(Artillery)),
+                (name: "Meharisiti Camel Cavalry", abbr: "Mhrsti", id: "yy", comp: Organic(Under(2)), org_size: Battalion, arrival: Deployed, parent: "Saharan Detachment HQ", unit_type: Some(CamelCavalry)),
+            ],
+        ),
+        // Benghazi Garrison (Hex A4827) — §4.44b (PDF p155). Deployed. No garrison HQ on the sheet;
+        // the four units are independent (parent "").
+        (
+            name: "Benghazi Garrison", garrison_hex: Some("A4827"),
+            org_size: StandardBrigade,
+            basic_morale: -3,
+            units: [
+                (name: "II Libyan Coastal Defense Bn", abbr: "IILibCD", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "VII Coastal Defense Arty/AA Group", abbr: "VIICD", id: "tt", comp: Weapons([("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+                (name: "XX Corps Artillery Regt", abbr: "XX Cp", id: "ll", comp: Weapons([("100/17 Howitzer", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "VIII/II Engineer Bn", abbr: "VIII/II", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Engineer)),
+            ],
+        ),
+        // Tobruk Garrison (Hex C4807) — §4.44b (PDF p155). Deployed. The infantry regiments keep
+        // their HQ hierarchy; the blank-id "...Artiglieri" and "Coastal Defense Arty" header rows
+        // (no counter) are dropped and their artillery/AA units left independent (parent ""), which
+        // also matches note a (the artillery is not part of the 31st Gaf regiment). The blank-id
+        // "San Giorgio" (scuttled cruiser) is omitted.
+        (
+            name: "Tobruk Garrison", garrison_hex: Some("C4807"),
+            org_size: StandardBrigade,
+            basic_morale: -3,
+            units: [
+                (name: "31st Gaf S di C HQ", abbr: "31 GaF", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "I/31 Gaf S di C Bn", abbr: "I/31", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "31st Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "II/31 Gaf S di C Bn", abbr: "II/31", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "31st Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "III/31 Gaf S di C Bn", abbr: "III/31", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "31st Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "32nd Gaf S di C HQ", abbr: "32 GaF", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "I/32 Gaf S di C Bn", abbr: "I/32", id: "v", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "32nd Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "II/32 Gaf S di C Bn", abbr: "II/32", id: "v", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "32nd Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "III/32 Gaf S di C Bn", abbr: "III/32", id: "v", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "32nd Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "Marine Regimental HQ", abbr: "Marines", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(MarineInfantry)),
+                (name: "1st Marine Bn", abbr: "1 Mar", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Marine Regimental HQ", unit_type: Some(MarineInfantry)),
+                (name: "2nd Marine Bn", abbr: "2 Mar", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Marine Regimental HQ", unit_type: Some(MarineInfantry)),
+                (name: "3rd Marine Bn", abbr: "3 Mar", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Marine Regimental HQ", unit_type: Some(MarineInfantry)),
+                (name: "XXXI Libyan Coast Def Bn", abbr: "XXXILib", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "5th Artiglieri Regt", abbr: "V", id: "mm", comp: Weapons([("100/17 Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "6th Artiglieri Regt", abbr: "VI", id: "mm", comp: Weapons([("149mm Vichy French", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "7th Artiglieri Regt", abbr: "VII", id: "mm", comp: Weapons([("149/13 Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "1st Tobruk CD Arty Group", abbr: "1/TbrkCD", id: "pp", comp: Weapons([("149/13 Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "2nd Tobruk CD Arty Group", abbr: "2/TbrkCD", id: "pp", comp: Weapons([("100/17 Howitzer", 6), ("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "3rd Tobruk CD Arty Group", abbr: "3/TbrkCD", id: "pp", comp: Weapons([("75/18 Gun-Howitzer", 4), ("Light AA (20mm M/35 Breda)", 8)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "4th Tobruk CD Arty Group", abbr: "4/TbrkCD", id: "pp", comp: Weapons([("105/28 Gun", 6), ("Heavy AA (75/46 Mod. 34)", 4)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "5th Tobruk CD Arty Group", abbr: "5/TbrkCD", id: "pp", comp: Weapons([("149/13 Howitzer", 6), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "Tobruk Light AA Bn", abbr: "TbrkLt", id: "ss", comp: Weapons([("Light AA (20mm M/35 Breda)", 8)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // Bardia Garrison (Hex C4321) — §4.44b (PDF p156). Deployed. HQ abbr "32GaF" is a source typo
+        // for the 30th (transcribed verbatim). Blank-id "...Artiglieri" header dropped; artillery/AA
+        // left independent (note b: not part of the 30th regiment).
+        (
+            name: "Bardia Garrison", garrison_hex: Some("C4321"),
+            org_size: StandardBrigade,
+            basic_morale: -3,
+            units: [
+                (name: "30th Gaf S di C HQ", abbr: "32GaF", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "I/30 Gaf S di C Bn", abbr: "I/30", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "30th Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "II/30 Gaf S di C Bn", abbr: "II/30", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "30th Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "III/30 Gaf S di C Bn", abbr: "III/30", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "30th Gaf S di C HQ", unit_type: Some(Infantry)),
+                (name: "VEC Machinegun Bn", abbr: "VEC", id: "aa", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "30 Gaf Antitank Bn", abbr: "30 AT", id: "qq", comp: Weapons([("47/32 Mod. 37", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiTank)),
+                (name: "8th Gaf S di C Arty Regt", abbr: "VIII", id: "ll", comp: Weapons([("100/17 Howitzer", 4)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "9th Gaf S di C Arty Regt", abbr: "IX", id: "ll", comp: Weapons([("100/17 Howitzer", 4), ("75/27 Gun", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "10th Gaf S di C Arty Regt", abbr: "X", id: "ll", comp: Weapons([("105/28 Gun", 4), ("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "V Coastal Defense Arty Group", abbr: "V CD", id: "pp", comp: Weapons([("75/27 Gun", 1), ("100/17 Howitzer", 1), ("105/28 Gun", 1)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "XVII Anti-air Group", abbr: "XVII", id: "ss", comp: Weapons([("Light AA (20mm M/35 Breda)", 8)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // Derna Garrison (Hex B5925) — §4.44b (PDF p156). Deployed.
+        (
+            name: "Derna Garrison", garrison_hex: Some("B5925"),
+            org_size: StandardBrigade,
+            basic_morale: -3,
+            units: [
+                (name: "54th Territorial Inf. Regt", abbr: "54 Ter", id: "m", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "IV Coastal Def Arty Group", abbr: "IV CD", id: "pp", comp: Weapons([("75/18 Gun-Howitzer", 5)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "VI Coastal Def Arty Group", abbr: "VI CD", id: "pp", comp: Weapons([("75/18 Gun-Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(CoastalArtillery)),
+                (name: "XV Coastal Def AA Group", abbr: "XV CD", id: "tt", comp: Weapons([("Light AA (20mm M/35 Breda)", 6)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // Giariabub Oasis Complex Garrison (Hex C1014) — §4.44b (PDF p157). Deployed. No HQ on the
+        // sheet; the six units are independent (parent "").
+        (
+            name: "Giariabub Oasis Garrison", garrison_hex: Some("C1014"),
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "Giariabub Oasis Mtr MG Bn", abbr: "Grbub MtrMG", id: "hh", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "Giariabub Oasis Infantry Bn", abbr: "Grbub Inf", id: "gg", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "Giariabub Oasis MG Bn", abbr: "Grbub MG", id: "y", comp: Organic(Under(4)), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "Giariabub Oasis Anti-tank Coy", abbr: "Grbub AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Deployed, parent: "", unit_type: Some(AntiTank)),
+                (name: "Giariabub Oasis Artillery Bty", abbr: "Grbub Art", id: "mm", comp: Weapons([("65/17 Gun", 1)]), org_size: Company, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "Giariabub Oasis Anti-Air Bty", abbr: "Grbub AA", id: "uu", comp: Weapons([("Light AA (20mm M/35 Breda)", 3)]), org_size: Company, arrival: Deployed, parent: "", unit_type: Some(AntiAir)),
+            ],
+        ),
+        // Minor Garrison Units — §4.44b (PDF p157). Deployed. Independent detachments at scattered
+        // oases/forts (parent "").
+        (
+            name: "Minor Garrison Units",
+            org_size: StandardBrigade,
+            basic_morale: -3,
+            units: [
+                (name: "Sceferzen Oasis Garrison Bn", abbr: "Scfzrn", id: "dd", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", garrison: Some("C3419"), unit_type: Some(Infantry)),
+                (name: "Fort Maddalenna Garrison Bn", abbr: "FtMad", id: "q", comp: Organic(Under(2)), org_size: Battalion, arrival: Deployed, parent: "", garrison: Some("C3019"), unit_type: Some(Infantry)),
+                (name: "EGUG Garrison Bn", abbr: "EGUG", id: "ee", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", garrison: Some("C1715"), unit_type: Some(Infantry)),
+                (name: "Benina AA Battery", abbr: "Benina", id: "uu", comp: Weapons([("Light AA (20mm M/35 Breda)", 2)]), org_size: Company, arrival: Deployed, parent: "", garrison: Some("A4829"), unit_type: Some(AntiAir)),
+                (name: "Mechili Garrison Bn", abbr: "Mechili", id: "r", comp: Organic(Under(2)), org_size: Battalion, arrival: Deployed, parent: "", garrison: Some("B4921"), unit_type: Some(Infantry)),
+                (name: "Soluch Garrison AT Coy", abbr: "Soluch AT", id: "rr", comp: Weapons([("47/32 Mod. 37", 2)]), org_size: Company, arrival: Deployed, parent: "", garrison: Some("A4130"), unit_type: Some(AntiTank)),
+                (name: "Soluch Garrison Arty Regt", abbr: "Soluch Art", id: "jj", comp: Weapons([("100/17 Howitzer", 12)]), org_size: Battalion, arrival: Deployed, parent: "", garrison: Some("A4130"), unit_type: Some(Artillery)),
+            ],
+        ),
+        // Unassigned Armored Units — §4.44b (PDF p157). Every row prints a BLANK id in the source;
+        // ids inferred from tank type + count (CV 33 light bns -> "k"; 7x M-series -> "l"). These are
+        // independent tank battalions (parent "").
+        (
+            name: "Unassigned Armored Units",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "I(L) Tank Bn", abbr: "I(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 4)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "II(L) Tank Bn", abbr: "II(L)", id: "k", comp: Weapons([("CV 33 (L3/35)", 4)]), org_size: Battalion, arrival: Turn(game_turn: 18, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "III(M) Tank Bn", abbr: "III(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 55, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "IV(M) Tank Bn", abbr: "IV(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 90, stage: 2), parent: "", unit_type: Some(Armor)),
+                (name: "V(M) Tank Bn", abbr: "V(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 13, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "XIII(M) Tank Bn", abbr: "XIII(M)", id: "l", comp: Weapons([("M 14/41", 7)]), org_size: Battalion, arrival: Turn(game_turn: 92, stage: 1), parent: "", unit_type: Some(Armor)),
+                (name: "XXI(M) Tank Bn", abbr: "XXI(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 17, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "LI(M) Tank Bn", abbr: "LI(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 71, stage: 3), parent: "", unit_type: Some(Armor)),
+                (name: "LII(M) Tank Bn", abbr: "LII(M)", id: "l", comp: Weapons([("M 13/40", 7)]), org_size: Battalion, arrival: Turn(game_turn: 55, stage: 3), parent: "", unit_type: Some(Armor)),
+            ],
+        ),
+        // Assigned Units without a Parent Formation — §4.44b (PDF p158). Independent battalions
+        // (parent ""); per-unit morale varies (see the transcription Notes column).
+        (
+            name: "Assigned Units without a Parent Formation",
+            org_size: StandardBrigade,
+            basic_morale: -2,
+            units: [
+                (name: "XVIII Libyan Bn", abbr: "XVIII Lib", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "XXXII Libyan Bn", abbr: "XXXII Lib", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "XXXIII Libyan Bn", abbr: "XXXIII Lib", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 10, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "XXXIV Libyan Bn", abbr: "XXXIV Lib", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 12, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "XXXV Libyan Bn", abbr: "XXXV Lib", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "2/87 Fanterie Bn", abbr: "II/87", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 15, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "1/78 Fanterie Bn", abbr: "I/78", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 94, stage: 3), parent: "", unit_type: Some(Infantry)),
+                (name: "III/133 Fanterie Bn", abbr: "III/133", id: "u", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 97, stage: 2), parent: "", unit_type: Some(Infantry)),
+            ],
+        ),
+        // Italian Battle Groups — §4.44b (PDF p158), prose only. Modeled as a dynamic single-HQ pool
+        // (brigade-level battle-group HQs formed by attachment; no counters, no ids on the sheet).
+        // HQ id "b" is inferred.
+        (
+            name: "Italian Battle Groups",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            dynamic: true,
+            units: [
+                (name: "Italian Battle Groups HQ", abbr: "Groups", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Hq)),
+            ],
+        ),
+        // Unassigned Infantry and Reconnaissance Units — §4.44b (PDF p158). Per-unit morale varies.
+        // The 10th Bersaglieri and Libyan Parachute regiments keep their HQ hierarchy; the desert
+        // patrols and machinegun/motor regiments are independent (parent "").
+        (
+            name: "Unassigned Infantry and Reconnaissance Units",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "10th Bersaglieri Regt HQ", abbr: "10 Brs", id: "c", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 11, stage: 1), parent: "", unit_type: Some(BersaglieriInfantry)),
+                (name: "16th Bersaglieri Mtr Bn", abbr: "16 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 11, stage: 1), parent: "10th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "34th Bersaglieri Mtr Bn", abbr: "34 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 11, stage: 1), parent: "10th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "35th Bersaglieri Mtr Bn", abbr: "35 Brs", id: "t", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 11, stage: 1), parent: "10th Bersaglieri Regt HQ", unit_type: Some(BersaglieriInfantry)),
+                (name: "22nd Bersaglieri Mitrg Coy", abbr: "22 Brs", id: "aaa", comp: Organic(Normal), org_size: Company, arrival: Turn(game_turn: 10, stage: 1), parent: "10th Bersaglieri Regt HQ", unit_type: Some(MotorcycleRecon)),
+                (name: "5th Desert Patrol", abbr: "5 DPtl", id: "xx", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "", unit_type: Some(MotorizedInfantry)),
+                (name: "23rd Desert Patrol", abbr: "23 DPtl", id: "xx", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 62, stage: 3), parent: "", unit_type: Some(MotorizedInfantry)),
+                (name: "Libyan Parachute Regt HQ", abbr: "Libyan", id: "f", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(ParaInfantry)),
+                (name: "1st Libyan Parachute Bn", abbr: "1 LibPar", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Libyan Parachute Regt HQ", unit_type: Some(ParaInfantry)),
+                (name: "1st Carabinieri (CCRR) Bn", abbr: "1 CCRR", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "Libyan Parachute Regt HQ", unit_type: Some(ParaInfantry)),
+                (name: "4th Fanterie Mtr Regt", abbr: "4/10 Army", id: "m", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "IV Genoa Machinegun Bn", abbr: "IV Gen", id: "y", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 51, stage: 3), parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "VI Aosta Machinegun Bn", abbr: "VI Aos", id: "y", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 59, stage: 2), parent: "", unit_type: Some(MachineGunInfantry)),
+            ],
+        ),
+        // Unassigned Gun Units — §4.44b (PDF p159). Independent artillery battalions (parent "");
+        // per-unit morale varies. The two blank-id "Artillery Ragruppamento" header rows (no formal
+        // HQ, note c) are dropped and their component battalions listed independently.
+        (
+            name: "Unassigned Gun Units",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "6th Gaf S di C Arty Regt", abbr: "6 GaF", id: "mm", comp: Weapons([("75/27 Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "16th Gaf S di C Arty Regt", abbr: "16 GaF", id: "mm", comp: Weapons([("75/18 Gun-Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "22nd Gaf S di C Arty Regt", abbr: "22 GaF", id: "mm", comp: Weapons([("75/27 Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "42nd Gaf S di C Arty Regt", abbr: "42 GaF", id: "mm", comp: Weapons([("100/17 Howitzer", 4)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "350th Gaf S di C Arty Regt", abbr: "350 GaF", id: "mm", comp: Weapons([("105/28 Gun", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "131st Artiglieri Bn", abbr: "131", id: "mm", comp: Weapons([("100/17 Howitzer", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "147th Artiglieri Bn", abbr: "147", id: "mm", comp: Weapons([("75/27 Gun", 2)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "DLIV Articelere Bn", abbr: "DLIV", id: "mm", comp: Weapons([("75/18 Gun (Semovente)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 71, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "DLVI Articelere Bn", abbr: "DLVI", id: "mm", comp: Weapons([("75/18 Gun (Semovente)", 2)]), org_size: Battalion, arrival: Turn(game_turn: 71, stage: 3), parent: "", unit_type: Some(Artillery)),
+                (name: "5th Bn, 1st Artiglieri", abbr: "5/1", id: "mm", comp: Weapons([("75/27 Gun", 4)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "2nd Bn, 24th Artiglieri", abbr: "2/24", id: "mm", comp: Weapons([("75/27 Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "I Articelere Regt", abbr: "1 Artc", id: "ll", comp: Weapons([("75/27 Gun", 4), ("100/17 Howitzer", 4)]), org_size: Battalion, arrival: Turn(game_turn: 55, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "II Articelere Regt", abbr: "2 Artc", id: "ll", comp: Weapons([("75/27 Gun", 4), ("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Turn(game_turn: 55, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "1st Bn, 1 Arty Rgppmnto", abbr: "1/1AR", id: "mm", comp: Weapons([("75/27 Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "2nd Bn, 1 Arty Rgppmnto", abbr: "2/1AR", id: "mm", comp: Weapons([("75/18 Gun-Howitzer", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "3rd Bn, 1 Arty Rgppmnto", abbr: "3/1AR", id: "mm", comp: Weapons([("105/28 Gun", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "4th Bn, 1 Arty Rgppmnto", abbr: "4/1AR", id: "mm", comp: Weapons([("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "1st Bn, 2 Arty Rgppmnto", abbr: "1/2AR", id: "mm", comp: Weapons([("75/27 Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 26, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "2nd Bn, 2 Arty Rgppmnto", abbr: "2/2AR", id: "mm", comp: Weapons([("75/18 Gun-Howitzer", 3)]), org_size: Battalion, arrival: Turn(game_turn: 26, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "3rd Bn, 2 Arty Rgppmnto", abbr: "3/2AR", id: "mm", comp: Weapons([("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Turn(game_turn: 26, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "4th Bn, 2 Arty Rgppmnto", abbr: "4/2AR", id: "mm", comp: Weapons([("105/28 Gun", 3)]), org_size: Battalion, arrival: Turn(game_turn: 26, stage: 1), parent: "", unit_type: Some(Artillery)),
+                (name: "X Corps Artillery Regt", abbr: "X Cp", id: "kk", comp: Weapons([("100/17 Howitzer", 4)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "XXI Corps Artillery Regt", abbr: "XXI Cp", id: "kk", comp: Weapons([("75/27 Gun", 3), ("100/17 Howitzer", 6), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "XXII Corps Artillery Regt", abbr: "XXII Cp", id: "kk", comp: Weapons([("100/17 Howitzer", 9), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "XXIII Corps Artillery Regt", abbr: "XXIII Cp", id: "kk", comp: Weapons([("100/17 Howitzer", 9), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "XXV Corps Artillery Regt", abbr: "XXV Cp", id: "kk", comp: Weapons([("105/28 Gun", 9), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, arrival: Turn(game_turn: 9, stage: 2), parent: "", unit_type: Some(Artillery)),
+                (name: "XXVI Corps Artillery Regt", abbr: "XXVI Cp", id: "kk", comp: Weapons([("75/27 Gun", 9), ("Light AA (20mm M/35 Breda)", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+            ],
+        ),
+        // 2nd CCNN ("28th October") Division — §4.44b (PDF p159). Deployed.
+        (
+            name: "2nd CCNN Division",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "2nd CCNN Div HQ", abbr: "2 CCNN", id: "g", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "238th Legion HQ", abbr: "238 Lgn", id: "g", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "2nd CCNN Div HQ", unit_type: Some(Infantry)),
+                (name: "138th Infantry Bn", abbr: "138", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "238th Legion HQ", unit_type: Some(Infantry)),
+                (name: "140th Infantry Bn", abbr: "140", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "238th Legion HQ", unit_type: Some(Infantry)),
+                (name: "145th Infantry Bn", abbr: "145", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "238th Legion HQ", unit_type: Some(Infantry)),
+                (name: "231st Legion HQ", abbr: "231 Lgn", id: "g", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "2nd CCNN Div HQ", unit_type: Some(Infantry)),
+                (name: "131st Infantry Bn", abbr: "131 Inf", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "231st Legion HQ", unit_type: Some(Infantry)),
+                (name: "132nd Infantry Bn", abbr: "132 Inf", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "231st Legion HQ", unit_type: Some(Infantry)),
+                (name: "135th Infantry Bn", abbr: "135", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "231st Legion HQ", unit_type: Some(Infantry)),
+                (name: "202nd Machinegun Bn", abbr: "202 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "2nd CCNN Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "202nd Artillery Regt", abbr: "202 Art", id: "kk", comp: Weapons([("75/18 Gun-Howitzer", 3), ("100/17 Howitzer", 6), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Deployed, parent: "2nd CCNN Div HQ", unit_type: Some(Artillery)),
+                (name: "202nd Engineer Bn", abbr: "202 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "2nd CCNN Div HQ", unit_type: Some(Engineer)),
+                (name: "202nd Bersaglieri Mitrg Coy", abbr: "202 Brs", id: "aaa", comp: Organic(Normal), org_size: Company, arrival: Deployed, parent: "2nd CCNN Div HQ", unit_type: Some(MotorcycleRecon)),
+            ],
+        ),
+        // Italian Blackshirt (CCNN) Units — §4.44b (PDF p160), intro prose only (a counter-sheet
+        // color category, no unit table). Modeled as a dynamic single-HQ placeholder; HQ id "b" is
+        // inferred (the prose carries no id). The actual CCNN divisions follow as their own sheets.
+        (
+            name: "Italian Blackshirt (CCNN) Units",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            dynamic: true,
+            units: [
+                (name: "Italian Blackshirt (CCNN) Units HQ", abbr: "CCNN", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+            ],
+        ),
+        // 1st CCNN ("23rd March") Division — §4.44b (PDF p160). Deployed. The I(M) Tank Bn (blank id,
+        // officially Libyan Tank Command) is omitted; it is on the LTC sheet as "l".
+        (
+            name: "1st CCNN Division",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "1st CCNN Div HQ", abbr: "1 CCNN", id: "g", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "219th Legion HQ", abbr: "219 Lgn", id: "g", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "1st CCNN Div HQ", unit_type: Some(Infantry)),
+                (name: "129th Infantry Bn", abbr: "129", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "219th Legion HQ", unit_type: Some(Infantry)),
+                (name: "133rd Infantry Bn", abbr: "133 Inf", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "219th Legion HQ", unit_type: Some(Infantry)),
+                (name: "146th Infantry Bn", abbr: "146", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "219th Legion HQ", unit_type: Some(Infantry)),
+                (name: "233rd Legion HQ", abbr: "233 Lgn", id: "g", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "1st CCNN Div HQ", unit_type: Some(Infantry)),
+                (name: "114th Infantry Bn", abbr: "114", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "233rd Legion HQ", unit_type: Some(Infantry)),
+                (name: "116th Infantry Bn", abbr: "116", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "233rd Legion HQ", unit_type: Some(Infantry)),
+                (name: "118th Infantry Bn", abbr: "118", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "233rd Legion HQ", unit_type: Some(Infantry)),
+                (name: "201st Machinegun Bn", abbr: "201 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "1st CCNN Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "201st Artillery Regt", abbr: "201 Art", id: "kk", comp: Weapons([("75/27 Gun", 6), ("100/17 Howitzer", 3), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Deployed, parent: "1st CCNN Div HQ", unit_type: Some(Artillery)),
+                (name: "201st Engineer Bn", abbr: "201 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "1st CCNN Div HQ", unit_type: Some(Engineer)),
+                (name: "201st Bersaglieri Mitrg Coy", abbr: "201 Brs", id: "aaa", comp: Organic(Normal), org_size: Company, arrival: Deployed, parent: "1st CCNN Div HQ", unit_type: Some(MotorcycleRecon)),
+            ],
+        ),
+        // 3rd CCNN ("21st April") Division — §4.44b (PDF p160). Deployed. A "phantom" division: no
+        // divisional HQ. The 250th Legion is an independent brigade-level HQ; the MG/artillery/
+        // engineer units are independent battalion-level (parent "").
+        (
+            name: "3rd CCNN Division",
+            org_size: StandardBrigade,
+            basic_morale: -2,
+            units: [
+                (name: "250th Legion HQ", abbr: "250 Lgn", id: "g", comp: Organic(Normal), org_size: StandardBrigade, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "81st Infantry Bn", abbr: "81", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "250th Legion HQ", unit_type: Some(Infantry)),
+                (name: "156th Infantry Bn", abbr: "156", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "250th Legion HQ", unit_type: Some(Infantry)),
+                (name: "158th Infantry Bn", abbr: "158", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "250th Legion HQ", unit_type: Some(Infantry)),
+                (name: "203rd Machinegun Bn", abbr: "203 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(MachineGunInfantry)),
+                (name: "214th Artillery Regt", abbr: "214", id: "kk", comp: Weapons([("75/18 Gun-Howitzer", 6), ("100/17 Howitzer", 3)]), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Artillery)),
+                (name: "203rd Engineer Bn", abbr: "203 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "", unit_type: Some(Engineer)),
+            ],
+        ),
+        // 4th CCNN ("3 January") Division — §4.44b (PDF p161). Deployed.
+        (
+            name: "4th CCNN Division",
+            org_size: Division,
+            basic_morale: 0,
+            units: [
+                (name: "4th CCNN Div HQ", abbr: "4 CCNN", id: "b", comp: Organic(Normal), org_size: Division, arrival: Deployed, parent: "", unit_type: Some(Infantry)),
+                (name: "240th Legion HQ", abbr: "240 Lgn", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "4th CCNN Div HQ", unit_type: Some(Infantry)),
+                (name: "70th Infantry Bn", abbr: "70", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "240th Legion HQ", unit_type: Some(Infantry)),
+                (name: "119th Infantry Bn", abbr: "119", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "240th Legion HQ", unit_type: Some(Infantry)),
+                (name: "176th Infantry Bn", abbr: "176", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "240th Legion HQ", unit_type: Some(Infantry)),
+                (name: "270th Legion HQ", abbr: "270 Lgn", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Deployed, parent: "4th CCNN Div HQ", unit_type: Some(Infantry)),
+                (name: "3rd Infantry Bn", abbr: "3", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "270th Legion HQ", unit_type: Some(Infantry)),
+                (name: "17th Infantry Bn", abbr: "17", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "270th Legion HQ", unit_type: Some(Infantry)),
+                (name: "170th Infantry Bn", abbr: "170", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "270th Legion HQ", unit_type: Some(Infantry)),
+                (name: "204th Machinegun Bn", abbr: "204 MG", id: "bb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th CCNN Div HQ", unit_type: Some(MachineGunInfantry)),
+                (name: "204th Artillery Regt", abbr: "204 Art", id: "kk", comp: Weapons([("75/18 Gun-Howitzer", 6), ("105/28 Gun", 3), ("Heavy AA (75/46 Mod. 34)", 2)]), org_size: Battalion, arrival: Deployed, parent: "4th CCNN Div HQ", unit_type: Some(Artillery)),
+                (name: "204th Engineer Bn", abbr: "204 Eng", id: "bbb", comp: Organic(Normal), org_size: Battalion, arrival: Deployed, parent: "4th CCNN Div HQ", unit_type: Some(Engineer)),
+            ],
+        ),
+        // Unassigned Blackshirt Units — §4.44b (PDF p161). Independent CCNN legions/battalions
+        // (they arrive attached to the 55th/17th/25th/27th divisions). Legion HQs keep their bns.
+        (
+            name: "Unassigned Blackshirt Units",
+            org_size: StandardBrigade,
+            basic_morale: 0,
+            units: [
+                (name: "7th CCNN Legion HQ", abbr: "7 CCNN", id: "b", comp: Organic(Normal), org_size: StandardBrigade, arrival: Turn(game_turn: 25, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "7th CCNN Bn", abbr: "7", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 25, stage: 1), parent: "7th CCNN Legion HQ", unit_type: Some(Infantry)),
+                (name: "9th CCNN Legion HQ", abbr: "9 CCNN", id: "h", comp: Weapons([("65/17 Gun", 1)]), org_size: StandardBrigade, arrival: Turn(game_turn: 22, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "59th CCNN Bn", abbr: "59", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "9th CCNN Legion HQ", unit_type: Some(Infantry)),
+                (name: "60th CCNN Bn", abbr: "60 CCNN", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 22, stage: 2), parent: "9th CCNN Legion HQ", unit_type: Some(Infantry)),
+                (name: "32nd CCNN Bn", abbr: "32", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 24, stage: 1), parent: "", unit_type: Some(Infantry)),
+                (name: "33rd CCNN Bn", abbr: "33", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "56th CCNN Bn", abbr: "56", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 21, stage: 2), parent: "", unit_type: Some(Infantry)),
+                (name: "140th CCNN Bn", abbr: "140 CCNN", id: "x", comp: Organic(Normal), org_size: Battalion, arrival: Turn(game_turn: 13, stage: 3), parent: "", unit_type: Some(Infantry)),
+            ],
+        ),
+    ],
+)

@@ -1,0 +1,29 @@
+// The air forces of September 1940 (§60.32 Italian, §60.42 Commonwealth), as fields to add to
+// italian-offensive.ron. Copied from campaign.ron, which starts on the same date.
+    air_facilities: [
+        (at: "C4807", kind: Airfield), // Tobruk (Axis)
+        (at: "A4827", kind: Airfield), // Benghazi (Axis)
+        (at: "E3613", kind: Airfield), // Alexandria (Commonwealth)
+        (at: "D3714", kind: Airfield), // Mersa Matruh (Commonwealth)
+        (at: "E1830", kind: Airfield), // Cairo (Commonwealth)
+    ],
+    initial_planes: [
+        (nationality: Italian, planes: [
+            ("C.R.42 Falco", 65), ("C.R.32", 70), ("Ba 65", 10), ("Ba 88 Lince", 24),
+            ("S.M.79 Sparviero", 133), ("S.M.81 Pipistrello", 17), ("Ca 309 Ghibli", 56),
+            ("Ro 37bis", 10),
+        ]),
+        (nationality: Commonwealth, planes: [
+            ("Lysander Mk.I", 12), ("Bombay Mk.I", 15), ("Sunderland", 18), ("Blenheim Mk.I", 26),
+            ("Blenheim Mk.IV", 12), ("Blenheim Mk.IVF", 9), ("Gladiator Mk.II", 36),
+            ("Hurricane Mk.I", 6), ("MS406", 4), ("63.11", 2), ("Valentia", 3),
+        ]),
+    ],
+    initial_pilots: [
+        (nationality: Italian,      pilots: [(3, 3), (2, 10), (1, 15)]),
+        (nationality: Commonwealth, pilots: [(3, 1), (2, 5),  (1, 8)]),
+    ],
+    available_sgsu: [
+        (nationality: Italian,      count: 39),
+        (nationality: Commonwealth, count: 14),
+    ],

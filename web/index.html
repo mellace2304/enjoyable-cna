@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desert Staff</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 3h12v10H2z' fill='%233f8fc4'/><path d='M2 3l12 10M14 3L2 13' stroke='%23fff' stroke-width='1.4'/></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Desert Staff</h1>
+  <p id="when">No game running</p>
+  <p id="meter"></p>
+  <button id="openStaffing">Models</button>
+  <button id="openNew">New game</button>
+</header>
+<nav id="clock" aria-label="Sequence of play" hidden></nav>
+<main>
+  <section id="staff" aria-label="Chain of command"><h2>Chain of command</h2><div id="tree"></div></section>
+  <section id="board" aria-label="Map">
+    <canvas id="map" tabindex="0" aria-label="Map of the theatre. Drag to move, scroll to zoom."></canvas>
+    <div id="card" hidden></div>
+    <div id="mapTools"><button id="fit">Show front</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">&minus;</button></div>
+  </section>
+  <section id="signals" aria-label="Dispatches">
+    <div class="bar"><h2>Dispatches</h2>
+      <label>Show <select id="filter"><option value="">everything</option><option value="top">plans and orders</option><option value="after">reports up the chain</option><option value="fight">fighting</option></select></label></div>
+    <div id="talk" hidden></div>
+    <div id="feed" aria-live="polite"></div>
+  </section>
+</main>
+<form id="speak">
+  <div id="hold"></div>
+  <label for="to">To</label><select id="to"><option value="commander">Commander-in-Chief</option></select>
+  <textarea id="words" rows="2" aria-label="Your directive" placeholder="Tell your commander what you want, and how. For example: take Sidi Barrani quickly, but keep the infantry divisions supplied."></textarea>
+  <div class="go"><button type="submit" id="send">Send</button><button type="button" id="toggle">Pause</button>
+  <label>Stop for me <select id="pauseAfter"><option value="plan">when a plan is ready</option><option value="stage">after each stage</option><option value="turn">after each turn</option><option value="never">never</option></select></label></div>
+</form>
+
+<dialog id="newGame"><form method="dialog">
+  <h2>New game</h2>
+  <label>Scenario <select name="scenario"><option value="scenario1">The Italian Offensive, September 1940</option><option value="skirmish">Skirmish (small test)</option><option value="campaign">The whole campaign (large)</option></select></label>
+  <label>You lead <select name="side"><option value="axis">Axis</option><option value="commonwealth">Commonwealth</option></select></label>
+  <label>Game-Turns <input name="turns" type="number" min="1" max="111" value="6"></label>
+  <h3>How bright are they?</h3>
+  <label>Commander-in-Chief <select name="commander"><option value="brilliant">Brilliant</option><option value="capable" selected>Capable</option><option value="muddled">Muddled</option><option value="hopeless">Hopeless</option><option value="mixed">A mixed bag</option></select></label>
+  <label>His four commanders <select name="captain"><option value="brilliant">Brilliant</option><option value="capable" selected>Capable</option><option value="muddled">Muddled</option><option value="hopeless">Hopeless</option><option value="mixed">A mixed bag</option></select></label>
+  <label>Officers <select name="officer"><option value="brilliant">Brilliant</option><option value="capable" selected>Capable</option><option value="muddled">Muddled</option><option value="hopeless">Hopeless</option><option value="mixed">A mixed bag</option></select></label>
+  <label>Air forces <select name="air"><option value="on">Both sides have them</option><option value="off">None (quicker)</option></select></label>
+  <label>Dice seed <input name="seed" type="number" value="42"></label>
+  <p>The other side is played by a scripted opponent. A game in progress will end.</p>
+  <menu><button value="cancel">Cancel</button><button value="ok" class="main">Start</button></menu>
+</form></dialog>
+
+<dialog id="staffing"><form method="dialog">
+  <h2>Models</h2>
+  <p>Any server with an OpenAI-compatible API works. Each rank can use a different one.</p>
+  <h3>Ranks</h3><div id="ranks"></div>
+  <h3>Providers</h3><div id="providers"></div>
+  <button type="button" id="addProvider">Add provider</button>
+  <p id="staffingNote" role="status"></p>
+  <menu><button value="cancel">Cancel</button><button value="ok" class="main">Save</button></menu>
+</form></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="/map.js"></script><script src="/clock.js"></script><script src="/app.js"></script>
+</body>
+</html>
